@@ -1,0 +1,66 @@
+import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { DirectCallWidget } from '@/components/wexlogic/DirectCallWidget'
+import './globals.css'
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://wexlogic.com'),
+  title: {
+    default: 'WexLogic — India\'s #1 Creative Studio',
+    template: '%s | WexLogic'
+  },
+  description: 'CGI & VFX Ads, Web & App Development, Branding, SEO & Marketing, Paid Ads, Video Editing, custom CRM/ERP integrations — playful & high-impact digital solutions.',
+  alternates: {
+    canonical: '/'
+  },
+  icons: {
+    icon: '/company-logo.png',
+    apple: '/company-logo.png',
+  },
+  openGraph: {
+    title: 'WexLogic — India\'s #1 Creative Studio',
+    description: 'CGI & VFX Ads, Web & App Development, Branding, SEO & Marketing, Paid Ads, Video Editing, custom CRM/ERP integrations — playful & high-impact digital solutions.',
+    url: 'https://wexlogic.com',
+    siteName: 'WexLogic',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'WexLogic — India\'s #1 Creative Studio',
+    description: 'CGI & VFX Ads, Web & App Development, Branding, SEO & Marketing, Paid Ads, Video Editing, custom CRM/ERP integrations — playful & high-impact digital solutions.',
+  }
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'light',
+  themeColor: '#F6F4EF',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <link rel="icon" href="/company-logo.png" />
+        <link rel="apple-touch-icon" href="/company-logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body
+        className="antialiased text-[#1A1A1A] bg-[#F6F4EF] selection:bg-[#E85D3F] selection:text-white min-h-screen"
+        style={{ fontFamily: "'IBM Plex Sans', system-ui, sans-serif" }}
+      >
+        {children}
+        <DirectCallWidget />
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}
