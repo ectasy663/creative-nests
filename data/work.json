@@ -26,6 +26,46 @@
     ]
   },
   {
+    "title": "Reels",
+    "slug": "reels",
+    "category": "Reels",
+    "desc": "Short-form vertical reels for event campaigns, artist promos and brand launches.",
+    "image": "/reels/reels-thumbnail.jpg",
+    "videoUrl": "/reels/garba-utsav-poster-reveal.mp4",
+    "tags": [
+      "Reels",
+      "Short-Form Video",
+      "Social Media"
+    ],
+    "featured": true,
+    "about": "A collection of Instagram-style reels produced for Garba Mega Utsav Fusion 3.0, artist announcements, venue reveals and WexLogic brand content.",
+    "challenge": "Grabbing attention in the first seconds of a vertical feed while keeping every reel on-brand for the campaign.",
+    "solution": "Shot and edited vertical-first reels combining on-location shoots, motion graphics and poster reveals.",
+    "results": [
+      "Event Campaign Reels",
+      "Artist & Venue Promos",
+      "Brand Launch Teasers"
+    ],
+    "videos": [
+      "/reels/garba-utsav-poster-reveal.mp4",
+      "/reels/garba-tickets-live.mp4",
+      "/reels/garba-group-heritage.mp4",
+      "/reels/garba-newspaper-walk.mp4",
+      "/reels/times-of-garba.mp4",
+      "/reels/garba-poster-fashion.mp4",
+      "/reels/garba-billboard.mp4",
+      "/reels/guess-the-artist.mp4",
+      "/reels/garba-artist-invite.mp4",
+      "/reels/garba-singer-promo.mp4",
+      "/reels/garba-dj-poster-promo.mp4",
+      "/reels/gujarati-music-promo.mp4",
+      "/reels/shivgarh-resort-venue.mp4",
+      "/reels/garba-poster-launch.mp4",
+      "/reels/dj-edit-studio.mp4",
+      "/reels/wexlogic-coming-soon.mp4"
+    ]
+  },
+  {
     "title": "Garba Mega Utsav Fusion 3.0",
     "slug": "garba-mega-utsav-fusion-3",
     "category": "Event Planning & Mgmt",

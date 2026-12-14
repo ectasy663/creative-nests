@@ -769,7 +769,8 @@ export function createService(service: ServiceDetail) {
 }
 
 export function getProjects(): WorkProject[] {
-  if (cachedProjects) return cachedProjects
+  // In development, re-read work.json each time so edits show without a server restart
+  if (cachedProjects && process.env.NODE_ENV === 'production') return cachedProjects
   ensureDb()
   const data = fs.readFileSync(WORK_PATH, 'utf-8')
   cachedProjects = JSON.parse(data)

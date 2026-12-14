@@ -195,7 +195,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   fontWeight: 800,
                 }}
               >
-                CGI & VFX Showcases (Select to play)
+                {project.category === 'Reels' ? 'Reels' : 'CGI & VFX Showcases'} (Select to play)
               </div>
 
               {/* Main Active Video Player */}
@@ -255,7 +255,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                         transition: 'all 0.2s',
                       }}
                     >
-                      ▶ Clip {idx + 1}
+                      ▶ {project.category === 'Reels' ? 'Reel' : 'Clip'} {idx + 1}
                     </button>
                   )
                 })}
