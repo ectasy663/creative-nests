@@ -15,7 +15,7 @@ export interface StudioWallItem {
 }
 
 const TILTS = [-2.6, 1.9, -1.4, 2.3]
-const TAPES = ['#FBBF24', '#F472B6', '#8B5CF6', '#34D399']
+const TAPES = ['#FFFFFF', '#F472B6', '#8B5CF6', '#34D399']
 
 function WallPrint({ item, index }: { item: StudioWallItem; index: number }) {
   const setActiveProject = useUIStore(state => state.setActiveProject)
@@ -83,7 +83,7 @@ export function StudioWall({ items }: { items: StudioWallItem[] }) {
         }
         .wall-head h2 em {
           font-style: normal;
-          background: #FBBF24;
+          background: #FFFFFF;
           border: 2px solid #1E293B;
           border-radius: 8px;
           padding: 0 8px;

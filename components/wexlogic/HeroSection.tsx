@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 import { TypewriterText } from './TypewriterText'
 import { StudioWall, StudioWallItem } from './StudioWall'
+import { HeroDecor } from './HeroDecor'
 
 export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
   return (
@@ -46,7 +47,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
         }
       `}</style>
 
-      {/* HERO SECTION — Warm Cream #FFFDF5 Background matching ProcessSection */}
+      {/* HERO SECTION — solid sunny yellow with a fine dot grid */}
       <section
         id="home"
         style={{
@@ -58,34 +59,25 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
           padding: '28px 16px 36px',
           borderBottom: '2px solid #1E293B',
           overflow: 'hidden',
-          backgroundColor: '#FFFDF5',
+          backgroundColor: '#FFD23F',
           boxSizing: 'border-box',
         }}
       >
-        {/* Subtle Light Ambient Tint */}
+        {/* Fine navy dot grid printed on the solid yellow */}
         <div
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'radial-gradient(ellipse at 75% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 60%)',
+            backgroundImage: 'radial-gradient(rgba(30, 41, 59, 0.14) 1.2px, transparent 1.6px)',
+            backgroundSize: '22px 22px',
             pointerEvents: 'none',
             zIndex: 1,
           }}
           aria-hidden="true"
         />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 0,
-            left: 0,
-            width: '480px',
-            height: '360px',
-            background: 'radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.12) 0%, transparent 70%)',
-            pointerEvents: 'none',
-            zIndex: 1,
-          }}
-          aria-hidden="true"
-        />
+
+        {/* Shapes, stickers and sparkles */}
+        <HeroDecor />
 
         {/* Main Content Area */}
         <div
@@ -108,7 +100,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
           <div style={{ flex: '1 1 500px' }}>
             {/* Pill Badge */}
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-              <span className="badge-pill badge-yellow">
+              <span className="badge-pill badge-yellow" style={{ backgroundColor: '#FFFFFF' }}>
                 <Sparkles size={13} className="text-[#1E293B]" />
                 Next-Gen Creative Studio
               </span>
