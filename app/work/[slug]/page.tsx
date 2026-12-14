@@ -34,19 +34,26 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
   const intro = data.about
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', color: '#1A1A1A', backgroundColor: '#F6F4EF' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
 
-      <section style={{ padding: '48px 24px 64px', backgroundColor: '#F6F4EF', borderBottom: '1px solid #E5E0D8' }}>
+      <section style={{ padding: '36px 16px 48px', backgroundColor: '#FFFFFF', borderBottom: '2px solid #1E293B' }}>
         <div
-          className="container-tech"
+          style={{
+            width: '100%',
+            maxWidth: '1560px',
+            margin: '0 auto',
+            padding: '0 6px',
+            boxSizing: 'border-box',
+          }}
         >
           {/* Back Navigation & Badge */}
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap' }}>
-            <Link href="/work" className="candy-btn-secondary" style={{ padding: '8px 18px', fontSize: '12px' }}>
+            <Link href="/work" className="candy-btn-secondary" style={{ padding: '6px 18px', fontSize: '12px' }}>
               ← ALL WORK
             </Link>
-            <span className="badge-pill">
+            <span className="badge-pill badge-pink">
+              <Sparkles size={13} className="text-white" />
               Case Study
             </span>
           </div>
@@ -54,23 +61,23 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
           {/* Heading */}
           <h1
             style={{
-              fontFamily: "'IBM Plex Serif', Georgia, serif",
-              fontSize: 'clamp(40px, 6vw, 68px)',
-              fontWeight: 400,
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: 'clamp(40px, 6.5vw, 76px)',
+              fontWeight: 900,
               lineHeight: 1.05,
               marginBottom: '12px',
-              color: '#1A1A1A',
-              letterSpacing: '-0.025em',
+              color: '#1E293B',
+              letterSpacing: '-1.5px',
             }}
           >
             {data.title}
           </h1>
           <p
-            className="mono-label"
             style={{
-              fontSize: '13px',
-              fontWeight: 500,
-              color: '#E85D3F',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '16px',
+              fontWeight: 800,
+              color: '#8B5CF6',
               marginBottom: '40px',
               textTransform: 'uppercase',
               letterSpacing: '1px',

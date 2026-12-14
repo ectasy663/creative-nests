@@ -95,121 +95,153 @@ export function ContactForm() {
     <>
       {/* CONTACT SECTION */}
       <section
-        className="section-shell"
         style={{
-          backgroundColor: '#F6F4EF',
-          paddingTop: '72px',
-          borderBottom: '1px solid #E5E0D8',
+          backgroundColor: '#FFFDF5',
+          padding: '16px 16px 40px',
+          borderBottom: '2px solid #1E293B',
         }}
       >
-        <div className="container-tech">
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', textAlign: 'left', marginBottom: '48px', gap: '14px' }}>
-            <span className="badge-pill">GET IN TOUCH</span>
+        <div
+          style={{
+            width: '100%',
+            maxWidth: '1560px',
+            margin: '0 auto',
+            padding: '0 6px',
+            boxSizing: 'border-box',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', marginBottom: '24px', gap: '12px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <span className="badge-pill badge-yellow">
+                <Sparkles size={13} className="text-[#1E293B]" />
+                GET IN TOUCH
+              </span>
+            </div>
             <h1
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(40px, 6vw, 72px)',
-                fontWeight: 400,
-                color: '#1A1A1A',
-                letterSpacing: '-0.025em',
-                lineHeight: 1.04,
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: 'clamp(38px, 6vw, 64px)',
+                fontWeight: 900,
+                color: '#1E293B',
+                letterSpacing: '-1px',
+                lineHeight: 1.1,
                 margin: 0,
               }}
             >
-              Start Your <span style={{ color: '#E85D3F' }}>Journey</span>
+              Start Your{' '}
+              <span
+                style={{
+                  backgroundColor: '#8B5CF6',
+                  color: '#FFFFFF',
+                  padding: '2px 14px',
+                  borderRadius: '14px',
+                  border: '2px solid #1E293B',
+                  boxShadow: '3px 3px 0px #1E293B',
+                  display: 'inline-block',
+                  transform: 'rotate(-1deg)',
+                }}
+              >
+                Journey
+              </span>
             </h1>
-            <div className="mono-label" style={{ fontSize: '11px', color: '#57534E', fontWeight: 500 }}>
+            <div
+              style={{
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: '13px',
+                letterSpacing: '1px',
+                textTransform: 'uppercase',
+                color: '#64748B',
+                fontWeight: 700,
+              }}
+            >
               Zero Risk · Pragmatic Value
             </div>
           </div>
 
-          {/* Balanced 2-Column Split */}
-          <div className="contact-split-grid">
-            {/* Left: Studio Contact Details stacked cleanly */}
+          {/* Grid Layout */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '36px', marginTop: '48px' }}>
+            {/* Info Panel */}
             <div
-              className="contact-split-left"
+              className="sticker-card"
               style={{
+                backgroundColor: '#FFFFFF',
+                border: '2px solid #1E293B',
+                borderRadius: '24px',
+                padding: '36px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '24px',
-                padding: '8px 0',
+                boxShadow: '6px 6px 0px #1E293B',
               }}
             >
               <div>
                 <h2
                   style={{
-                    fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
+                    fontFamily: "'Outfit', system-ui, sans-serif",
                     fontSize: '24px',
-                    fontWeight: 600,
-                    color: '#1A1A1A',
-                    marginBottom: '10px',
+                    fontWeight: 800,
+                    color: '#1E293B',
+                    marginBottom: '8px',
                   }}
                 >
                   Contact Details
                 </h2>
-                <div style={{ width: '48px', height: '2px', backgroundColor: '#E85D3F' }} />
+                <div style={{ width: '48px', height: '4px', backgroundColor: '#FBBF24', borderRadius: '9999px', border: '1px solid #1E293B' }} />
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
-                {[
-                  { label: 'Email Address', value: 'info@wexlogic.com', link: 'mailto:info@wexlogic.com' },
-                  { label: 'WhatsApp Chat', value: '+91 77372 97548', link: 'https://wa.me/917737297548' },
-                  { label: 'Social Channels', value: '@wexlogicofficial', link: 'https://www.instagram.com/wexlogicofficial?utm_source=qr&igsh=cGo5dmxuaDJqejdy' },
-                  { label: 'Primary Studio', value: 'Rajasthan — Serving Global Accounts', link: null },
-                ].map(({ label, value, link }, idx, arr) => (
-                  <div
-                    key={label}
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '6px',
-                      padding: '18px 0',
-                      borderBottom: idx < arr.length - 1 ? '1px solid #E5E0D8' : 'none',
-                    }}
-                  >
-                    <span className="mono-label" style={{ fontSize: '11px', color: '#57534E', fontWeight: 500 }}>
+              {[
+                { label: 'Email Address', value: 'info@wexlogic.com', link: 'mailto:info@wexlogic.com', badge: '#8B5CF6' },
+                { label: 'WhatsApp Chat', value: '+91 77372 97548', link: 'https://wa.me/917737297548', badge: '#34D399' },
+                { label: 'Social Channels', value: '@wexlogicofficial', link: 'https://www.instagram.com/wexlogicofficial?utm_source=qr&igsh=cGo5dmxuaDJqejdy', badge: '#F472B6' },
+                { label: 'Primary Studio', value: 'Rajasthan — Serving Global Accounts', link: null, badge: '#FBBF24' },
+              ].map(({ label, value, link, badge }) => (
+                <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: badge }} />
+                    <span style={{ fontSize: '11px', letterSpacing: '1px', textTransform: 'uppercase', color: '#64748B', fontWeight: 700, fontFamily: "'Outfit'" }}>
                       {label}
                     </span>
-                    {link ? (
-                      <a
-                        href={link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          textDecoration: 'none',
-                          color: '#1A1A1A',
-                          fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                          fontSize: '18px',
-                          fontWeight: 500,
-                        }}
-                        className="hover:text-[#E85D3F] hover:underline"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <div style={{ fontFamily: "'IBM Plex Sans', system-ui, sans-serif", fontSize: '18px', fontWeight: 500, color: '#1A1A1A' }}>
-                        {value}
-                      </div>
-                    )}
                   </div>
-                ))}
-              </div>
+                  {link ? (
+                    <a
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        textDecoration: 'none',
+                        color: '#1E293B',
+                        fontFamily: "'Outfit', system-ui, sans-serif",
+                        fontSize: '17px',
+                        fontWeight: 700,
+                      }}
+                      className="hover:text-purple-600 hover:underline"
+                    >
+                      {value}
+                    </a>
+                  ) : (
+                    <div style={{ fontFamily: "'Outfit', system-ui, sans-serif", fontSize: '17px', fontWeight: 700, color: '#1E293B' }}>
+                      {value}
+                    </div>
+                  )}
+                </div>
+              ))}
 
-              <div style={{ paddingTop: '8px' }}>
-                <span className="badge-pill">
+              <div style={{ marginTop: 'auto', paddingTop: '16px' }}>
+                <span className="badge-pill badge-mint" style={{ fontSize: '11px' }}>
                   WexLogic Digital Studio
                 </span>
               </div>
             </div>
 
-            {/* Right: Elevated Pure White Surface Container for Form */}
+            {/* Form Panel */}
             <div
-              className="contact-split-right"
+              className="sticker-card"
               style={{
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E0D8',
-                borderRadius: '20px',
-                padding: 'clamp(20px, 4vw, 36px)',
+                border: '2px solid #1E293B',
+                borderRadius: '24px',
+                padding: '36px',
+                boxShadow: '6px 6px 0px #1E293B',
               }}
             >
               {status === 'success' ? (
@@ -241,7 +273,7 @@ export function ContactForm() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '16px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       <label htmlFor="name" style={{ fontSize: '11px', letterSpacing: '1px', textTransform: 'uppercase', color: '#1E293B', fontWeight: 800, fontFamily: "'Outfit'" }}>
                         Name
@@ -325,98 +357,117 @@ export function ContactForm() {
 
       {/* FAQ SECTION */}
       <section
-        className="section-shell"
         style={{
-          backgroundColor: '#F6F4EF',
+          padding: '48px 16px',
+          width: '100%',
+          maxWidth: '1560px',
+          margin: '0 auto',
+          boxSizing: 'border-box',
         }}
       >
-        <div className="container-tech">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span className="badge-pill">CLEAR ANSWERS</span>
-            </div>
-            <h2
+        <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+            <span className="badge-pill badge-pink">
+              <HelpCircle size={13} className="text-white" />
+              CLEAR ANSWERS
+            </span>
+          </div>
+          <h2
+            style={{
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: 'clamp(32px, 5vw, 48px)',
+              fontWeight: 900,
+              color: '#1E293B',
+              letterSpacing: '-1px',
+            }}
+          >
+            Frequently Asked{' '}
+            <span
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(32px, 4.5vw, 48px)',
-                fontWeight: 400,
-                color: '#1A1A1A',
-                letterSpacing: '-0.025em',
+                backgroundColor: '#FBBF24',
+                padding: '2px 14px',
+                borderRadius: '12px',
+                border: '2px solid #1E293B',
+                boxShadow: '3px 3px 0px #1E293B',
+                display: 'inline-block',
+                transform: 'rotate(1deg)',
               }}
             >
-              Frequently Asked <span style={{ color: '#E85D3F' }}>Questions</span>
-            </h2>
-          </div>
+              Questions
+            </span>
+          </h2>
+        </div>
 
-          <div style={{ maxWidth: '880px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {faqData.map((faq, index) => {
-              const isOpen = activeFaq === index
-              return (
-                <div
-                  key={index}
-                  style={{
-                    backgroundColor: '#FFFFFF',
-                    border: isOpen ? '1px solid #E85D3F' : '1px solid #E5E0D8',
-                    borderRadius: '16px',
-                    padding: '22px 26px',
-                    cursor: 'pointer',
-                    transition: 'border-color 0.2s ease',
-                  }}
-                  onClick={() => setActiveFaq(isOpen ? null : index)}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
-                    <h3
-                      style={{
-                        fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                        fontSize: '17px',
-                        fontWeight: 600,
-                        color: '#1A1A1A',
-                        margin: 0,
-                      }}
-                    >
-                      {faq.question}
-                    </h3>
-                    <div
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '999px',
-                        backgroundColor: isOpen ? '#E85D3F' : '#F6F4EF',
-                        border: '1px solid #E5E0D8',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '16px',
-                        fontWeight: 500,
-                        color: isOpen ? '#FFFFFF' : '#1A1A1A',
-                        transform: isOpen ? 'rotate(45deg)' : 'none',
-                        transition: 'all 0.2s ease',
-                        flexShrink: 0,
-                      }}
-                    >
-                      ＋
-                    </div>
+        <div style={{ maxWidth: '1080px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+          {faqData.map((faq, index) => {
+            const isOpen = activeFaq === index
+            return (
+              <div
+                key={index}
+                className="sticker-card"
+                style={{
+                  backgroundColor: isOpen ? '#FEF08A' : '#FFFFFF',
+                  border: '2px solid #1E293B',
+                  borderRadius: '18px',
+                  padding: '22px 26px',
+                  boxShadow: isOpen ? '5px 5px 0px #1E293B' : '3px 3px 0px #1E293B',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                }}
+                onClick={() => setActiveFaq(isOpen ? null : index)}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
+                  <h3
+                    style={{
+                      fontFamily: "'Outfit', system-ui, sans-serif",
+                      fontSize: '16px',
+                      fontWeight: 800,
+                      color: '#1E293B',
+                      margin: 0,
+                    }}
+                  >
+                    {faq.question}
+                  </h3>
+                  <div
+                    style={{
+                      width: '28px',
+                      height: '28px',
+                      borderRadius: '50%',
+                      backgroundColor: '#FFFFFF',
+                      border: '1.5px solid #1E293B',
+                      boxShadow: '1.5px 1.5px 0px #1E293B',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: '16px',
+                      fontWeight: 900,
+                      color: '#1E293B',
+                      transform: isOpen ? 'rotate(45deg)' : 'none',
+                      transition: 'transform 0.2s ease',
+                      flexShrink: 0,
+                    }}
+                  >
+                    ＋
                   </div>
-                  {isOpen && (
-                    <div
-                      style={{
-                        marginTop: '14px',
-                        fontSize: '15px',
-                        lineHeight: 1.68,
-                        color: '#57534E',
-                        borderTop: '1px solid #E5E0D8',
-                        paddingTop: '14px',
-                        fontWeight: 400,
-                        maxWidth: '65ch',
-                      }}
-                    >
-                      {faq.answer}
-                    </div>
-                  )}
                 </div>
-              )
-            })}
-          </div>
+                {isOpen && (
+                  <div
+                    style={{
+                      marginTop: '14px',
+                      fontSize: '14px',
+                      lineHeight: 1.65,
+                      color: '#334155',
+                      borderTop: '2px solid #1E293B',
+                      paddingTop: '14px',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </section>
     </>

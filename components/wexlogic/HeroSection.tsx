@@ -1,250 +1,361 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 import { TypewriterText } from './TypewriterText'
 import { ScrollReveal } from './ScrollReveal'
-
-const socialAvatars = [
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80',
-  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150&q=80',
-  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80',
-]
-
-const pillarItems = [
-  { num: '01', title: 'CGI & VFX Ads', tag: 'CGI' },
-  { num: '02', title: 'Web & App Dev', tag: 'CODE' },
-  { num: '03', title: 'Branding & Identity', tag: 'DESIGN' },
-  { num: '04', title: 'SEO & Marketing', tag: 'GROWTH' },
-  { num: '05', title: 'Paid Ads & Meta', tag: 'PAID' },
-  { num: '06', title: 'Video Editing', tag: 'EDIT' },
-  { num: '07', title: 'CRM Systems', tag: 'CRM' },
-  { num: '08', title: 'ERP Solutions', tag: 'ERP' },
-  { num: '09', title: 'Event Planning & Mgmt', tag: 'EVENTS' },
-]
-
-const statsData = [
-  { target: 30, suffix: '+', label: 'Projects Completed', caption: 'Delivered across global brands' },
-  { target: 20, suffix: '+', label: 'Happy Clients', caption: 'Long-term studio partners' },
-  { target: 10, suffix: 'X', label: 'Revenue Growth', caption: 'Verified campaign lift' },
-  { target: 100, suffix: '%', label: 'Satisfaction Rate', caption: 'Milestone-backed delivery' },
-]
-
-function CountUpStat({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(target)
-  const ref = useRef<HTMLDivElement>(null)
-  const hasAnimated = useRef(false)
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-    if (prefersReduced) {
-      setCount(target)
-      return
-    }
-
-    const el = ref.current
-    if (!el) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting && !hasAnimated.current) {
-          hasAnimated.current = true
-          const duration = 900
-          const start = performance.now()
-          const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1)
-            const eased = 1 - Math.pow(1 - progress, 3)
-            setCount(Math.round(eased * target))
-            if (progress < 1) requestAnimationFrame(tick)
-          }
-          requestAnimationFrame(tick)
-        }
-      },
-      { threshold: 0.3 }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [target])
-
-  return (
-    <div
-      ref={ref}
-      style={{
-        fontFamily: "'IBM Plex Serif', Georgia, serif",
-        fontSize: 'clamp(42px, 4.8vw, 60px)',
-        fontWeight: 400,
-        color: '#FFFFFF',
-        lineHeight: 1,
-        fontVariantNumeric: 'tabular-nums',
-        letterSpacing: '-0.025em',
-      }}
-    >
-      {count}
-      <span style={{ color: '#E85D3F' }}>{suffix}</span>
-    </div>
-  )
-}
 
 export function HeroSection() {
   return (
     <>
+      {/* Embedded Animations for 100% Reliability */}
+      <style>{`
+        @keyframes heroCardUpDown {
+          0% {
+            transform: translateY(14px);
+          }
+          50% {
+            transform: translateY(-14px);
+          }
+          100% {
+            transform: translateY(14px);
+          }
+        }
+        .hero-floating-card {
+          animation: heroCardUpDown 3.8s ease-in-out infinite !important;
+          will-change: transform;
+        }
+        .hero-floating-card:hover {
+          animation-play-state: paused !important;
+        }
+
+        @keyframes scrollVerticalDownToUp {
+          0% {
+            transform: translateY(0);
+          }
+          100% {
+            transform: translateY(-50%);
+          }
+        }
+        .animate-scroll-vertical {
+          animation: scrollVerticalDownToUp 14s linear infinite !important;
+          will-change: transform;
+        }
+        .animate-scroll-vertical:hover {
+          animation-play-state: paused !important;
+        }
+
+        /* KPI Card Animation */
+        @keyframes kpiEnter {
+          from {
+            opacity: 0;
+            transform: translateY(16px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .kpi-animated-card {
+          animation: kpiEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .kpi-animated-card:hover {
+          transform: translateY(-5px) scale(1.02);
+          box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        /* Mobile 2x2 Grid for KPIs */
+        @media (max-width: 640px) {
+          .kpi-grid-container {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 12px !important;
+          }
+          .kpi-animated-card {
+            padding: 14px 10px !important;
+          }
+          .kpi-animated-card .kpi-value {
+            font-size: 26px !important;
+          }
+          .kpi-animated-card .kpi-label {
+            font-size: 10px !important;
+            letter-spacing: 0.5px !important;
+          }
+        }
+      `}</style>
+
+      {/* HERO SECTION — Warm Cream #FFFDF5 Background matching ProcessSection */}
       <section
         id="home"
-        className="hero-section-shell"
         style={{
           position: 'relative',
+          minHeight: 'calc(100vh - 65px)',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '28px 16px 36px',
+          borderBottom: '2px solid #1E293B',
           overflow: 'hidden',
-          backgroundColor: '#F6F4EF',
+          backgroundColor: '#FFFDF5',
           boxSizing: 'border-box',
         }}
       >
+        {/* Subtle Light Ambient Tint */}
         <div
-          className="container-tech hero-split-grid"
           style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'radial-gradient(ellipse at 75% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 60%)',
+            pointerEvents: 'none',
+            zIndex: 1,
+          }}
+          aria-hidden="true"
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: '480px',
+            height: '360px',
+            background: 'radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.12) 0%, transparent 70%)',
+            pointerEvents: 'none',
+            zIndex: 1,
+          }}
+          aria-hidden="true"
+        />
+
+        {/* Main Content Area */}
+        <div
+          style={{
+            maxWidth: '1560px',
+            margin: '0 auto',
+            width: '100%',
+            padding: '0 6px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '32px',
+            alignItems: 'center',
+            justifyContent: 'space-between',
             position: 'relative',
-            zIndex: 2,
+            zIndex: 10,
           }}
         >
-          {/* Left Column (7 cols): Editorial Headline, Subcopy, Pill CTAs & Trust Indicators */}
-          <div className="hero-split-left">
-            {/* Eyebrow Pill */}
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
-              <span className="badge-pill">
+          {/* Left: Headline, Badge, Paragraph & Candy Buttons */}
+          <div style={{ flex: '1 1 500px' }}>
+            {/* Pill Badge */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
+              <span className="badge-pill badge-yellow">
+                <Sparkles size={13} className="text-[#1E293B]" />
                 Next-Gen Creative Studio
               </span>
-              <span className="mono-label" style={{ fontSize: '11px', fontWeight: 500, color: '#78716C' }}>
+              <span className="badge-pill badge-pink" style={{ fontSize: '11px' }}>
                 Est. 2026
               </span>
             </div>
 
-            {/* IBM Plex Serif Regular Weight Two-Tone Display Headline */}
+            {/* Headline */}
             <h1
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(42px, 5.8vw, 76px)',
-                fontWeight: 400,
-                color: '#1A1A1A',
-                lineHeight: 1.04,
-                letterSpacing: '-0.025em',
-                marginBottom: '22px',
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: 'clamp(34px, 4.4vw, 56px)',
+                fontWeight: 900,
+                color: '#1E293B',
+                lineHeight: 1.1,
+                letterSpacing: '-1px',
+                marginBottom: '16px',
               }}
             >
               Where Brands Become{' '}
-              <span style={{ color: '#E85D3F' }}>Unforgettable</span>
+              <span
+                style={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  color: '#8B5CF6',
+                }}
+              >
+                Legends.
+                {/* Memphis SVG Squiggle Underline */}
+                <svg
+                  style={{
+                    position: 'absolute',
+                    left: 0,
+                    bottom: '-8px',
+                    width: '100%',
+                    height: '12px',
+                  }}
+                  viewBox="0 0 200 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3 10C35 2 65 14 98 8C130 2 165 14 197 7"
+                    stroke="#F472B6"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </h1>
 
-            {/* Typewriter Rotating Specialty */}
-            <div style={{ marginBottom: '22px' }}>
+            {/* Animated Rotating Typewriter Effect */}
+            <div>
               <TypewriterText />
             </div>
 
-            {/* Subcopy */}
-            <p
+            {/* Description Paragraph */}
+            <div
               style={{
-                fontSize: 'clamp(16px, 1.4vw, 17.5px)',
-                lineHeight: 1.68,
-                color: '#57534E',
-                fontWeight: 400,
-                maxWidth: '62ch',
-                marginBottom: '32px',
+                backgroundColor: '#FFFFFF',
+                border: '2px solid #1E293B',
+                borderRadius: '16px',
+                padding: '16px 20px',
+                boxShadow: '4px 4px 0px #1E293B',
+                maxWidth: '540px',
+                marginBottom: '24px',
+                display: 'inline-block',
               }}
             >
-              From scroll-stopping CGI & VFX campaigns to high-performance web applications, viral brand identities, performance marketing, and grand-scale event planning & management — we engineer unmissable experiences that drive real growth.
-            </p>
+              <p
+                style={{
+                  fontSize: '15.5px',
+                  lineHeight: 1.6,
+                  color: '#334155',
+                  fontWeight: 500,
+                  margin: 0,
+                }}
+              >
+                From scroll-stopping CGI & VFX campaigns to high-performance web applications, viral brand identities, performance marketing, and grand-scale event planning & management — we engineer unmissable experiences that drive real growth.
+              </p>
+            </div>
 
-            {/* Pill CTAs */}
-            <div className="hero-cta-group" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '36px' }}>
-              <Link href="#contact" className="candy-btn-primary">
+            {/* CTA Buttons */}
+            <div style={{ display: 'flex', gap: '22px', alignItems: 'center', flexWrap: 'wrap', marginLeft: '12px', marginTop: '6px' }}>
+              <Link href="#contact" className="candy-btn-primary" style={{ padding: '13px 26px', fontSize: '15px' }}>
                 <span>Get Started</span>
-                <ArrowRight size={15} strokeWidth={2} />
+                <div
+                  style={{
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '50%',
+                    backgroundColor: '#FFFFFF',
+                    color: '#1E293B',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    marginLeft: '4px',
+                  }}
+                >
+                  <ArrowRight size={12} strokeWidth={3} />
+                </div>
               </Link>
-              <Link href="#portfolio" className="candy-btn-secondary">
+              <Link href="#portfolio" className="candy-btn-secondary" style={{ padding: '13px 26px', fontSize: '15px' }}>
                 <span>View Work</span>
               </Link>
             </div>
 
-            {/* Trust Indicators */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'flex', alignItems: 'center' }}>
-                {socialAvatars.map((src, idx) => (
-                  <div
-                    key={idx}
-                    style={{
-                      position: 'relative',
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '999px',
-                      overflow: 'hidden',
-                      border: '2px solid #F6F4EF',
-                      marginLeft: idx === 0 ? 0 : '-12px',
-                      backgroundColor: '#FFFFFF',
-                    }}
-                  >
-                    <Image src={src} alt="Client" fill sizes="40px" style={{ objectFit: 'cover' }} />
-                  </div>
-                ))}
+            {/* Trust Proof */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginTop: '22px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={16} className="text-[#059669]" />
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E293B' }}>Zero Bloat Code</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#E85D3F', fontSize: '13px', letterSpacing: '2px' }}>
-                  ★★★★★
-                </div>
-                <div style={{ fontSize: '13px', color: '#57534E', fontWeight: 500 }}>
-                  Zero Bloat Code · Milestone-Backed · Top 1% Execution
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={16} className="text-[#7C3AED]" />
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E293B' }}>Milestone-Backed</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <CheckCircle2 size={16} className="text-[#DB2777]" />
+                <span style={{ fontSize: '12.5px', fontWeight: 700, color: '#1E293B' }}>Top 1% Execution</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column (5 cols): Elevated White Feature Card */}
-          <div className="hero-split-right" style={{ display: 'flex', justifyContent: 'center' }}>
+          {/* Right: Tactile Sticker Showcase Card (Original Structure) */}
+          <div style={{ flex: '1 1 380px', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <div
+              className="sticker-card hero-floating-card"
               style={{
                 width: '100%',
-                maxWidth: '440px',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E0D8',
-                borderRadius: '20px',
-                padding: '24px',
+                maxWidth: '390px',
+                padding: '22px 20px',
                 position: 'relative',
+                backgroundColor: '#FFFFFF',
+                boxShadow: '8px 8px 0px 0px #1E293B',
+                animation: 'heroCardUpDown 3.8s ease-in-out infinite',
+                willChange: 'transform',
+                borderRadius: '16px',
+                border: '2px solid #1E293B',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', paddingBottom: '14px', borderBottom: '1px solid #E5E0D8' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span className="mono-label" style={{ fontSize: '10.5px', fontWeight: 500, color: '#E85D3F' }}>
-                    OUR STACK
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                      fontSize: '17px',
-                      fontWeight: 600,
-                      color: '#1A1A1A',
-                      letterSpacing: '-0.015em',
-                    }}
-                  >
-                    Services & Pillars
-                  </span>
-                </div>
-                <span className="badge-pill" style={{ fontSize: '10px', padding: '5px 12px' }}>
+              {/* Corner Badge */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '-12px',
+                  right: '12px',
+                  backgroundColor: '#FBBF24',
+                  border: '2px solid #1E293B',
+                  borderRadius: '9999px',
+                  padding: '4px 12px',
+                  boxShadow: '2px 2px 0px #1E293B',
+                  transform: 'rotate(5deg)',
+                  zIndex: 20,
+                }}
+              >
+                <span style={{ fontFamily: "'Outfit'", fontSize: '10px', fontWeight: 800, color: '#1E293B' }}>
+                  OUR STACK
+                </span>
+              </div>
+
+              {/* Card Title */}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '14px',
+                  borderBottom: '2px solid #E2E8F0',
+                  paddingBottom: '10px',
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontSize: '14px',
+                    fontWeight: 800,
+                    color: '#1E293B',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                  }}
+                >
+                  Services & Pillars
+                </span>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    backgroundColor: '#8B5CF6',
+                    color: '#FFFFFF',
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    fontWeight: 800,
+                    fontFamily: "'Outfit'",
+                  }}
+                >
                   9 SPECIALTIES
                 </span>
               </div>
 
-              {/* Scrolling Window with Vertical Mask */}
+              {/* Scrolling Window with vertical mask */}
               <div
                 style={{
-                  height: '280px',
+                  height: '190px',
                   overflow: 'hidden',
                   position: 'relative',
-                  maskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+                  maskImage: 'linear-gradient(to bottom, transparent 0%, white 12%, white 88%, transparent 100%)',
+                  WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, white 12%, white 88%, transparent 100%)',
                 }}
               >
                 <div
@@ -253,59 +364,72 @@ export function HeroSection() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '8px',
-                    animation: 'scrollVerticalDownToUp 16s linear infinite',
+                    animation: 'scrollVerticalDownToUp 14s linear infinite',
                     willChange: 'transform',
                   }}
                 >
-                  {[...pillarItems, ...pillarItems].map((item, idx) => (
+                  {[
+                    { num: '01', title: 'CGI & VFX Ads', bg: '#F5F3FF', border: '#8B5CF6', tag: 'CGI' },
+                    { num: '02', title: 'Web & App Dev', bg: '#FFF1F2', border: '#F472B6', tag: 'CODE' },
+                    { num: '03', title: 'Branding & Identity', bg: '#FEFCE8', border: '#FBBF24', tag: 'DESIGN' },
+                    { num: '04', title: 'SEO & Marketing', bg: '#ECFDF5', border: '#34D399', tag: 'GROWTH' },
+                    { num: '05', title: 'Paid Ads & Meta', bg: '#F5F3FF', border: '#8B5CF6', tag: 'PAID' },
+                    { num: '06', title: 'Video Editing', bg: '#FFF1F2', border: '#F472B6', tag: 'EDIT' },
+                    { num: '07', title: 'CRM Systems', bg: '#FEFCE8', border: '#FBBF24', tag: 'CRM' },
+                    { num: '08', title: 'ERP Solutions', bg: '#ECFDF5', border: '#34D399', tag: 'ERP' },
+                    { num: '09', title: 'Event Planning & Mgmt', bg: '#FDF2F8', border: '#EC4899', tag: 'EVENTS' },
+                  ].concat([
+                    { num: '01', title: 'CGI & VFX Ads', bg: '#F5F3FF', border: '#8B5CF6', tag: 'CGI' },
+                    { num: '02', title: 'Web & App Dev', bg: '#FFF1F2', border: '#F472B6', tag: 'CODE' },
+                    { num: '03', title: 'Branding & Identity', bg: '#FEFCE8', border: '#FBBF24', tag: 'DESIGN' },
+                    { num: '04', title: 'SEO & Marketing', bg: '#ECFDF5', border: '#34D399', tag: 'GROWTH' },
+                    { num: '05', title: 'Paid Ads & Meta', bg: '#F5F3FF', border: '#8B5CF6', tag: 'PAID' },
+                    { num: '06', title: 'Video Editing', bg: '#FFF1F2', border: '#F472B6', tag: 'EDIT' },
+                    { num: '07', title: 'CRM Systems', bg: '#FEFCE8', border: '#FBBF24', tag: 'CRM' },
+                    { num: '08', title: 'ERP Solutions', bg: '#ECFDF5', border: '#34D399', tag: 'ERP' },
+                    { num: '09', title: 'Event Planning & Mgmt', bg: '#FDF2F8', border: '#EC4899', tag: 'EVENTS' },
+                  ]).map((item, idx) => (
                     <Link
                       key={idx}
                       href="/services"
+                      className="scrolling-capsule"
                       style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        backgroundColor: '#F6F4EF',
-                        border: '1px solid #E5E0D8',
-                        borderRadius: '12px',
-                        padding: '10px 14px',
-                        textDecoration: 'none',
-                        transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                        backgroundColor: item.bg,
+                        padding: '8px 14px',
                       }}
-                      className="hover:border-[#E85D3F] hover:bg-[#FDF1ED]"
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span
-                          className="mono-label"
                           style={{
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            color: '#E85D3F',
+                            fontFamily: "'Outfit'",
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            color: item.border,
                           }}
                         >
                           {item.num}
                         </span>
                         <span
                           style={{
-                            fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                            fontSize: '14px',
-                            fontWeight: 500,
-                            color: '#1A1A1A',
+                            fontFamily: "'Outfit', system-ui, sans-serif",
+                            fontSize: '13px',
+                            fontWeight: 700,
+                            color: '#1E293B',
                           }}
                         >
                           {item.title}
                         </span>
                       </div>
                       <span
-                        className="mono-label"
                         style={{
-                          fontSize: '10px',
-                          fontWeight: 500,
+                          fontSize: '9px',
+                          fontWeight: 800,
                           backgroundColor: '#FFFFFF',
-                          border: '1px solid #E5E0D8',
-                          borderRadius: '999px',
-                          padding: '3px 10px',
-                          color: '#57534E',
+                          border: '1.5px solid #1E293B',
+                          borderRadius: '9999px',
+                          padding: '1px 6px',
+                          color: '#1E293B',
+                          boxShadow: '1px 1px 0px #1E293B',
                         }}
                       >
                         {item.tag}
@@ -317,50 +441,79 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* ── Full-Width Deep Charcoal Contrast Band Directly Beneath Hero ── */}
-      <section
-        style={{
-          backgroundColor: '#1A1A1A',
-          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-          padding: '0 16px',
-        }}
-      >
-        <div className="container-tech">
-          <div className="stats-band-grid">
-            {statsData.map(({ target, suffix, label, caption }, idx) => (
-              <ScrollReveal key={label} delay={idx * 80}>
-                <div className="stats-band-item">
-                  <div
-                    className="mono-label"
-                    style={{
-                      fontSize: '11px',
-                      fontWeight: 500,
-                      color: '#E85D3F',
-                      marginBottom: '12px',
-                    }}
-                  >
-                    {label}
-                  </div>
-                  <CountUpStat target={target} suffix={suffix} />
-                  <div
-                    style={{
-                      fontSize: '13px',
-                      color: '#A8A29E',
-                      marginTop: '10px',
-                      fontWeight: 400,
-                    }}
-                  >
-                    {caption}
-                  </div>
+        {/* ── Stat Bar in Playful Sticker Cards (Original Structure) ── */}
+        <div
+          className="kpi-grid-container"
+          style={{
+            maxWidth: '1560px',
+            margin: '20px auto 0',
+            width: '100%',
+            padding: '0 6px',
+            boxSizing: 'border-box',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+            gap: '16px',
+            position: 'relative',
+            zIndex: 10,
+          }}
+        >
+          {[
+            { value: '30+', label: 'Projects Delivered', color: '#8B5CF6', bg: '#F5F3FF' },
+            { value: '20+', label: 'Client Partners', color: '#F472B6', bg: '#FFF1F2' },
+            { value: '10X', label: 'Conversion Lift', color: '#FBBF24', bg: '#FEFCE8' },
+            { value: '100%', label: 'On-Time Delivery', color: '#34D399', bg: '#ECFDF5' },
+          ].map(({ value, label, color, bg }, idx) => (
+            <ScrollReveal key={label} delay={idx * 90} style={{ height: '100%' }}>
+              <div
+                className="sticker-card kpi-animated-card"
+                style={{
+                  padding: '18px 16px',
+                  textAlign: 'center',
+                  backgroundColor: bg,
+                  border: '2px solid #1E293B',
+                  boxShadow: '4px 4px 0px #1E293B',
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  boxSizing: 'border-box',
+                  borderRadius: '14px',
+                }}
+              >
+                <div
+                  className="kpi-value"
+                  style={{
+                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontSize: '34px',
+                    fontWeight: 900,
+                    color: color,
+                    lineHeight: 1,
+                    letterSpacing: '-1px',
+                  }}
+                >
+                  {value}
                 </div>
-              </ScrollReveal>
-            ))}
-          </div>
+                <div
+                  className="kpi-label"
+                  style={{
+                    fontSize: '11px',
+                    letterSpacing: '1px',
+                    textTransform: 'uppercase',
+                    color: '#1E293B',
+                    fontWeight: 800,
+                    marginTop: '6px',
+                    fontFamily: "'Outfit', system-ui, sans-serif",
+                  }}
+                >
+                  {label}
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
       </section>
     </>
   )
 }
+

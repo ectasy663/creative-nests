@@ -1,8 +1,14 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Autoplay, Pagination, Navigation } from 'swiper/modules'
+import { Sparkles, Star } from 'lucide-react'
+
+// Import Swiper styles
+import 'swiper/css'
+import 'swiper/css/pagination'
+import 'swiper/css/navigation'
 
 const testimonials = [
   {
@@ -10,6 +16,7 @@ const testimonials = [
     author: "Sarah Jenkins",
     role: "CMO, TechNova",
     metrics: "+340% Traffic Lift",
+    metricColor: '#8B5CF6',
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },
@@ -18,6 +25,7 @@ const testimonials = [
     author: "David Chen",
     role: "Founder, Disrupt Corp",
     metrics: "-45% Bounce Rate",
+    metricColor: '#F472B6',
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },
@@ -26,6 +34,7 @@ const testimonials = [
     author: "Emily Ross",
     role: "Director of Ops, Solara",
     metrics: "+42% Conversion Speed",
+    metricColor: '#FBBF24',
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },
@@ -34,47 +43,32 @@ const testimonials = [
     author: "Marcus Vance",
     role: "COO, Nova Logistics",
     metrics: "99.98% Inventory Sync",
+    metricColor: '#34D399',
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80",
     rating: 5,
   },
 ]
 
 export function TestimonialsSection() {
-  const [activeIdx, setActiveIdx] = useState(0)
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
-
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % testimonials.length)
-    }, 5000)
-    return () => clearInterval(timer)
-  }, [])
-
-  const current = testimonials[activeIdx]
-
-  const handlePrev = () => {
-    setActiveIdx((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-  }
-
-  const handleNext = () => {
-    setActiveIdx((prev) => (prev + 1) % testimonials.length)
-  }
-
   return (
     <section
       id="testimonies"
-      className="section-shell"
       style={{
-        backgroundColor: '#F6F4EF',
-        borderBottom: '1px solid #E5E0D8',
+        backgroundColor: '#FFFDF5',
+        padding: '56px 16px',
+        borderBottom: '2px solid #1E293B',
       }}
     >
-      <div className="container-tech">
-        {/* Centered Header */}
+      <div
+        style={{
+          width: '100%',
+          maxWidth: '1560px',
+          margin: '0 auto',
+          padding: '0 6px',
+          boxSizing: 'border-box',
+        }}
+      >
+        {/* Header */}
         <div
           style={{
             display: 'flex',
@@ -82,226 +76,277 @@ export function TestimonialsSection() {
             alignItems: 'center',
             textAlign: 'center',
             marginBottom: '56px',
-            gap: '14px',
+            gap: '12px',
           }}
         >
-          <span className="badge-pill">CLIENT STORIES</span>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <span className="badge-pill badge-yellow">
+              <Sparkles size={13} className="text-[#1E293B]" />
+              CLIENT STORIES
+            </span>
+          </div>
           <h2
             style={{
-              fontFamily: "'IBM Plex Serif', Georgia, serif",
-              fontSize: 'clamp(36px, 5vw, 56px)',
-              fontWeight: 400,
-              color: '#1A1A1A',
-              letterSpacing: '-0.025em',
-              lineHeight: 1.08,
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: 'clamp(36px, 5.5vw, 60px)',
+              fontWeight: 900,
+              color: '#1E293B',
+              letterSpacing: '-1px',
+              lineHeight: 1.1,
               margin: 0,
             }}
           >
-            Client <span style={{ color: '#E85D3F' }}>Testimonies</span>
+            Client{' '}
+            <span
+              style={{
+                backgroundColor: '#34D399',
+                color: '#1E293B',
+                padding: '2px 14px',
+                borderRadius: '14px',
+                border: '2px solid #1E293B',
+                boxShadow: '3px 3px 0px #1E293B',
+                display: 'inline-block',
+              }}
+            >
+              Testimonies
+            </span>
           </h2>
-          <div className="mono-label" style={{ fontSize: '11px', fontWeight: 500, color: '#57534E' }}>
+          <div
+            style={{
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '13px',
+              letterSpacing: '1px',
+              textTransform: 'uppercase',
+              color: '#64748B',
+              fontWeight: 700,
+            }}
+          >
             Verified Outcomes · Real Founders
           </div>
         </div>
 
-        {/* One Large Centered Quote Card */}
-        <div
-          style={{
-            maxWidth: '820px',
-            margin: '0 auto',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E5E0D8',
-            borderRadius: '20px',
-            padding: 'clamp(28px, 5vw, 52px)',
-            transition: 'opacity 0.25s ease-out',
-          }}
-        >
-          {/* Top Row: 5-Star Rating Pill + Metric */}
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '12px',
-              marginBottom: '32px',
+        {/* Swiper Slider */}
+        <div style={{ position: 'relative', width: '100%' }} className="testimonials-swiper-container">
+          <style
+            dangerouslySetInnerHTML={{
+              __html: `
+            .testimonials-swiper-container .swiper-pagination-bullet {
+              background: #CBD5E1 !important;
+              border: 1.5px solid #1E293B !important;
+              opacity: 1 !important;
+              width: 10px;
+              height: 10px;
+              transition: all 0.3s ease;
+            }
+            .testimonials-swiper-container .swiper-pagination-bullet-active {
+              background: #8B5CF6 !important;
+              width: 28px;
+              border-radius: 99px;
+            }
+          `,
             }}
-          >
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                backgroundColor: '#FDF1ED',
-                border: '1px solid #F5C2B6',
-                color: '#E85D3F',
-                padding: '6px 14px',
-                borderRadius: '999px',
-                fontSize: '13px',
-                letterSpacing: '2px',
-              }}
-            >
-              {Array.from({ length: current.rating }).map((_, idx) => (
-                <span key={idx}>★</span>
-              ))}
-            </div>
-
-            <span
-              className="mono-label"
-              style={{
-                fontSize: '11px',
-                fontWeight: 500,
-                color: '#E85D3F',
-                backgroundColor: '#F6F4EF',
-                border: '1px solid #E5E0D8',
-                padding: '6px 14px',
-                borderRadius: '999px',
-              }}
-            >
-              {current.metrics}
-            </span>
-          </div>
-
-          {/* Quote */}
-          <p
-            style={{
-              fontFamily: "'IBM Plex Serif', Georgia, serif",
-              fontSize: 'clamp(20px, 2.4vw, 26px)',
-              fontWeight: 400,
-              color: '#1A1A1A',
-              lineHeight: 1.48,
-              marginBottom: '36px',
+          />
+          <Swiper
+            modules={[Autoplay, Pagination, Navigation]}
+            spaceBetween={20}
+            slidesPerView={1}
+            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            pagination={{ clickable: true }}
+            breakpoints={{
+              640: { slidesPerView: 1.5, spaceBetween: 16 },
+              768: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 20 },
+              1360: { slidesPerView: 4, spaceBetween: 20 },
             }}
+            style={{ paddingBottom: '60px' }}
           >
-            “{current.text}”
-          </p>
-
-          {/* Bottom Row */}
-          <div
-            style={{
-              borderTop: '1px solid #E5E0D8',
-              paddingTop: '24px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '20px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div
-                style={{
-                  position: 'relative',
-                  width: '72px',
-                  height: '72px',
-                  borderRadius: '999px',
-                  overflow: 'hidden',
-                  border: '1px solid #E5E0D8',
-                  flexShrink: 0,
-                }}
-              >
-                <Image
-                  src={current.avatar}
-                  alt={current.author}
-                  fill
-                  style={{ objectFit: 'cover' }}
-                  sizes="72px"
-                />
-              </div>
-              <div>
+            {testimonials.map((item, i) => (
+              <SwiperSlide key={i} style={{ height: 'auto' }}>
                 <div
+                  className="sticker-card"
                   style={{
-                    fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                    fontSize: '17px',
-                    fontWeight: 600,
-                    color: '#1A1A1A',
+                    backgroundColor: '#FFFFFF',
+                    border: '2px solid #1E293B',
+                    borderRadius: '24px',
+                    padding: '36px 28px',
+                    position: 'relative',
+                    height: '100%',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    minHeight: '390px',
+                    boxShadow: '6px 6px 0px #1E293B',
                   }}
                 >
-                  {current.author}
-                </div>
-                <div style={{ fontSize: '14px', color: '#57534E', fontWeight: 400, marginTop: '2px' }}>
-                  {current.role}
-                </div>
-              </div>
-            </div>
+                  <div>
+                    {/* Rating Stars and Quote Icon */}
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: '20px',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: '4px',
+                          backgroundColor: '#FEF08A',
+                          border: '1.5px solid #1E293B',
+                          padding: '4px 10px',
+                          borderRadius: '9999px',
+                          boxShadow: '2px 2px 0px #1E293B',
+                        }}
+                      >
+                        {Array.from({ length: item.rating }).map((_, idx) => (
+                          <span key={idx} style={{ color: '#D97706', fontSize: '13px' }}>
+                            ★
+                          </span>
+                        ))}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: '44px',
+                          color: '#8B5CF6',
+                          lineHeight: 0.8,
+                          fontFamily: 'serif',
+                          fontWeight: 'bold',
+                        }}
+                      >
+                        “
+                      </div>
+                    </div>
 
-            {/* Pagination "1 / 4" + Prev/Next Circular Buttons */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <span
-                className="mono-label"
-                style={{ fontSize: '12px', fontWeight: 500, color: '#57534E', marginRight: '4px' }}
-              >
-                {activeIdx + 1} / {testimonials.length}
-              </span>
-              <button
-                type="button"
-                aria-label="Previous testimonial"
-                onClick={handlePrev}
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '999px',
-                  border: '1px solid #E5E0D8',
-                  backgroundColor: '#FFFFFF',
-                  color: '#1A1A1A',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-                className="hover:border-[#E85D3F] hover:text-[#E85D3F]"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next testimonial"
-                onClick={handleNext}
-                style={{
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '999px',
-                  border: '1px solid #E5E0D8',
-                  backgroundColor: '#FFFFFF',
-                  color: '#1A1A1A',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-                className="hover:border-[#E85D3F] hover:text-[#E85D3F]"
-              >
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
+                    <p
+                      style={{
+                        fontSize: '15px',
+                        fontWeight: 500,
+                        color: '#334155',
+                        marginBottom: '24px',
+                        lineHeight: 1.65,
+                      }}
+                    >
+                      {item.text}
+                    </p>
+                  </div>
+
+                  {/* Footer details with Avatar & Metrics */}
+                  <div
+                    style={{
+                      borderTop: '2px solid #F1F5F9',
+                      paddingTop: '18px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      marginTop: 'auto',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div
+                        style={{
+                          position: 'relative',
+                          width: '42px',
+                          height: '42px',
+                          borderRadius: '50%',
+                          overflow: 'hidden',
+                          border: '2px solid #1E293B',
+                          boxShadow: '2px 2px 0px #1E293B',
+                        }}
+                      >
+                        <Image
+                          src={item.avatar}
+                          alt={item.author}
+                          fill
+                          style={{ objectFit: 'cover' }}
+                          sizes="42px"
+                        />
+                      </div>
+                      <div>
+                        <div
+                          style={{
+                            fontFamily: "'Outfit', system-ui, sans-serif",
+                            fontSize: '14px',
+                            fontWeight: 800,
+                            color: '#1E293B',
+                          }}
+                        >
+                          {item.author}
+                        </div>
+                        <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>
+                          {item.role}
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      style={{
+                        backgroundColor: '#FFFFFF',
+                        border: '1.5px solid #1E293B',
+                        boxShadow: '2px 2px 0px #1E293B',
+                        padding: '4px 10px',
+                        borderRadius: '9999px',
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          color: item.metricColor,
+                          fontFamily: "'Outfit'",
+                        }}
+                      >
+                        {item.metrics}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
         </div>
 
         {/* Philosophy Quote Banner */}
         <div
+          className="sticker-card"
           style={{
-            marginTop: '48px',
-            padding: '44px 32px',
+            marginTop: '32px',
+            padding: '50px 36px',
             textAlign: 'center',
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #E5E0D8',
-            borderRadius: '20px',
+            backgroundColor: '#FEF08A',
+            border: '3px solid #1E293B',
+            boxShadow: '8px 8px 0px 0px #1E293B',
+            borderRadius: '28px',
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
+
           <div
             style={{
-              fontFamily: "'IBM Plex Serif', Georgia, serif",
-              fontSize: 'clamp(24px, 3.6vw, 40px)',
-              color: '#1A1A1A',
-              fontWeight: 400,
-              letterSpacing: '-0.02em',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: 'clamp(26px, 4vw, 44px)',
+              color: '#1E293B',
+              fontWeight: 900,
+              letterSpacing: '-0.5px',
               lineHeight: 1.25,
             }}
           >
             “Design is not just what it looks like.{' '}
-            <span style={{ color: '#E85D3F' }}>Design is how it works.</span>”
+            <span
+              style={{
+                backgroundColor: '#8B5CF6',
+                color: '#FFFFFF',
+                padding: '2px 14px',
+                borderRadius: '12px',
+                border: '2px solid #1E293B',
+                boxShadow: '3px 3px 0px #1E293B',
+                display: 'inline-block',
+                transform: 'rotate(-1deg)',
+              }}
+            >
+              Design is how it works.
+            </span>
+            ”
           </div>
         </div>
       </div>

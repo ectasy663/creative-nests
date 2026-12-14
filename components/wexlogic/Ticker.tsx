@@ -14,22 +14,25 @@ function TickerItem({ text, i }: { text: string; i: number }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center' }}>
       <span
-        className="mono-label"
         style={{
-          fontSize: '12px',
-          fontWeight: 500,
-          color: i % 2 === 0 ? '#1A1A1A' : '#57534E',
-          padding: '0 22px',
+          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontSize: '15px',
+          fontWeight: 800,
+          letterSpacing: '0.5px',
+          textTransform: 'uppercase',
+          color: i % 2 === 0 ? '#1E293B' : '#475569',
+          padding: '0 20px',
         }}
       >
         {text}
       </span>
       <span
         style={{
-          color: '#D6D0C4',
-          padding: '0 4px',
-          fontSize: '12px',
-          fontWeight: 500,
+          color: '#1E293B',
+          padding: '0 8px',
+          fontSize: '14px',
+          fontWeight: 900,
+          opacity: 0.4,
         }}
         aria-hidden="true"
       >
@@ -45,11 +48,12 @@ export function Ticker() {
   return (
     <div
       style={{
-        backgroundColor: '#FFFFFF',
-        borderBottom: '1px solid #E5E0D8',
-        borderTop: '1px solid #E5E0D8',
-        padding: '16px 0',
+        backgroundColor: '#FBBF24',
+        borderBottom: '2px solid #1E293B',
+        borderTop: '2px solid #1E293B',
+        padding: '14px 0',
         overflow: 'hidden',
+        boxShadow: '0 4px 0px rgba(30, 41, 59, 0.08)',
         position: 'relative',
         width: '100%',
       }}

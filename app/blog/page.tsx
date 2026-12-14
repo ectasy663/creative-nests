@@ -4,348 +4,365 @@ import { Header } from '@/components/wexlogic/Header'
 import { Footer } from '@/components/wexlogic/Footer'
 import { CTABanner } from '@/components/wexlogic/CTABanner'
 import { getBlogPosts } from '@/lib/db'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 
 export const metadata = {
   title: 'Insights & Technical Blog — WexLogic',
   description: 'Read the latest guides and engineering insights on CGI animation, Next.js setups, paid advertising, and bespoke database architectures from WexLogic.',
   alternates: {
-    canonical: 'https://wexlogic.com/blog',
-  },
+    canonical: 'https://wexlogic.com/blog'
+  }
 }
 
 export default function BlogListingPage() {
   const posts = getBlogPosts()
-  const featuredPost = posts[0]
-  const remainingPosts = posts.slice(1)
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', color: '#1A1A1A', backgroundColor: '#F6F4EF' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
 
-      {/* Editorial Hero Header */}
+      {/* Hero Section with Vibrant Flanked Neobrutalist Stickers Layout */}
       <section
         style={{
+          backgroundColor: '#FFFFFF',
+          padding: '20px 16px 32px',
+          borderBottom: '2px solid #1E293B',
           position: 'relative',
           overflow: 'hidden',
-          backgroundColor: '#F6F4EF',
-          padding: '48px 16px 48px',
-          borderBottom: '1px solid #E5E0D8',
+          width: '100%',
           boxSizing: 'border-box',
         }}
       >
-        <div className="container-tech" style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '20px', maxWidth: '820px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-              <span className="badge-pill">INSIGHTS & GUIDES</span>
-              <span className="mono-label" style={{ fontSize: '11px', color: '#78716C', fontWeight: 500 }}>
-                {posts.length} ARTICLES · UPDATED WEEKLY
+        {/* Decorative Memphis Background Accents */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '-20px',
+            left: '2%',
+            width: '80px',
+            height: '80px',
+            borderRadius: '50%',
+            backgroundColor: '#FEF08A',
+            border: '2px solid #1E293B',
+            boxShadow: '3px 3px 0px #1E293B',
+            opacity: 0.6,
+            pointerEvents: 'none',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: '-20px',
+            right: '2%',
+            width: '74px',
+            height: '74px',
+            borderRadius: '16px',
+            backgroundColor: '#FBCFE8',
+            border: '2px solid #1E293B',
+            boxShadow: '3px 3px 0px #1E293B',
+            transform: 'rotate(12deg)',
+            opacity: 0.6,
+            pointerEvents: 'none',
+          }}
+          aria-hidden="true"
+        />
+
+        <div
+          style={{
+            maxWidth: '1560px',
+            width: '100%',
+            margin: '0 auto',
+            padding: '0 6px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '24px',
+            position: 'relative',
+            zIndex: 2,
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Left Flank Card: Knowledge Base Highlights */}
+          <div
+            className="hidden xl:block"
+            style={{
+              flex: '0 0 260px',
+              backgroundColor: '#FEFCE8',
+              border: '2px solid #1E293B',
+              borderRadius: '20px',
+              padding: '18px 16px',
+              boxShadow: '5px 5px 0px #1E293B',
+              transform: 'rotate(-2deg)',
+            }}
+          >
+            <div style={{ marginBottom: '10px' }}>
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontFamily: "'Outfit'",
+                  fontWeight: 900,
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#854D0E',
+                  backgroundColor: '#FDE047',
+                  padding: '2px 8px',
+                  borderRadius: '9999px',
+                  border: '1.5px solid #1E293B',
+                }}
+              >
+                KNOWLEDGE BASE
+              </span>
+            </div>
+            <div style={{ fontFamily: "'Outfit'", fontSize: '18px', fontWeight: 900, color: '#1E293B', lineHeight: 1.2, marginBottom: '8px' }}>
+              Production Blueprints
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {['CGI & VFX Breakdowns', 'Next.js 16 Web Apps', 'Paid Acquisition ROI'].map((item, i) => (
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#1E293B' }}>
+                  <span style={{ color: '#8B5CF6', fontWeight: 900 }}>✦</span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Center: Main Headline, Badge, Subtitle & Topic Pills */}
+          <div style={{ flex: '1 1 500px', textAlign: 'center', minWidth: '280px' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+              <span className="badge-pill badge-violet">
+                <Sparkles size={13} className="text-white" />
+                INSIGHTS & GUIDES
               </span>
             </div>
 
             <h1
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(42px, 6.5vw, 76px)',
-                fontWeight: 400,
-                lineHeight: 1.04,
-                color: '#1A1A1A',
-                letterSpacing: '-0.025em',
-                margin: 0,
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: 'clamp(38px, 5.5vw, 68px)',
+                fontWeight: 900,
+                lineHeight: 1.05,
+                marginBottom: '14px',
+                color: '#1E293B',
+                letterSpacing: '-1.5px',
               }}
             >
-              WexLogic <span style={{ color: '#E85D3F' }}>Blog</span>
+              WexLogic{' '}
+              <span
+                style={{
+                  backgroundColor: '#FBBF24',
+                  padding: '2px 14px',
+                  borderRadius: '16px',
+                  border: '3px solid #1E293B',
+                  boxShadow: '4px 4px 0px #1E293B',
+                  display: 'inline-block',
+                  transform: 'rotate(-1deg)',
+                }}
+              >
+                Blog
+              </span>
             </h1>
 
             <p
               style={{
-                fontSize: '17px',
-                color: '#57534E',
-                maxWidth: '62ch',
-                lineHeight: 1.68,
-                margin: 0,
+                fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
+                fontSize: 'clamp(15px, 1.8vw, 17px)',
+                color: '#1E293B',
+                maxWidth: '600px',
+                margin: '0 auto 18px',
+                lineHeight: 1.6,
+                fontWeight: 600,
               }}
             >
               Our team shares actionable guides, production blueprints, and growth case histories
               across CGI ads, Next.js architecture, and high-conversion funnels.
             </p>
 
-            {/* Clean Monospace Topic Chips */}
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', paddingTop: '4px' }}>
-              {['CGI & VFX', 'Next.js 16', 'Meta Ads', 'Growth SEO', 'Brand Systems'].map((tag) => (
+            {/* Topic Badges row */}
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              {[
+                { tag: 'CGI & VFX', bg: '#F5F3FF', border: '#8B5CF6' },
+                { tag: 'Next.js 16', bg: '#FFF1F2', border: '#F472B6' },
+                { tag: 'Meta Ads', bg: '#FEFCE8', border: '#FBBF24' },
+                { tag: 'Growth SEO', bg: '#ECFDF5', border: '#34D399' },
+                { tag: 'Brand Systems', bg: '#F5F3FF', border: '#8B5CF6' },
+              ].map((topic, idx) => (
                 <span
-                  key={tag}
-                  className="mono-label"
+                  key={idx}
                   style={{
                     fontSize: '11px',
-                    fontWeight: 500,
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E5E0D8',
-                    color: '#57534E',
-                    padding: '6px 14px',
-                    borderRadius: '999px',
+                    fontWeight: 800,
+                    fontFamily: "'Outfit'",
+                    backgroundColor: topic.bg,
+                    border: `1.5px solid ${topic.border}`,
+                    color: '#1E293B',
+                    padding: '3px 10px',
+                    borderRadius: '9999px',
+                    boxShadow: '2px 2px 0px #1E293B',
                   }}
                 >
-                  #{tag}
+                  #{topic.tag}
                 </span>
               ))}
+            </div>
+          </div>
+
+          {/* Right Flank Card: Engineering & Standards */}
+          <div
+            className="hidden xl:block"
+            style={{
+              flex: '0 0 260px',
+              backgroundColor: '#F5F3FF',
+              border: '2px solid #1E293B',
+              borderRadius: '20px',
+              padding: '18px 16px',
+              boxShadow: '5px 5px 0px #1E293B',
+              transform: 'rotate(2deg)',
+            }}
+          >
+            <div style={{ marginBottom: '10px' }}>
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontFamily: "'Outfit'",
+                  fontWeight: 900,
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#6D28D9',
+                  backgroundColor: '#DDD6FE',
+                  padding: '2px 8px',
+                  borderRadius: '9999px',
+                  border: '1.5px solid #1E293B',
+                }}
+              >
+                WEEKLY DROPS
+              </span>
+            </div>
+            <div style={{ fontFamily: "'Outfit'", fontSize: '18px', fontWeight: 900, color: '#1E293B', lineHeight: 1.2, marginBottom: '8px' }}>
+              Zero Bloat Guides
+            </div>
+            <p style={{ fontSize: '12px', color: '#475569', lineHeight: 1.5, margin: '0 0 10px', fontWeight: 600 }}>
+              Practical strategies straight from live client deployments & VFX pipelines.
+            </p>
+            <div style={{ fontSize: '11px', fontWeight: 800, color: '#8B5CF6', fontFamily: "'Outfit'" }}>
+              UPDATED WEEKLY →
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Lead Story + Editorial Grid */}
+      {/* Grid listing */}
       <section
-        className="section-shell"
         style={{
-          backgroundColor: '#F6F4EF',
-          borderBottom: '1px solid #E5E0D8',
+          padding: '44px 16px 64px',
+          maxWidth: '1560px',
+          width: '100%',
+          margin: '0 auto',
+          boxSizing: 'border-box',
         }}
       >
-        <div className="container-tech">
-          {/* Featured Lead Story */}
-          {featuredPost && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+          {posts.map((post) => (
             <article
-              className="sticker-card group"
+              key={post.slug}
+              className="sticker-card"
               style={{
+                display: 'flex',
+                flexDirection: 'column',
+                minHeight: '480px',
                 backgroundColor: '#FFFFFF',
+                border: '2px solid #1E293B',
                 borderRadius: '24px',
                 overflow: 'hidden',
-                marginBottom: '48px',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                boxShadow: '6px 6px 0px #1E293B',
               }}
             >
-              <Link
-                href={`/blog/${featuredPost.slug}`}
-                style={{
-                  position: 'relative',
-                  minHeight: 'clamp(220px, 32vw, 360px)',
-                  display: 'block',
-                  overflow: 'hidden',
-                  backgroundColor: '#F7F7F8',
-                }}
-              >
+              {/* Image Container with 2px border */}
+              <div style={{ position: 'relative', width: '100%', height: '210px', borderBottom: '2px solid #1E293B' }}>
                 <Image
-                  src={featuredPost.coverImage}
-                  alt={featuredPost.title}
+                  src={post.coverImage}
+                  alt={post.title}
                   fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  style={{ objectFit: 'cover', transition: 'transform 0.35s ease-out' }}
-                  className="group-hover:scale-[1.03]"
+                  style={{ objectFit: 'cover' }}
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
-              </Link>
+                <div style={{ position: 'absolute', top: '16px', left: '16px' }}>
+                  <span className="badge-pill badge-yellow" style={{ fontSize: '10px', padding: '4px 10px' }}>
+                    {post.category}
+                  </span>
+                </div>
+              </div>
 
-              <div
-                style={{
-                  padding: 'clamp(28px, 4vw, 48px)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '24px',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '20px' }}>
-                    <span className="badge-pill">FEATURED · {featuredPost.category}</span>
-                    <span className="mono-label" style={{ fontSize: '11px', color: '#A1A1AA', fontWeight: 600 }}>
-                      {featuredPost.date} · {featuredPost.readTime}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                      fontSize: 'clamp(26px, 3vw, 34px)',
-                      fontWeight: 600,
-                      color: '#1A1A1A',
-                      lineHeight: 1.18,
-                      letterSpacing: '-0.02em',
-                      marginBottom: '16px',
-                    }}
-                  >
-                    <Link href={`/blog/${featuredPost.slug}`} style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-[#E85D3F] transition-colors">
-                      {featuredPost.title}
-                    </Link>
-                  </h2>
-
-                  <p style={{ fontSize: '16px', lineHeight: 1.68, color: '#57534E', margin: 0, maxWidth: '58ch' }}>
-                    {featuredPost.excerpt}
-                  </p>
+              {/* Content Panel */}
+              <div style={{ padding: '28px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                <div style={{ display: 'flex', gap: '8px', fontSize: '12px', color: '#64748B', marginBottom: '10px', fontWeight: 600 }}>
+                  <span>{post.date}</span>
+                  <span>•</span>
+                  <span>{post.readTime}</span>
                 </div>
 
+                <h2
+                  style={{
+                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontSize: '22px',
+                    fontWeight: 800,
+                    color: '#1E293B',
+                    lineHeight: 1.3,
+                    marginBottom: '10px',
+                    letterSpacing: '-0.5px',
+                  }}
+                >
+                  <Link href={`/blog/${post.slug}`} style={{ color: '#1E293B', textDecoration: 'none' }} className="hover:text-purple-600">
+                    {post.title}
+                  </Link>
+                </h2>
+
+                <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#64748B', marginBottom: '24px', flexGrow: 1, fontWeight: 500 }}>
+                  {post.excerpt}
+                </p>
+
+                {/* Author row */}
                 <div
                   style={{
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    borderTop: '1px solid #E5E0D8',
-                    paddingTop: '20px',
-                    gap: '16px',
-                    flexWrap: 'wrap',
+                    borderTop: '2px solid #F1F5F9',
+                    paddingTop: '16px',
+                    marginTop: 'auto',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div
                       style={{
                         position: 'relative',
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '999px',
+                        width: '34px',
+                        height: '34px',
+                        borderRadius: '50%',
                         overflow: 'hidden',
-                        border: '1px solid #E4E4E7',
+                        border: '1.5px solid #1E293B',
                       }}
                     >
-                      <Image src={featuredPost.author.avatar} alt={featuredPost.author.name} fill style={{ objectFit: 'cover' }} />
+                      <Image src={post.author.avatar} alt={post.author.name} fill style={{ objectFit: 'cover' }} />
                     </div>
                     <div>
-                      <div style={{ fontSize: '14px', fontWeight: 600, color: '#0A0A0A' }}>{featuredPost.author.name}</div>
-                      <div style={{ fontSize: '12px', color: '#52525B' }}>{featuredPost.author.role}</div>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#1E293B', fontFamily: "'Outfit'" }}>{post.author.name}</div>
+                      <div style={{ fontSize: '10px', color: '#64748B', fontWeight: 600 }}>{post.author.role}</div>
                     </div>
                   </div>
-
-                  <Link href={`/blog/${featuredPost.slug}`} className="candy-btn-primary" style={{ padding: '11px 22px', fontSize: '13.5px' }}>
-                    <span>Read Article</span>
-                    <ArrowRight size={14} strokeWidth={2.2} />
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    className="candy-btn-secondary"
+                    style={{ padding: '6px 14px', fontSize: '11px', boxShadow: '2px 2px 0px #1E293B' }}
+                  >
+                    <span>Read</span>
+                    <ArrowRight size={12} strokeWidth={3} />
                   </Link>
                 </div>
               </div>
             </article>
-          )}
-
-          {/* Remaining Articles Grid */}
-          {remainingPosts.length > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '24px' }}>
-              {remainingPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="sticker-card group"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    backgroundColor: '#FFFFFF',
-                    borderRadius: '20px',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <Link
-                    href={`/blog/${post.slug}`}
-                    style={{
-                      position: 'relative',
-                      width: '100%',
-                      aspectRatio: '16 / 10',
-                      display: 'block',
-                      overflow: 'hidden',
-                      backgroundColor: '#F7F7F8',
-                      borderBottom: '1px solid #E4E4E7',
-                    }}
-                  >
-                    <Image
-                      src={post.coverImage}
-                      alt={post.title}
-                      fill
-                      style={{ objectFit: 'cover', transition: 'transform 0.3s ease-out' }}
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="group-hover:scale-[1.03]"
-                    />
-                    <div style={{ position: 'absolute', top: '14px', left: '14px' }}>
-                      <span
-                        className="mono-label"
-                        style={{
-                          fontSize: '10px',
-                          fontWeight: 600,
-                          backgroundColor: '#FFFFFF',
-                          color: '#0A0A0A',
-                          border: '1px solid #E4E4E7',
-                          padding: '5px 10px',
-                          borderRadius: '999px',
-                        }}
-                      >
-                        {post.category}
-                      </span>
-                    </div>
-                  </Link>
-
-                  <div style={{ padding: '28px', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                    <div className="mono-label" style={{ display: 'flex', gap: '8px', fontSize: '11px', color: '#A1A1AA', marginBottom: '12px', fontWeight: 600 }}>
-                      <span>{post.date}</span>
-                      <span>·</span>
-                      <span>{post.readTime}</span>
-                    </div>
-
-                    <h3
-                      style={{
-                        fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                        fontSize: '21px',
-                        fontWeight: 600,
-                        color: '#1A1A1A',
-                        lineHeight: 1.25,
-                        marginBottom: '12px',
-                      }}
-                    >
-                      <Link href={`/blog/${post.slug}`} style={{ color: 'inherit', textDecoration: 'none' }} className="hover:text-[#E85D3F] transition-colors">
-                        {post.title}
-                      </Link>
-                    </h3>
-
-                    <p style={{ fontSize: '15px', lineHeight: 1.68, color: '#57534E', marginBottom: '24px', flexGrow: 1 }}>
-                      {post.excerpt}
-                    </p>
-
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        borderTop: '1px solid #E5E0D8',
-                        paddingTop: '16px',
-                        marginTop: 'auto',
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <div
-                          style={{
-                            position: 'relative',
-                            width: '34px',
-                            height: '34px',
-                            borderRadius: '999px',
-                            overflow: 'hidden',
-                            border: '1px solid #E5E0D8',
-                          }}
-                        >
-                          <Image src={post.author.avatar} alt={post.author.name} fill style={{ objectFit: 'cover' }} />
-                        </div>
-                        <div>
-                          <div style={{ fontSize: '13px', fontWeight: 600, color: '#1A1A1A' }}>{post.author.name}</div>
-                          <div style={{ fontSize: '11px', color: '#57534E' }}>{post.author.role}</div>
-                        </div>
-                      </div>
-
-                      <Link
-                        href={`/blog/${post.slug}`}
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          fontSize: '13px',
-                          fontWeight: 500,
-                          color: '#1A1A1A',
-                          textDecoration: 'underline',
-                          textUnderlineOffset: '4px',
-                          textDecorationColor: '#E85D3F',
-                        }}
-                        className="hover:text-[#E85D3F]"
-                      >
-                        <span>Read</span>
-                        <ArrowRight size={13} strokeWidth={2.2} />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
       </section>
 

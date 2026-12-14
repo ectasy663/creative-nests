@@ -47,26 +47,30 @@ export function TypewriterText() {
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '8px',
+        marginBottom: '18px',
         minHeight: '38px',
         backgroundColor: '#FFFFFF',
-        border: '1px solid #E5E0D8',
-        borderRadius: '999px',
-        padding: '6px 16px 6px 8px',
+        border: '2px solid #1E293B',
+        borderRadius: '12px',
+        padding: '6px 14px',
+        boxShadow: '3px 3px 0px #1E293B',
         maxWidth: '100%',
         boxSizing: 'border-box',
       }}
       aria-live="polite"
     >
       <span
-        className="mono-label"
         style={{
-          fontSize: '10px',
-          fontWeight: 600,
-          backgroundColor: '#E85D3F',
+          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontSize: '11px',
+          fontWeight: 900,
+          backgroundColor: '#8B5CF6',
           color: '#FFFFFF',
-          padding: '4px 10px',
-          borderRadius: '999px',
+          padding: '2px 8px',
+          borderRadius: '9999px',
+          textTransform: 'uppercase',
+          letterSpacing: '1px',
           flexShrink: 0,
         }}
       >
@@ -74,11 +78,11 @@ export function TypewriterText() {
       </span>
       <span
         style={{
-          fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-          fontSize: 'clamp(14px, 2vw, 15.5px)',
-          fontWeight: 500,
-          color: '#1A1A1A',
-          letterSpacing: '-0.01em',
+          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontSize: 'clamp(14px, 2.2vw, 17px)',
+          fontWeight: 800,
+          color: '#1E293B',
+          letterSpacing: '-0.3px',
           whiteSpace: 'nowrap',
           overflow: 'hidden',
           textOverflow: 'ellipsis',
@@ -90,7 +94,7 @@ export function TypewriterText() {
             display: 'inline-block',
             width: '2px',
             height: '1.1em',
-            backgroundColor: '#E85D3F',
+            backgroundColor: '#8B5CF6',
             marginLeft: '3px',
             verticalAlign: 'middle',
             animation: 'cursorBlink 1s infinite',

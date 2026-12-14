@@ -1,6 +1,6 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { DirectCallWidget } from '@/components/wexlogic/DirectCallWidget'
+import { CookieConsent } from '@/components/wexlogic/CookieConsent'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#F6F4EF',
+  themeColor: '#FFFDF5',
 }
 
 export default function RootLayout({
@@ -49,17 +49,18 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className="antialiased text-[#1A1A1A] bg-[#F6F4EF] selection:bg-[#E85D3F] selection:text-white min-h-screen"
-        style={{ fontFamily: "'IBM Plex Sans', system-ui, sans-serif" }}
+        className="antialiased text-[#1E293B] bg-[#FFFDF5] selection:bg-[#F472B6] selection:text-white min-h-screen"
+        style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
       >
+        <div className="fixed inset-0 pointer-events-none bg-dot-pattern opacity-60 z-[-1]" aria-hidden="true" />
         {children}
         <DirectCallWidget />
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <CookieConsent />
       </body>
     </html>
   )

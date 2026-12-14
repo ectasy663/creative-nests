@@ -44,42 +44,45 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        backgroundColor: 'rgba(26, 26, 26, 0.72)',
+        backgroundColor: 'rgba(30, 41, 59, 0.7)',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '12px',
+        padding: '20px',
         cursor: 'zoom-out',
       }}
     >
       <div
         onClick={e => e.stopPropagation()}
-        className="project-modal-grid"
         style={{
-          backgroundColor: '#FFFFFF',
-          border: '1px solid #E5E0D8',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.22)',
+          backgroundColor: '#FFFDF5',
+          border: '3px solid #1E293B',
+          boxShadow: '12px 12px 0px 0px #1E293B',
           width: '100%',
-          maxWidth: '1040px',
-          maxHeight: '92vh',
-          borderRadius: '20px',
+          maxWidth: '1000px',
+          maxHeight: '90vh',
+          borderRadius: '24px',
           overflowY: 'auto',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
           cursor: 'default',
         }}
       >
         {/* Left Side: Media Section */}
-        <div className="project-modal-media" style={{ padding: 'clamp(16px, 4vw, 32px)', backgroundColor: '#F6F4EF' }}>
+        <div style={{ padding: 'clamp(16px, 4vw, 32px)', borderRight: '2px solid #1E293B', backgroundColor: '#F8FAFC' }}>
           {project.videos && project.videos.length > 0 ? (
             <div>
               <div
-                className="mono-label"
                 style={{
-                  fontSize: '11px',
-                  color: '#E85D3F',
+                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontSize: '12px',
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#8B5CF6',
                   marginBottom: '12px',
-                  fontWeight: 500,
+                  fontWeight: 800,
                 }}
               >
                 CGI & VFX Showcases (Select to play)
@@ -90,11 +93,12 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                 style={{
                   width: '100%',
                   height: '320px',
-                  borderRadius: '14px',
+                  borderRadius: '16px',
                   overflow: 'hidden',
-                  backgroundColor: '#1A1A1A',
+                  backgroundColor: '#000000',
                   marginBottom: '16px',
-                  border: '1px solid #E5E0D8',
+                  border: '2px solid #1E293B',
+                  boxShadow: '4px 4px 0px #1E293B',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -125,18 +129,20 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                     <button
                       key={idx}
                       onClick={() => setActiveVideo(vid)}
-                      className="mono-label"
                       style={{
                         padding: '10px 12px',
-                        border: isSelected ? '1px solid #1A1A1A' : '1px solid #E5E0D8',
-                        backgroundColor: isSelected ? '#1A1A1A' : '#FFFFFF',
+                        border: '2px solid #1E293B',
+                        backgroundColor: isSelected ? '#FBBF24' : '#FFFFFF',
+                        boxShadow: isSelected ? '3px 3px 0px #1E293B' : '2px 2px 0px #CBD5E1',
                         cursor: 'pointer',
-                        borderRadius: '999px',
-                        color: isSelected ? '#FFFFFF' : '#1A1A1A',
-                        fontSize: '11px',
-                        fontWeight: 500,
+                        borderRadius: '12px',
+                        color: '#1E293B',
+                        fontSize: '12px',
+                        fontWeight: 800,
+                        fontFamily: "'Outfit'",
                         textAlign: 'center',
-                        transition: 'all 0.2s ease',
+                        textTransform: 'uppercase',
+                        transition: 'all 0.2s',
                       }}
                     >
                       ▶ Clip {idx + 1}
@@ -148,12 +154,14 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
           ) : project.gallery && project.gallery.length > 0 ? (
             <div>
               <div
-                className="mono-label"
                 style={{
-                  fontSize: '11px',
-                  color: '#E85D3F',
+                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontSize: '12px',
+                  letterSpacing: '1px',
+                  textTransform: 'uppercase',
+                  color: '#8B5CF6',
                   marginBottom: '12px',
-                  fontWeight: 500,
+                  fontWeight: 800,
                 }}
               >
                 Image Gallery (Click to preview)
@@ -165,11 +173,12 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   position: 'relative',
                   width: '100%',
                   height: '320px',
-                  borderRadius: '14px',
+                  borderRadius: '16px',
                   overflow: 'hidden',
                   backgroundColor: '#FFFFFF',
                   marginBottom: '16px',
-                  border: '1px solid #E5E0D8',
+                  border: '2px solid #1E293B',
+                  boxShadow: '4px 4px 0px #1E293B',
                 }}
               >
                 <img
@@ -195,10 +204,11 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                       style={{
                         position: 'relative',
                         padding: 0,
-                        border: isSelected ? '2px solid #E85D3F' : '1px solid #E5E0D8',
+                        border: '2px solid #1E293B',
                         backgroundColor: '#FFFFFF',
+                        boxShadow: isSelected ? '3px 3px 0px #8B5CF6' : 'none',
                         cursor: 'pointer',
-                        borderRadius: '10px',
+                        borderRadius: '8px',
                         overflow: 'hidden',
                         aspectRatio: '1',
                       }}
@@ -224,10 +234,11 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                 position: 'relative',
                 width: '100%',
                 height: '360px',
-                borderRadius: '14px',
+                borderRadius: '16px',
                 overflow: 'hidden',
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E0D8',
+                border: '2px solid #1E293B',
+                boxShadow: '4px 4px 0px #1E293B',
               }}
             >
               <img
@@ -245,50 +256,49 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
         </div>
 
         {/* Right Side: Information Panel */}
-        <div style={{ padding: 'clamp(20px, 4vw, 36px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFFFF' }}>
+        <div style={{ padding: 'clamp(16px, 4vw, 36px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFDF5' }}>
           <div>
             {/* Header tags */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', gap: '12px' }}>
-              <span className="badge-pill">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
+              <span className="badge-pill badge-yellow">
                 {project.category}
               </span>
               <button
                 onClick={onClose}
-                className="mono-label"
                 style={{
-                  backgroundColor: '#F6F4EF',
-                  border: '1px solid #E5E0D8',
-                  color: '#1A1A1A',
+                  backgroundColor: '#FFFFFF',
+                  border: '2px solid #1E293B',
+                  boxShadow: '2px 2px 0px #1E293B',
+                  color: '#1E293B',
                   cursor: 'pointer',
-                  padding: '8px 14px',
-                  borderRadius: '999px',
-                  fontSize: '11px',
-                  fontWeight: 500,
-                  display: 'inline-flex',
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  fontFamily: "'Outfit'",
+                  display: 'flex',
                   alignItems: 'center',
-                  gap: '6px',
-                  transition: 'border-color 0.2s ease, background-color 0.2s ease',
+                  gap: '4px',
                 }}
               >
                 <span>Close</span>
-                <X size={13} strokeWidth={2} />
+                <X size={14} strokeWidth={3} />
               </button>
             </div>
 
             <h3
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(24px, 3vw, 30px)',
-                fontWeight: 400,
-                color: '#1A1A1A',
-                lineHeight: 1.15,
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: '28px',
+                fontWeight: 900,
+                color: '#1E293B',
+                lineHeight: 1.2,
                 marginBottom: '12px',
-                letterSpacing: '-0.02em',
               }}
             >
               {project.title}
             </h3>
-            <p style={{ fontSize: '15px', color: '#57534E', lineHeight: 1.68, marginBottom: '24px', fontWeight: 400 }}>
+            <p style={{ fontSize: '15px', color: '#64748B', lineHeight: 1.6, marginBottom: '24px', fontWeight: 500 }}>
               {project.desc}
             </p>
 
@@ -298,39 +308,39 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="candy-btn-primary"
-                  style={{ padding: '10px 22px', fontSize: '13px' }}
+                  className="candy-btn-secondary"
+                  style={{ padding: '8px 18px', fontSize: '13px' }}
                 >
                   <span>Visit Live Site</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={14} />
                 </a>
               </div>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px', borderTop: '1px solid #E5E0D8', paddingTop: '20px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
               <div>
-                <div className="mono-label" style={{ fontSize: '11px', color: '#E85D3F', fontWeight: 500, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#8B5CF6', fontWeight: 800, marginBottom: '4px' }}>
                   About the Project
                 </div>
-                <div style={{ fontSize: '14.5px', color: '#57534E', lineHeight: 1.65, fontWeight: 400 }}>{project.about}</div>
+                <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.about}</div>
               </div>
               <div>
-                <div className="mono-label" style={{ fontSize: '11px', color: '#E85D3F', fontWeight: 500, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#F472B6', fontWeight: 800, marginBottom: '4px' }}>
                   The Challenge
                 </div>
-                <div style={{ fontSize: '14.5px', color: '#57534E', lineHeight: 1.65, fontWeight: 400 }}>{project.challenge}</div>
+                <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.challenge}</div>
               </div>
               <div>
-                <div className="mono-label" style={{ fontSize: '11px', color: '#E85D3F', fontWeight: 500, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#34D399', fontWeight: 800, marginBottom: '4px' }}>
                   Our Solution
                 </div>
-                <div style={{ fontSize: '14.5px', color: '#57534E', lineHeight: 1.65, fontWeight: 400 }}>{project.solution}</div>
+                <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.solution}</div>
               </div>
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid #E5E0D8', paddingTop: '18px' }}>
-            <div className="mono-label" style={{ fontSize: '11px', color: '#1A1A1A', fontWeight: 500, marginBottom: '10px' }}>
+          <div>
+            <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#1E293B', fontWeight: 800, marginBottom: '10px' }}>
               Key Deliverables
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -339,12 +349,13 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   key={i}
                   style={{
                     fontSize: '12px',
-                    fontWeight: 500,
-                    color: '#1A1A1A',
-                    backgroundColor: '#F6F4EF',
-                    border: '1px solid #E5E0D8',
-                    padding: '6px 14px',
-                    borderRadius: '999px',
+                    fontWeight: 700,
+                    color: '#1E293B',
+                    backgroundColor: '#FFFFFF',
+                    border: '1.5px solid #1E293B',
+                    boxShadow: '2px 2px 0px #CBD5E1',
+                    padding: '4px 12px',
+                    borderRadius: '9999px',
                   }}
                 >
                   ✓ {res}
@@ -393,14 +404,15 @@ export function WorkSection({
 
       <section
         id="portfolio"
-        className="section-shell"
         style={{
-          backgroundColor: '#F6F4EF',
-          paddingTop: isFirstSection ? '72px' : undefined,
-          borderBottom: '1px solid #E5E0D8',
+          backgroundColor: '#FFFDF5',
+          padding: isFirstSection ? '4px 16px 56px' : '56px 16px',
+          borderBottom: '2px solid #1E293B',
+          width: '100%',
+          boxSizing: 'border-box',
         }}
       >
-        <div className="container-tech">
+        <div style={{ width: '100%', maxWidth: '1560px', margin: '0 auto', padding: '0 6px', boxSizing: 'border-box' }}>
           {/* Header */}
           <div
             style={{
@@ -409,42 +421,67 @@ export function WorkSection({
               alignItems: 'center',
               textAlign: 'center',
               marginBottom: '48px',
-              gap: '14px',
+              gap: '12px',
             }}
           >
-            <span className="badge-pill">
-              {featuredOnly ? 'Featured Portfolio' : 'Complete Showcase'}
-            </span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <span className="badge-pill badge-yellow">
+                <Sparkles size={13} className="text-[#1E293B]" />
+                {featuredOnly ? 'Featured Portfolio' : 'Complete Showcase'}
+              </span>
+            </div>
             <h2
               style={{
-                fontFamily: "'IBM Plex Serif', Georgia, serif",
-                fontSize: 'clamp(36px, 5vw, 56px)',
-                fontWeight: 400,
-                color: '#1A1A1A',
-                letterSpacing: '-0.025em',
-                lineHeight: 1.08,
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: 'clamp(36px, 5.5vw, 60px)',
+                fontWeight: 900,
+                color: '#1E293B',
+                letterSpacing: '-1px',
+                lineHeight: 1.1,
                 margin: 0,
               }}
             >
-              Selected <span style={{ color: '#E85D3F' }}>Work</span>
+              Selected{' '}
+              <span
+                style={{
+                  backgroundColor: '#F472B6',
+                  color: '#FFFFFF',
+                  padding: '2px 14px',
+                  borderRadius: '14px',
+                  border: '2px solid #1E293B',
+                  boxShadow: '3px 3px 0px #1E293B',
+                  display: 'inline-block',
+                  transform: 'rotate(1deg)',
+                }}
+              >
+                Work
+              </span>
             </h2>
-            <div className="mono-label" style={{ fontSize: '11px', fontWeight: 500, color: '#57534E' }}>
+            <div
+              style={{
+                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontSize: '13px',
+                letterSpacing: '1px',
+                textTransform: 'uppercase',
+                color: '#64748B',
+                fontWeight: 700,
+              }}
+            >
               {displayedProjects.length} Projects Shown
             </div>
           </div>
 
-          {/* Category Filter Chips */}
+          {/* Category Filter */}
           {!featuredOnly && (
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'center',
-                gap: '10px',
+                gap: '12px',
                 marginBottom: '48px',
                 overflowX: 'auto',
-                paddingBottom: '6px',
+                paddingBottom: '8px',
                 scrollbarWidth: 'none',
-                flexWrap: 'wrap',
               }}
             >
               {categories.map(category => {
@@ -453,18 +490,19 @@ export function WorkSection({
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className="mono-label"
                     style={{
-                      backgroundColor: isSelected ? '#1A1A1A' : '#FFFFFF',
-                      border: isSelected ? '1px solid #1A1A1A' : '1px solid #E5E0D8',
-                      color: isSelected ? '#FFFFFF' : '#57534E',
-                      padding: '8px 18px',
-                      borderRadius: '999px',
-                      fontSize: '11px',
-                      fontWeight: 500,
+                      backgroundColor: isSelected ? '#FBBF24' : '#FFFFFF',
+                      border: '2px solid #1E293B',
+                      boxShadow: isSelected ? '4px 4px 0px #1E293B' : '2px 2px 0px #CBD5E1',
+                      color: '#1E293B',
+                      padding: '8px 22px',
+                      borderRadius: '9999px',
+                      fontFamily: "'Outfit', system-ui, sans-serif",
+                      fontSize: '13px',
+                      fontWeight: 800,
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
-                      transition: 'all 0.2s ease',
+                      transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
                     }}
                   >
                     {category}
@@ -474,18 +512,20 @@ export function WorkSection({
             </div>
           )}
 
-          {/* Project Showcase Grid */}
+          {/* Projects Grid: 4 in one row on laptop / desktop */}
           <div className="work-projects-grid">
             {displayedProjects.length > 0 ? (
               displayedProjects.map((project, idx) => (
-                <ScrollReveal key={project.slug} delay={Math.min(idx * 75, 300)} style={{ height: '100%' }}>
+                <ScrollReveal key={project.slug} delay={idx * 90} style={{ height: '100%' }}>
                   <div
                     className="sticker-card group"
                     onClick={() => setActiveProject(project)}
                     style={{
                       backgroundColor: '#FFFFFF',
-                      borderRadius: '24px',
-                      padding: '24px',
+                      border: '2px solid #1E293B',
+                      borderRadius: '20px',
+                      padding: '16px 14px',
+                      boxShadow: '5px 5px 0px 0px #1E293B',
                       cursor: 'pointer',
                       display: 'flex',
                       flexDirection: 'column',
@@ -494,64 +534,54 @@ export function WorkSection({
                     }}
                   >
                     <div>
-                      {/* Top Status & Category Row */}
+                      {/* Category and tag pills */}
                       <div
                         style={{
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          marginBottom: '16px',
-                          gap: '8px',
-                          flexWrap: 'wrap',
+                          marginBottom: '12px',
                         }}
                       >
-                        <span
-                          className="mono-label"
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            fontSize: '11px',
-                            fontWeight: 500,
-                            color: '#1A1A1A',
-                            backgroundColor: '#F6F4EF',
-                            border: '1px solid #E5E0D8',
-                            padding: '5px 12px',
-                            borderRadius: '999px',
-                          }}
-                        >
-                          <span
-                            className="animate-pulse"
-                            style={{
-                              width: '7px',
-                              height: '7px',
-                              borderRadius: '999px',
-                              backgroundColor: '#10B981',
-                              display: 'inline-block',
-                            }}
-                          />
-                          LIVE · {project.category}
+                        <span className="badge-pill badge-mint" style={{ fontSize: '10.5px', padding: '3px 9px' }}>
+                          {project.category}
                         </span>
-
-                        <div className="mono-label" style={{ fontSize: '11px', color: '#78716C' }}>
-                          {project.tags.slice(0, 2).join(' · ')}
+                        <div style={{ display: 'flex', gap: '4px' }}>
+                          {project.tags.slice(0, 2).map(tag => (
+                            <span
+                              key={tag}
+                              style={{
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                color: '#64748B',
+                                backgroundColor: '#F1F5F9',
+                                padding: '2px 6px',
+                                borderRadius: '6px',
+                              }}
+                            >
+                              #{tag}
+                            </span>
+                          ))}
                         </div>
                       </div>
 
-                      {/* Image Frame */}
+                      {/* Image Preview Box with FULL SHOW contain rendering */}
                       <div
                         style={{
                           position: 'relative',
                           width: '100%',
-                          height: 'clamp(190px, 28vw, 250px)',
+                          height: '180px',
                           borderRadius: '14px',
                           overflow: 'hidden',
-                          marginBottom: '20px',
-                          backgroundColor: '#F6F4EF',
-                          border: '1px solid #E5E0D8',
+                          marginBottom: '14px',
+                          backgroundColor: '#F8FAFC',
+                          border: '2px solid #1E293B',
+                          boxShadow: '2px 2px 0px #1E293B',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
+                          padding: '6px',
+                          boxSizing: 'border-box',
                         }}
                       >
                         <img
@@ -559,14 +589,17 @@ export function WorkSection({
                           alt={project.title}
                           loading="lazy"
                           style={{
-                            width: '100%',
-                            height: '100%',
+                            maxWidth: '100%',
+                            maxHeight: '100%',
+                            width: 'auto',
+                            height: 'auto',
                             objectFit: 'contain',
                             objectPosition: 'center',
                             display: 'block',
-                            transition: 'transform 0.3s ease-out',
+                            margin: 'auto',
+                            transition: 'transform 0.35s ease',
                           }}
-                          className="group-hover:scale-[1.03]"
+                          className="group-hover:scale-105"
                           onError={(e) => {
                             const target = e.currentTarget as HTMLImageElement
                             target.onerror = null
@@ -578,72 +611,74 @@ export function WorkSection({
                       {/* Title */}
                       <h3
                         style={{
-                          fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                          fontSize: '22px',
-                          fontWeight: 600,
-                          color: '#1A1A1A',
+                          fontFamily: "'Outfit', system-ui, sans-serif",
+                          fontSize: '20px',
+                          fontWeight: 800,
+                          color: '#1E293B',
                           lineHeight: 1.25,
-                          marginBottom: '10px',
-                        }}
-                      >
-                        {project.title}
-                      </h3>
-
-                      {/* Description */}
-                      <p
-                        style={{
-                          fontSize: '15.5px',
-                          color: '#57534E',
-                          lineHeight: 1.68,
-                          marginBottom: '20px',
-                          maxWidth: '60ch',
-                        }}
-                      >
-                        {project.desc}
-                      </p>
-                    </div>
-
-                    {/* Card Footer */}
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        paddingTop: '16px',
-                        borderTop: '1px solid #E5E0D8',
+                        marginBottom: '8px',
+                        letterSpacing: '-0.5px',
                       }}
                     >
-                      <span className="mono-label" style={{ fontSize: '11px', fontWeight: 500, color: '#E85D3F' }}>
-                        Case Study
-                      </span>
-                      <button
-                        onClick={e => {
-                          e.stopPropagation()
-                          setActiveProject(project)
-                        }}
-                        className="candy-btn-secondary"
-                        style={{
-                          padding: '10px 18px',
-                          fontSize: '13px',
-                        }}
-                      >
-                        <span>View Project</span>
-                        <ExternalLink size={13} strokeWidth={2.2} />
-                      </button>
-                    </div>
+                      {project.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p
+                      style={{
+                        fontSize: '14px',
+                        color: '#64748B',
+                        lineHeight: 1.6,
+                        marginBottom: '20px',
+                        fontWeight: 500,
+                      }}
+                    >
+                      {project.desc}
+                    </p>
                   </div>
-                </ScrollReveal>
-              ))
+
+                  {/* Card Footer with candy view button */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      paddingTop: '16px',
+                      borderTop: '2px solid #F1F5F9',
+                    }}
+                  >
+                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#8B5CF6' }}>
+                      Case Study
+                    </span>
+                    <button
+                      onClick={e => {
+                        e.stopPropagation()
+                        setActiveProject(project)
+                      }}
+                      className="candy-btn-secondary"
+                      style={{
+                        padding: '6px 16px',
+                        fontSize: '12px',
+                        boxShadow: '2px 2px 0px #1E293B',
+                      }}
+                    >
+                      <span>View Project</span>
+                      <ArrowRight size={12} strokeWidth={3} />
+                    </button>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))
             ) : (
               <div
                 style={{
                   padding: '60px',
                   textAlign: 'center',
-                  color: '#52525B',
+                  color: '#64748B',
                   gridColumn: '1 / -1',
                   fontSize: '16px',
-                  fontFamily: "'Space Grotesk'",
-                  fontWeight: 600,
+                  fontFamily: "'Outfit'",
+                  fontWeight: 700,
                 }}
               >
                 No projects found in this category.
@@ -652,10 +687,28 @@ export function WorkSection({
           </div>
 
           {featuredOnly && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '56px' }}>
-              <Link href="/work" className="candy-btn-pink">
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '64px' }}>
+              <Link
+                href="/work"
+                className="candy-btn-pink"
+                style={{ padding: '14px 36px', fontSize: '15px' }}
+              >
                 <span>View All Projects</span>
-                <ArrowRight size={15} strokeWidth={2.2} />
+                <div
+                  style={{
+                    width: '22px',
+                    height: '22px',
+                    borderRadius: '50%',
+                    backgroundColor: '#FFFFFF',
+                    color: '#1E293B',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <ArrowRight size={13} strokeWidth={3} />
+                </div>
               </Link>
             </div>
           )}

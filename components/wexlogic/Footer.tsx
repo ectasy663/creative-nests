@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { LogoSmall } from './Logo'
+import { CookieSettingsButton } from './CookieConsent'
 
 export function Footer() {
   const socials = [
@@ -26,9 +27,9 @@ export function Footer() {
   return (
     <footer
       style={{
-        backgroundColor: '#1A1A1A',
-        borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-        padding: '80px 24px 36px',
+        backgroundColor: '#0F172A',
+        borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+        padding: '52px 16px 32px',
         position: 'relative',
         zIndex: 10,
       }}
@@ -38,11 +39,12 @@ export function Footer() {
           width: '100%',
           maxWidth: '1560px',
           margin: '0 auto',
+          padding: '0 6px',
           boxSizing: 'border-box',
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '48px',
-          marginBottom: '56px',
+          gap: '40px',
+          marginBottom: '44px',
         }}
       >
         {/* Col 1: Brand details */}
@@ -69,7 +71,7 @@ export function Footer() {
           <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#94A3B8', fontWeight: 500 }}>
             Next-gen IT studio building high-performance digital platforms, CGI campaigns, and scalable custom enterprise systems.
           </p>
-          <div style={{ display: 'flex', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', marginTop: '4px', flexWrap: 'wrap' }}>
             {socials.map((social) => {
               const isEmail = social.name === 'Email'
               return (
@@ -80,19 +82,19 @@ export function Footer() {
                   rel={isEmail ? undefined : 'noopener noreferrer'}
                   style={{
                     fontSize: '12px',
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    fontWeight: 600,
-                    fontFamily: "var(--font-mono), ui-monospace, monospace",
+                    letterSpacing: '0.5px',
+                    fontWeight: 800,
+                    fontFamily: "'Outfit', system-ui, sans-serif",
                     textDecoration: 'none',
-                    color: '#A1A1AA',
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    color: social.color,
+                    backgroundColor: social.bg,
+                    border: '1.5px solid rgba(255, 255, 255, 0.2)',
+                    boxShadow: '2px 2px 0px rgba(0, 0, 0, 0.4)',
                     padding: '6px 14px',
-                    borderRadius: '999px',
-                    transition: 'all 0.2s ease',
+                    borderRadius: '9999px',
+                    transition: 'all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)',
                   }}
-                  className="hover:text-white hover:border-white/40"
+                  className="hover:-translate-y-0.5 active:translate-y-0.5"
                 >
                   {social.name}
                 </a>
@@ -104,11 +106,13 @@ export function Footer() {
         {/* Col 2: Navigation Links */}
         <div>
           <h3
-            className="mono-label"
             style={{
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#E85D3F',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '15px',
+              fontWeight: 800,
+              color: '#F8FAFC',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
               marginBottom: '18px',
             }}
           >
@@ -144,11 +148,13 @@ export function Footer() {
         {/* Col 3: Services List */}
         <div>
           <h3
-            className="mono-label"
             style={{
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#E85D3F',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '15px',
+              fontWeight: 800,
+              color: '#F8FAFC',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
               marginBottom: '18px',
             }}
           >
@@ -184,11 +190,13 @@ export function Footer() {
         {/* Col 4: Contact & Office Info */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h3
-            className="mono-label"
             style={{
-              fontSize: '11px',
-              fontWeight: 600,
-              color: '#E85D3F',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '15px',
+              fontWeight: 800,
+              color: '#F8FAFC',
+              textTransform: 'uppercase',
+              letterSpacing: '1px',
               marginBottom: '2px',
             }}
           >
@@ -226,9 +234,9 @@ export function Footer() {
           width: '100%',
           maxWidth: '1560px',
           margin: '0 auto',
-          padding: '24px 0 0',
+          padding: '24px 6px 0',
           boxSizing: 'border-box',
-          borderTop: '1px solid rgba(255, 255, 255, 0.12)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -236,16 +244,20 @@ export function Footer() {
           gap: '16px',
         }}
       >
-        <div style={{ fontSize: '14px', fontWeight: 400, color: '#A1A1AA' }}>
+        <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748B', fontFamily: "'Outfit'" }}>
           © WexLogic {new Date().getFullYear()} — We Create the Impossible
         </div>
-        <div style={{ display: 'flex', gap: '24px', fontSize: '14px', fontWeight: 400 }}>
-          <a href="#" style={{ color: '#A1A1AA', textDecoration: 'none' }} className="hover:text-white transition-colors">
+        <div style={{ display: 'flex', gap: '20px', fontSize: '13px', fontWeight: 600, flexWrap: 'wrap' }}>
+          <Link href="/privacy-policy" style={{ color: '#64748B', textDecoration: 'none' }} className="hover:text-slate-300">
             Privacy Policy
-          </a>
-          <a href="#" style={{ color: '#A1A1AA', textDecoration: 'none' }} className="hover:text-white transition-colors">
+          </Link>
+          <Link href="/cookies" style={{ color: '#64748B', textDecoration: 'none' }} className="hover:text-slate-300">
+            Cookies Policy
+          </Link>
+          <Link href="/terms" style={{ color: '#64748B', textDecoration: 'none' }} className="hover:text-slate-300">
             Terms & Conditions
-          </a>
+          </Link>
+          <CookieSettingsButton variant="footer" />
         </div>
       </div>
     </footer>

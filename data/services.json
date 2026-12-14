@@ -50,7 +50,7 @@
     "title": "Web & App Dev",
     "subtitle": "World-class digital platforms built for scale & rapid growth.",
     "desc": "We construct blazing fast, secure, and visually stunning web applications utilizing Next.js, React, and robust backend architectures. Our products are not just code; they are conversion engines designed to load instantly and scale seamlessly as your user base grows.",
-    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
     "videoUrl": "/videos/Web_app_development_showcase_202607051935_gwr_video_mvp.mp4",
     "features": [
       "Next.js App Router Architectures",
@@ -275,7 +275,7 @@
     "title": "CRM Systems",
     "subtitle": "Bespoke customer relationship pipelines built to convert.",
     "desc": "Unlock the potential of your sales pipelines with custom Salesforce, HubSpot, or completely bespoke CRM dashboards. We map your client touchpoints, setup webhook auto-responders, and compile real-time telemetry to prevent lead leakage.",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
     "videoUrl": "/videos/Futuristic_CRM_visualization_int…_202607051945_gwr_video_mvp.mp4",
     "features": [
       "Custom Dashboard Design & API Webhooks",
@@ -320,7 +320,7 @@
     "title": "ERP Solutions",
     "subtitle": "Custom enterprise resources dashboards built to scale.",
     "desc": "Unify inventory tracking, employee logistics, ledger records, and operations into a high-performance custom ERP portal. Crafted with robust security protocols, Next.js, and lightweight responsive architectures to scale alongside your organization.",
-    "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80",
+    "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80",
     "videoUrl": "/videos/Enterprise_resource_planning_vis…_202607051945_gwr_video_mvp.mp4",
     "features": [
       "Secure Multi-Tenant DB Architectures",
@@ -365,7 +365,7 @@
     "title": "Event Planning & Mgmt",
     "subtitle": "Grand-scale festival, concert & corporate event production.",
     "desc": "From massive cultural festivals like Garba Utsav to high-stakes corporate summits and concerts, we deliver end-to-end event planning, stage design, celebrity coordination, audiovisual engineering, and crowd management with zero-glitch precision.",
-    "image": "/garba-mega-utsav-fusion-3.jpg",
+    "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80",
     "videoUrl": "",
     "features": [
       "Mega Stage Design & LED Production",

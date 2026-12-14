@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://wexlogic.com'
 
   // Static routes
-  const routes = ['', '/services', '/work', '/blog', '/contact'].map((route) => ({
+  const routes = ['', '/services', '/work', '/blog', '/contact', '/privacy-policy', '/cookies', '/terms'].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'daily' as const,

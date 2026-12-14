@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getBlogPostBySlug } from '@/lib/db'
+import { Sparkles } from 'lucide-react'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -13,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title} — WexLogic`,
     description: post.excerpt.slice(0, 155) + '...',
     alternates: {
-      canonical: `https://wexlogic.com/blog/${slug}`,
-    },
+      canonical: `https://wexlogic.com/blog/${slug}`
+    }
   }
 }
 
@@ -33,13 +34,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h3
             key={index}
             style={{
-              fontFamily: "'Space Grotesk', system-ui, sans-serif",
-              fontSize: '24px',
-              fontWeight: 600,
-              color: '#0A0A0A',
-              marginTop: '36px',
-              marginBottom: '14px',
-              lineHeight: 1.25,
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '22px',
+              fontWeight: 800,
+              color: '#1E293B',
+              marginTop: '32px',
+              marginBottom: '16px',
             }}
           >
             {paragraph.replace('### ', '')}
@@ -51,14 +51,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h2
             key={index}
             style={{
-              fontFamily: "'Space Grotesk', system-ui, sans-serif",
-              fontSize: '28px',
-              fontWeight: 700,
-              color: '#0A0A0A',
-              marginTop: '44px',
-              marginBottom: '16px',
-              lineHeight: 1.2,
-              textTransform: 'none',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: '26px',
+              fontWeight: 800,
+              color: '#1E293B',
+              marginTop: '40px',
+              marginBottom: '20px',
             }}
           >
             {paragraph.replace('## ', '')}
@@ -76,8 +74,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               display: 'flex',
               flexDirection: 'column',
               gap: '10px',
-              color: '#52525B',
-              fontSize: '16.5px',
+              color: '#475569',
+              fontSize: '15px',
               lineHeight: 1.7,
             }}
           >
@@ -101,8 +99,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               display: 'flex',
               flexDirection: 'column',
               gap: '10px',
-              color: '#52525B',
-              fontSize: '16.5px',
+              color: '#475569',
+              fontSize: '15px',
               lineHeight: 1.7,
             }}
           >
@@ -117,11 +115,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <p
           key={index}
           style={{
-            fontSize: '17px',
-            lineHeight: 1.75,
-            color: '#52525B',
+            fontSize: '16px',
+            lineHeight: 1.8,
+            color: '#475569',
             marginBottom: '24px',
-            fontWeight: 400,
+            fontWeight: 500,
           }}
         >
           {paragraph}
@@ -131,35 +129,38 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', color: '#1A1A1A', backgroundColor: '#F6F4EF' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
 
-      <article style={{ padding: '56px 24px 96px', backgroundColor: '#F6F4EF' }}>
-        <div style={{ maxWidth: '920px', margin: '0 auto', boxSizing: 'border-box' }}>
+      <article style={{ padding: '36px 16px 48px', backgroundColor: '#FFFFFF', borderBottom: '2px solid #1E293B' }}>
+        <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 6px', boxSizing: 'border-box' }}>
           {/* Breadcrumb */}
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap' }}>
-            <Link href="/blog" className="candy-btn-secondary" style={{ padding: '8px 18px', fontSize: '12px' }}>
+            <Link href="/blog" className="candy-btn-secondary" style={{ padding: '6px 18px', fontSize: '12px' }}>
               ← ALL ARTICLES
             </Link>
-            <span className="badge-pill">{post.category}</span>
+            <span className="badge-pill badge-violet">
+              <Sparkles size={13} className="text-white" />
+              {post.category}
+            </span>
           </div>
 
-          {/* Title */}
+          {/* Title and stats */}
           <h1
             style={{
-              fontFamily: "'IBM Plex Serif', Georgia, serif",
-              fontSize: 'clamp(34px, 5vw, 56px)',
-              lineHeight: 1.08,
-              marginBottom: '28px',
-              color: '#1A1A1A',
-              fontWeight: 400,
-              letterSpacing: '-0.025em',
+              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontSize: 'clamp(38px, 6vw, 64px)',
+              lineHeight: 1.05,
+              marginBottom: '24px',
+              color: '#1E293B',
+              fontWeight: 900,
+              letterSpacing: '-1.5px',
             }}
           >
             {post.title}
           </h1>
 
-          {/* Author & Metadata Bar */}
+          {/* Author Details Card */}
           <div
             style={{
               display: 'flex',
@@ -167,9 +168,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               gap: '20px',
               alignItems: 'center',
               justifyContent: 'space-between',
-              borderTop: '1px solid #E5E0D8',
-              borderBottom: '1px solid #E5E0D8',
-              padding: '18px 0',
+              borderTop: '2px solid #E2E8F0',
+              borderBottom: '2px solid #E2E8F0',
+              padding: '16px 0',
               marginBottom: '40px',
             }}
           >
@@ -177,25 +178,25 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div
                 style={{
                   position: 'relative',
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '999px',
+                  width: '42px',
+                  height: '42px',
+                  borderRadius: '50%',
                   overflow: 'hidden',
-                  border: '1px solid #E5E0D8',
+                  border: '2px solid #1E293B',
                 }}
               >
                 <Image src={post.author.avatar} alt={post.author.name} fill style={{ objectFit: 'cover' }} />
               </div>
               <div>
-                <div style={{ fontSize: '15px', fontWeight: 600, color: '#1A1A1A' }}>
+                <div style={{ fontSize: '14px', fontWeight: 800, color: '#1E293B', fontFamily: "'Outfit'" }}>
                   {post.author.name}
                 </div>
-                <div style={{ fontSize: '12px', color: '#57534E' }}>{post.author.role}</div>
+                <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600 }}>{post.author.role}</div>
               </div>
             </div>
-            <div className="mono-label" style={{ fontSize: '11px', color: '#78716C', fontWeight: 500 }}>
+            <div style={{ fontSize: '12px', color: '#64748B', fontWeight: 600 }}>
               <span>Published on {post.date}</span>
-              <span style={{ margin: '0 8px' }}>·</span>
+              <span style={{ margin: '0 8px' }}>•</span>
               <span>{post.readTime}</span>
             </div>
           </div>
@@ -204,13 +205,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div
             style={{
               width: '100%',
-              height: 'clamp(240px, 38vw, 460px)',
+              height: 'clamp(220px, 35vw, 440px)',
               position: 'relative',
-              border: '1px solid #E5E0D8',
-              borderRadius: '20px',
+              border: '3px solid #1E293B',
+              borderRadius: '24px',
+              boxShadow: '8px 8px 0px 0px #1E293B',
               marginBottom: '48px',
               overflow: 'hidden',
-              backgroundColor: '#FFFFFF',
             }}
           >
             <Image src={post.coverImage} alt={post.title} fill style={{ objectFit: 'cover' }} priority />
@@ -218,16 +219,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
           {/* Article Text Content */}
           <div
+            className="sticker-card"
             style={{
+              padding: '40px 36px',
               backgroundColor: '#FFFFFF',
-              border: '1px solid #E5E0D8',
-              borderRadius: '20px',
-              padding: 'clamp(28px, 4vw, 48px)',
+              border: '2px solid #1E293B',
+              borderRadius: '24px',
+              boxShadow: '6px 6px 0px #1E293B',
             }}
           >
-            <div style={{ maxWidth: '65ch', margin: '0 auto' }}>
-              {renderContent(post.content)}
-            </div>
+            {renderContent(post.content)}
           </div>
         </div>
       </article>

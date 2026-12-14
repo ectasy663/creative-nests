@@ -21,7 +21,8 @@
     ],
     "videos": [
       "/cgi and vfx ads/lv_0_20260624232603.mp4",
-      "/cgi and vfx ads/Screen Recording 2026-07-06 171647_edited.mp4"
+      "/cgi and vfx ads/Screen Recording 2026-07-06 171647_edited.mp4",
+      "/cgi and vfx ads/lv_0_20261121134122 (1).mp4"
     ]
   },
   {
@@ -47,10 +48,13 @@
     ],
     "gallery": [
       "/garba-mega-utsav-fusion-3.jpg",
-      "/resonance 2k25/Bollwood-day.1.jpg",
-      "/resonance 2k25/aramn-malik.1.jpg",
-      "/resonance 2k25/javaid-ali.2.jpg",
-      "/vibrant gujarat/AD_Hoarding _ 10 x 10.png"
+      "/event-planning/garba-fusion-2026-2.webp",
+      "/event-planning/garba-fusion-2026.webp",
+      "/event-planning/garba-fusion-20.webp",
+      "/event-planning/garba-mega-utsav.webp",
+      "/event-planning/event-map.webp",
+      "/event-planning/stage-final.webp",
+      "/event-planning/print-layout.webp"
     ]
   },
   {
@@ -134,6 +138,8 @@
     ],
     "gallery": [
       "/Logo/phycics logo.png",
+      "/Logo/wexlogic-logo-01.webp",
+      "/Logo/Creative Nests Logo.png",
       "/Logo/old logo.png",
       "/Logo/tushar 0.png",
       "/Logo/tushar 01.png"
@@ -216,6 +222,9 @@
     ],
     "gallery": [
       "/seo & marketing/IMG_20260706_012646_392.jpg",
+      "/seo & marketing/seo-case-1.webp",
+      "/seo & marketing/seo-case-2.webp",
+      "/seo & marketing/seo-case-3.webp",
       "/seo & marketing/IMG_20260706_021902_826.jpg",
       "/seo & marketing/IMG_20260706_021916_445.jpg",
       "/seo & marketing/IMG_20260706_021928_804.jpg",
@@ -380,6 +389,38 @@
       "/collage_Management/col1.png",
       "/collage_Management/col2.png",
       "/collage_Management/col3.png"
+    ]
+  },
+  {
+    "title": "Social Media & Event Creatives",
+    "slug": "social-media-creatives",
+    "category": "Branding",
+    "desc": "High-impact social media posters, festival campaigns, recruitment creatives, and digital flyers.",
+    "image": "/social-creatives/district-poster.webp",
+    "videoUrl": "",
+    "tags": [
+      "Social Media",
+      "Posters",
+      "Campaigns"
+    ],
+    "featured": true,
+    "about": "A curated collection of unique social media and event campaign creatives optimized for rapid digital engagement across Instagram, print, and outdoor formats.",
+    "challenge": "Delivering diverse campaign aesthetics across music festivals, workshops, corporate hiring, and local events.",
+    "solution": "Crafted bespoke high-contrast poster compositions and converted all web deliverables to lightweight WebP assets for instant loading.",
+    "results": [
+      "High-Contrast Social Hooks",
+      "Multi-Format Campaign Assets",
+      "Fast-Loading WebP Delivery"
+    ],
+    "gallery": [
+      "/social-creatives/district-poster.webp",
+      "/social-creatives/wexlogic-recruitment.webp",
+      "/social-creatives/dj-jassi.webp",
+      "/social-creatives/punjabi-dj-festival.webp",
+      "/social-creatives/rajasthani-garba-utsav.webp",
+      "/social-creatives/throwback-dj-poster.webp",
+      "/social-creatives/workshop-poster.webp",
+      "/social-creatives/festive-garba-ticket.webp"
     ]
   }
 ]

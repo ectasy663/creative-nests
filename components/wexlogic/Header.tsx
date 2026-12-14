@@ -34,14 +34,15 @@ export function Header() {
     <>
       <header
         style={{
-          backgroundColor: isScrolled ? 'rgba(26, 26, 26, 0.94)' : '#1A1A1A',
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
+          backgroundColor: isScrolled ? 'rgba(15, 23, 42, 0.96)' : '#0F172A',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
           position: 'sticky',
           top: 0,
           zIndex: 50,
-          transition: 'background-color 0.2s ease',
+          transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
+          boxShadow: isScrolled ? '0 4px 20px rgba(0, 0, 0, 0.35)' : 'none',
         }}
       >
         <div
@@ -49,15 +50,15 @@ export function Header() {
             maxWidth: '1560px',
             margin: '0 auto',
             width: '100%',
-            padding: '0 20px',
-            height: 'clamp(62px, 5vw, 72px)',
+            padding: '0 16px',
+            height: '60px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             boxSizing: 'border-box',
           }}
         >
-          {/* Logo Left */}
+          {/* Brand Identity */}
           <Link
             href="/"
             style={{ display: 'flex', alignItems: 'center', gap: '10px', textDecoration: 'none' }}
@@ -66,27 +67,34 @@ export function Header() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Logo size={32} />
             </div>
-            <span
-              style={{
-                fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                fontSize: 'clamp(19px, 2.2vw, 22px)',
-                fontWeight: 600,
-                color: '#FFFFFF',
-                letterSpacing: '-0.02em',
-                lineHeight: 1,
-              }}
-            >
-              WexLogic
-            </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span
+                style={{
+                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontSize: '21px',
+                  fontWeight: 800,
+                  color: '#FFFFFF',
+                  letterSpacing: '-0.5px',
+                  lineHeight: 1,
+                }}
+              >
+                WexLogic
+              </span>
+
+            </div>
           </Link>
 
-          {/* 5 Centered Text Links */}
+          {/* Quiet Desktop Navigation */}
           <nav
             className="desktop-nav"
             style={{
               display: 'flex',
-              gap: 'clamp(18px, 2vw, 28px)',
+              gap: '4px',
               alignItems: 'center',
+              backgroundColor: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '12px',
+              padding: '4px 6px',
             }}
             aria-label="Main navigation"
           >
@@ -96,15 +104,20 @@ export function Header() {
                 <Link
                   key={href}
                   href={href}
-                  className={`nav-slide-link hover:text-white ${isActive ? 'nav-slide-link-active' : ''}`}
                   style={{
-                    fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                    fontSize: 'clamp(14px, 1.15vw, 15.5px)',
-                    fontWeight: isActive ? 600 : 500,
+                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontSize: '13.5px',
+                    fontWeight: isActive ? 700 : 600,
                     textDecoration: 'none',
-                    color: isActive ? '#FFFFFF' : '#D6D0C4',
-                    transition: 'color 0.2s ease',
+                    padding: '6px 14px',
+                    borderRadius: '8px',
+                    color: isActive ? '#0F172A' : '#E2E8F0',
+                    backgroundColor: isActive ? '#FBBF24' : 'transparent',
+                    border: isActive ? '1px solid #FBBF24' : '1px solid transparent',
+                    boxShadow: isActive ? '0 1px 4px rgba(0, 0, 0, 0.2)' : 'none',
+                    transition: 'all 0.15s ease',
                   }}
+                  className={isActive ? '' : 'hover:bg-white/10 hover:text-white'}
                 >
                   {label}
                 </Link>
@@ -112,18 +125,19 @@ export function Header() {
             })}
           </nav>
 
-          {/* Primary Pill Button Right */}
-          <div className="desktop-cta" style={{ display: 'flex', alignItems: 'center' }}>
+          {/* Desktop Action */}
+          <div className="desktop-cta" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Link
               href="/contact"
-              className="candy-btn-pink"
+              className="candy-btn-primary"
               style={{
-                padding: '11px 22px',
-                fontSize: '14px',
+                padding: '8px 18px',
+                fontSize: '13px',
+                boxShadow: '2px 2px 0px rgba(0, 0, 0, 0.4)',
               }}
             >
               <span>Book a Call</span>
-              <ArrowRight size={14} strokeWidth={2.2} />
+              <ArrowRight size={13} strokeWidth={2.5} />
             </Link>
           </div>
 
@@ -136,7 +150,7 @@ export function Header() {
             style={{
               display: 'none',
               backgroundColor: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid rgba(255, 255, 255, 0.16)',
+              border: '1px solid rgba(255, 255, 255, 0.15)',
               borderRadius: '8px',
               padding: '8px',
               cursor: 'pointer',
@@ -144,8 +158,8 @@ export function Header() {
               gap: '4px',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '38px',
-              height: '38px',
+              width: '36px',
+              height: '36px',
             }}
           >
             <span
@@ -190,17 +204,18 @@ export function Header() {
         <div
           style={{
             position: 'fixed',
-            top: 62,
+            top: 61,
             left: 0,
             right: 0,
             zIndex: 49,
-            backgroundColor: '#1A1A1A',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
-            boxShadow: '0 20px 40px rgba(0, 0, 0, 0.25)',
-            padding: '20px 24px 28px',
+            backgroundColor: '#0F172A',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+            boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45)',
+            padding: '16px 20px 24px',
             display: 'flex',
             flexDirection: 'column',
             gap: '8px',
+            animation: 'fadeIn 0.15s ease',
           }}
         >
           {navLinks.map(({ href, label }) => {
@@ -211,14 +226,15 @@ export function Header() {
                 href={href}
                 onClick={closeMobileMenu}
                 style={{
-                  padding: '12px 16px',
-                  fontSize: '15px',
-                  fontWeight: isActive ? 600 : 500,
-                  fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
-                  borderRadius: '12px',
-                  border: isActive ? '1px solid rgba(232, 93, 63, 0.45)' : '1px solid rgba(255, 255, 255, 0.1)',
-                  backgroundColor: isActive ? 'rgba(232, 93, 63, 0.12)' : 'rgba(255, 255, 255, 0.03)',
-                  color: isActive ? '#E85D3F' : '#D6D0C4',
+                  padding: '10px 14px',
+                  fontSize: '14.5px',
+                  fontWeight: isActive ? 700 : 600,
+                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  borderRadius: '10px',
+                  border: isActive ? '1px solid #FBBF24' : '1px solid rgba(255, 255, 255, 0.08)',
+                  backgroundColor: isActive ? '#FBBF24' : 'rgba(255, 255, 255, 0.04)',
+                  color: isActive ? '#0F172A' : '#E2E8F0',
+                  boxShadow: isActive ? '0 1px 4px rgba(0, 0, 0, 0.2)' : 'none',
                   textDecoration: 'none',
                   display: 'flex',
                   justifyContent: 'space-between',
@@ -231,8 +247,8 @@ export function Header() {
                     style={{
                       width: 6,
                       height: 6,
-                      borderRadius: '999px',
-                      backgroundColor: '#E85D3F',
+                      borderRadius: '50%',
+                      backgroundColor: '#0F172A',
                       display: 'inline-block',
                     }}
                   />
@@ -242,16 +258,19 @@ export function Header() {
           })}
           <Link
             href="/contact"
-            className="candy-btn-pink"
+            className="candy-btn-primary"
             onClick={closeMobileMenu}
             style={{
               marginTop: '8px',
-              width: '100%',
+              textAlign: 'center',
+              padding: '11px',
+              fontSize: '14px',
+              boxShadow: '2px 2px 0px rgba(0, 0, 0, 0.4)',
               justifyContent: 'center',
             }}
           >
             <span>Book a Call</span>
-            <ArrowRight size={14} strokeWidth={2.2} />
+            <ArrowRight size={14} strokeWidth={2.5} />
           </Link>
         </div>
       )}
