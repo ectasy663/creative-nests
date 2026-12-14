@@ -21,13 +21,29 @@ export const metadata = {
   }
 }
 
+// Real projects pinned on the hero "studio wall"
+const STUDIO_WALL = [
+  { slug: 'cgi-vfx-ads', thumb: '/studio-wall/cgi-vfx.webp' },
+  { slug: 'reels', thumb: '/studio-wall/reels.webp', previewVideo: '/reels/garba-utsav-poster-reveal.mp4' },
+  { slug: 'social-media-creatives', thumb: '/studio-wall/social-creatives.webp' },
+  { slug: 'enterprise-crm-platform', thumb: '/studio-wall/crm.webp' },
+]
+
+function getStudioWall() {
+  const projects = getProjects()
+  return STUDIO_WALL.flatMap(({ slug, ...rest }) => {
+    const project = projects.find(p => p.slug === slug)
+    return project ? [{ project, ...rest }] : []
+  })
+}
+
 export default function HomePage() {
   return (
     <main style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
 
       {/* HERO SECTION */}
-      <HeroSection />
+      <HeroSection wall={getStudioWall()} />
 
       {/* PROCESS SECTION */}
       <ScrollReveal>

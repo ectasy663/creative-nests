@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react'
 import { TypewriterText } from './TypewriterText'
-import { ScrollReveal } from './ScrollReveal'
+import { StudioWall, StudioWallItem } from './StudioWall'
 
-export function HeroSection() {
+export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
   return (
     <>
       {/* Embedded Animations for 100% Reliability */}
@@ -43,44 +43,6 @@ export function HeroSection() {
         }
         .animate-scroll-vertical:hover {
           animation-play-state: paused !important;
-        }
-
-        /* KPI Card Animation */
-        @keyframes kpiEnter {
-          from {
-            opacity: 0;
-            transform: translateY(16px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .kpi-animated-card {
-          animation: kpiEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-          transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .kpi-animated-card:hover {
-          transform: translateY(-5px) scale(1.02);
-          box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.6) !important;
-        }
-
-        /* Mobile 2x2 Grid for KPIs */
-        @media (max-width: 640px) {
-          .kpi-grid-container {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 12px !important;
-          }
-          .kpi-animated-card {
-            padding: 14px 10px !important;
-          }
-          .kpi-animated-card .kpi-value {
-            font-size: 26px !important;
-          }
-          .kpi-animated-card .kpi-label {
-            font-size: 10px !important;
-            letter-spacing: 0.5px !important;
-          }
         }
       `}</style>
 
@@ -442,76 +404,8 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* ── Stat Bar in Playful Sticker Cards (Original Structure) ── */}
-        <div
-          className="kpi-grid-container"
-          style={{
-            maxWidth: '1560px',
-            margin: '20px auto 0',
-            width: '100%',
-            padding: '0 6px',
-            boxSizing: 'border-box',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '16px',
-            position: 'relative',
-            zIndex: 10,
-          }}
-        >
-          {[
-            { value: '30+', label: 'Projects Delivered', color: '#8B5CF6', bg: '#F5F3FF' },
-            { value: '20+', label: 'Client Partners', color: '#F472B6', bg: '#FFF1F2' },
-            { value: '10X', label: 'Conversion Lift', color: '#FBBF24', bg: '#FEFCE8' },
-            { value: '100%', label: 'On-Time Delivery', color: '#34D399', bg: '#ECFDF5' },
-          ].map(({ value, label, color, bg }, idx) => (
-            <ScrollReveal key={label} delay={idx * 90} style={{ height: '100%' }}>
-              <div
-                className="sticker-card kpi-animated-card"
-                style={{
-                  padding: '18px 16px',
-                  textAlign: 'center',
-                  backgroundColor: bg,
-                  border: '2px solid #1E293B',
-                  boxShadow: '4px 4px 0px #1E293B',
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  boxSizing: 'border-box',
-                  borderRadius: '14px',
-                }}
-              >
-                <div
-                  className="kpi-value"
-                  style={{
-                    fontFamily: "'Outfit', system-ui, sans-serif",
-                    fontSize: '34px',
-                    fontWeight: 900,
-                    color: color,
-                    lineHeight: 1,
-                    letterSpacing: '-1px',
-                  }}
-                >
-                  {value}
-                </div>
-                <div
-                  className="kpi-label"
-                  style={{
-                    fontSize: '11px',
-                    letterSpacing: '1px',
-                    textTransform: 'uppercase',
-                    color: '#1E293B',
-                    fontWeight: 800,
-                    marginTop: '6px',
-                    fontFamily: "'Outfit', system-ui, sans-serif",
-                  }}
-                >
-                  {label}
-                </div>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+        {/* ── Studio wall: real projects pinned like prints ── */}
+        <StudioWall items={wall} />
       </section>
     </>
   )

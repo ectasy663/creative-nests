@@ -9,6 +9,25 @@ import { useUIStore } from '@/lib/store'
 import { Sparkles, ArrowRight, Play, ExternalLink, X, Eye } from 'lucide-react'
 import { ScrollReveal } from './ScrollReveal'
 
+// Small pre-built thumbnail (public/thumbs/...) for a local image or video; remote URLs pass through
+function thumbOf(src: string) {
+  return src.startsWith('/') ? '/thumbs' + src.replace(/\.(png|jpe?g|webp|mp4)$/i, '.webp') : src
+}
+
+// If a thumbnail is missing, load the full file instead, then the generic placeholder
+function onThumbError(full: string) {
+  return (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const target = e.currentTarget
+    if (target.dataset.fallback !== 'full') {
+      target.dataset.fallback = 'full'
+      target.src = encodeURI(full)
+    } else {
+      target.onerror = null
+      target.src = '/cgi-vfx-thumbnail.jpeg'
+    }
+  }
+}
+
 // ── Eye button: opens an image in the full-size viewer ─────────────────────────
 function EyeButton({ onClick, size = 'md' }: { onClick: () => void; size?: 'sm' | 'md' }) {
   const box = size === 'sm' ? 24 : 38
@@ -217,6 +236,8 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                 <video
                   key={activeVideo || project.videos[0]}
                   src={activeVideo || project.videos[0]}
+                  poster={encodeURI(thumbOf(activeVideo || project.videos[0]))}
+                  preload="metadata"
                   controls
                   autoPlay={!!activeVideo}
                   muted
@@ -326,14 +347,12 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                         }}
                       >
                         <img
-                          src={encodeURI(img)}
+                          src={encodeURI(thumbOf(img))}
                           alt="thumbnail"
+                          loading="lazy"
+                          decoding="async"
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                          onError={(e) => {
-                            const target = e.currentTarget as HTMLImageElement
-                            target.onerror = null
-                            target.src = '/cgi-vfx-thumbnail.jpeg'
-                          }}
+                          onError={onThumbError(img)}
                         />
                       </button>
                       <EyeButton size="sm" onClick={() => setFullImage(img)} />
@@ -703,9 +722,10 @@ export function WorkSection({
                         }}
                       >
                         <img
-                          src={encodeURI(project.image)}
+                          src={encodeURI(thumbOf(project.image))}
                           alt={project.title}
                           loading="lazy"
+                          decoding="async"
                           style={{
                             maxWidth: '100%',
                             maxHeight: '100%',
@@ -718,11 +738,7 @@ export function WorkSection({
                             transition: 'transform 0.35s ease',
                           }}
                           className="group-hover:scale-105"
-                          onError={(e) => {
-                            const target = e.currentTarget as HTMLImageElement
-                            target.onerror = null
-                            target.src = '/cgi-vfx-thumbnail.jpeg'
-                          }}
+                          onError={onThumbError(project.image)}
                         />
                       </div>
 
