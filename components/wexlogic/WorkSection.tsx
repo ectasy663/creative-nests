@@ -1,17 +1,125 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import Image from 'next/image'
 import { WorkProject } from '@/lib/db'
 import { useUIStore } from '@/lib/store'
-import { Sparkles, ArrowRight, Play, ExternalLink, X } from 'lucide-react'
+import { Sparkles, ArrowRight, Play, ExternalLink, X, Eye } from 'lucide-react'
 import { ScrollReveal } from './ScrollReveal'
+
+// ── Eye button: opens an image in the full-size viewer ─────────────────────────
+function EyeButton({ onClick, size = 'md' }: { onClick: () => void; size?: 'sm' | 'md' }) {
+  const box = size === 'sm' ? 24 : 38
+  return (
+    <button
+      type="button"
+      aria-label="View full image"
+      title="View full image"
+      onClick={e => {
+        e.stopPropagation()
+        onClick()
+      }}
+      style={{
+        position: 'absolute',
+        top: size === 'sm' ? 4 : 10,
+        right: size === 'sm' ? 4 : 10,
+        width: box,
+        height: box,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 0,
+        backgroundColor: '#FBBF24',
+        color: '#1E293B',
+        border: '2px solid #1E293B',
+        boxShadow: size === 'sm' ? '1px 1px 0px #1E293B' : '2px 2px 0px #1E293B',
+        borderRadius: '9999px',
+        cursor: 'zoom-in',
+        zIndex: 2,
+      }}
+    >
+      <Eye size={size === 'sm' ? 13 : 18} strokeWidth={2.5} />
+    </button>
+  )
+}
+
+// ── Full-size image viewer ─────────────────────────────────────────────────────
+function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Full image view"
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 100000,
+        backgroundColor: 'rgba(15, 23, 42, 0.92)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 'clamp(12px, 4vw, 48px)',
+        cursor: 'zoom-out',
+      }}
+    >
+      <button
+        type="button"
+        aria-label="Close full image"
+        onClick={e => {
+          e.stopPropagation()
+          onClose()
+        }}
+        style={{
+          position: 'fixed',
+          top: 16,
+          right: 16,
+          backgroundColor: '#FFFFFF',
+          border: '2px solid #1E293B',
+          boxShadow: '3px 3px 0px #FBBF24',
+          color: '#1E293B',
+          cursor: 'pointer',
+          padding: '8px 14px',
+          borderRadius: '9999px',
+          fontSize: '13px',
+          fontWeight: 800,
+          fontFamily: "'Outfit'",
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          zIndex: 1,
+        }}
+      >
+        <span>Close</span>
+        <X size={16} strokeWidth={3} />
+      </button>
+      <img
+        src={encodeURI(src)}
+        alt={alt}
+        onClick={e => e.stopPropagation()}
+        style={{
+          maxWidth: '100%',
+          maxHeight: '100%',
+          objectFit: 'contain',
+          display: 'block',
+          borderRadius: '8px',
+          boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+          cursor: 'default',
+        }}
+      />
+    </div>,
+    document.body
+  )
+}
 
 // ── Project Modal Detail View ──────────────────────────────────────────────────
 function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () => void }) {
   const [mounted, setMounted] = useState(false)
+  const [fullImage, setFullImage] = useState<string | null>(null)
+  const fullImageRef = useRef<string | null>(null)
+  fullImageRef.current = fullImage
   const activeImage = useUIStore(state => state.activeImage)
   const setActiveImage = useUIStore(state => state.setActiveImage)
   const activeVideo = useUIStore(state => state.activeVideo)
@@ -24,7 +132,9 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose()
+        // Close the full-image viewer first if it is open
+        if (fullImageRef.current) setFullImage(null)
+        else onClose()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
@@ -191,6 +301,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                     target.src = '/cgi-vfx-thumbnail.jpeg'
                   }}
                 />
+                <EyeButton onClick={() => setFullImage(activeImage || project.gallery![0])} />
               </div>
 
               {/* Thumbnails */}
@@ -198,32 +309,35 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                 {project.gallery.map((img, idx) => {
                   const isSelected = activeImage === img || (!activeImage && idx === 0)
                   return (
-                    <button
-                      key={idx}
-                      onClick={() => setActiveImage(img)}
-                      style={{
-                        position: 'relative',
-                        padding: 0,
-                        border: '2px solid #1E293B',
-                        backgroundColor: '#FFFFFF',
-                        boxShadow: isSelected ? '3px 3px 0px #8B5CF6' : 'none',
-                        cursor: 'pointer',
-                        borderRadius: '8px',
-                        overflow: 'hidden',
-                        aspectRatio: '1',
-                      }}
-                    >
-                      <img
-                        src={encodeURI(img)}
-                        alt="thumbnail"
-                        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                        onError={(e) => {
-                          const target = e.currentTarget as HTMLImageElement
-                          target.onerror = null
-                          target.src = '/cgi-vfx-thumbnail.jpeg'
+                    <div key={idx} style={{ position: 'relative', aspectRatio: '1' }}>
+                      <button
+                        onClick={() => setActiveImage(img)}
+                        style={{
+                          position: 'relative',
+                          width: '100%',
+                          height: '100%',
+                          padding: 0,
+                          border: '2px solid #1E293B',
+                          backgroundColor: '#FFFFFF',
+                          boxShadow: isSelected ? '3px 3px 0px #8B5CF6' : 'none',
+                          cursor: 'pointer',
+                          borderRadius: '8px',
+                          overflow: 'hidden',
                         }}
-                      />
-                    </button>
+                      >
+                        <img
+                          src={encodeURI(img)}
+                          alt="thumbnail"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                          onError={(e) => {
+                            const target = e.currentTarget as HTMLImageElement
+                            target.onerror = null
+                            target.src = '/cgi-vfx-thumbnail.jpeg'
+                          }}
+                        />
+                      </button>
+                      <EyeButton size="sm" onClick={() => setFullImage(img)} />
+                    </div>
                   )
                 })}
               </div>
@@ -251,9 +365,13 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   target.src = '/cgi-vfx-thumbnail.jpeg'
                 }}
               />
+              <EyeButton onClick={() => setFullImage(project.image)} />
             </div>
           )}
         </div>
+        {fullImage && (
+          <ImageLightbox src={fullImage} alt={project.title} onClose={() => setFullImage(null)} />
+        )}
 
         {/* Right Side: Information Panel */}
         <div style={{ padding: 'clamp(16px, 4vw, 36px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', backgroundColor: '#FFFDF5' }}>
