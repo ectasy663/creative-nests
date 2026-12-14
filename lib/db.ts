@@ -51,6 +51,7 @@ export interface ContactSubmission {
   id: string
   name: string
   email: string
+  phone?: string
   subject: string
   message: string
   date: string
@@ -727,7 +728,8 @@ let cachedProjects: WorkProject[] | null = null
 
 // Data fetching helpers
 export function getBlogPosts(): BlogPost[] {
-  if (cachedBlogs) return cachedBlogs
+  // In development, re-read blog.json each time so edits show without a server restart
+  if (cachedBlogs && process.env.NODE_ENV === 'production') return cachedBlogs
   ensureDb()
   const data = fs.readFileSync(BLOG_PATH, 'utf-8')
   cachedBlogs = JSON.parse(data)
