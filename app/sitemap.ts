@@ -4,12 +4,13 @@ import { getBlogPosts, getServices, getProjects } from '@/lib/db'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://wexlogic.com'
 
-  // Static routes
+  // Static routes: main pages first, legal pages last
+  const PRIORITY: Record<string, number> = { '': 1.0, '/services': 0.9, '/work': 0.9, '/contact': 0.9, '/blog': 0.8 }
   const routes = ['', '/services', '/work', '/blog', '/contact', '/privacy-policy', '/cookies', '/terms'].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: 'daily' as const,
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: (route in PRIORITY ? 'weekly' : 'yearly') as 'weekly' | 'yearly',
+    priority: PRIORITY[route] ?? 0.3,
   }))
 
   // Dynamic routes

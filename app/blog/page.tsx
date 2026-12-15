@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/wexlogic/JsonLd'
+import { SITE_URL, breadcrumbLd } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Header } from '@/components/wexlogic/Header'
@@ -7,19 +9,34 @@ import { getBlogPosts } from '@/lib/db'
 import { ArrowRight, Sparkles } from 'lucide-react'
 
 export const metadata = {
-  title: 'Insights & Technical Blog — WexLogic',
-  description: 'Read the latest guides and engineering insights on CGI animation, Next.js setups, paid advertising, and bespoke database architectures from WexLogic.',
+  title: 'Blog: Social Media, Reels, SEO & Web Development Guides',
+  description: 'Practical guides from WexLogic on social media marketing, Instagram reels, event campaigns, Meta ads, local SEO, CGI ads, and website, CRM and app development.',
   alternates: {
     canonical: 'https://wexlogic.com/blog'
   }
 }
 
 export default function BlogListingPage() {
+  const listItems = getBlogPosts().map(p => ({ name: p.title, path: `/blog/${p.slug}` }))
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'WexLogic Blog',
+      url: `${SITE_URL}/blog`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: listItems.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: `${SITE_URL}${item.path}` })),
+      },
+    },
+    breadcrumbLd([{ name: 'Blog', path: '/blog' }]),
+  ]
   const posts = getBlogPosts()
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
+      <JsonLd data={structuredData} />
 
       {/* Hero Section with Vibrant Flanked Neobrutalist Stickers Layout */}
       <section

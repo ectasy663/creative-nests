@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
 
 export const metadata = {
-  title: 'Privacy Policy — WexLogic',
+  title: 'Privacy Policy',
   description: 'How WexLogic collects, uses, and protects your personal and project inquiry information.',
   alternates: {
     canonical: 'https://wexlogic.com/privacy-policy',

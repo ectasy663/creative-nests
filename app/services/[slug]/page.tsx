@@ -4,17 +4,25 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getServiceBySlug } from '@/lib/db'
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { JsonLd } from '@/components/wexlogic/JsonLd'
+import { SITE_URL, ORG_ID, absoluteUrl, breadcrumbLd, metaDescription } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const service = getServiceBySlug(slug)
-  if (!service) return { title: 'Service Not Found — WexLogic' }
+  if (!service) return { title: 'Service Not Found' }
+  const description = metaDescription(service.desc)
+  const url = `${SITE_URL}/services/${slug}`
   return {
-    title: `${service.title} — WexLogic`,
-    description: service.desc.slice(0, 155) + '...',
-    alternates: {
-      canonical: `https://wexlogic.com/services/${slug}`
-    }
+    title: `${service.title} Services`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      url,
+      title: `${service.title} | WexLogic`,
+      description,
+      images: [{ url: service.image?.startsWith('/') ? absoluteUrl(service.image) : `${SITE_URL}/opengraph-image`, alt: service.title }],
+    },
   }
 }
 
@@ -26,9 +34,30 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     notFound()
   }
 
+  const serviceUrl = `${SITE_URL}/services/${slug}`
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      '@id': `${serviceUrl}#service`,
+      name: data.title,
+      serviceType: data.title,
+      description: data.desc,
+      url: serviceUrl,
+      image: data.image?.startsWith('/') ? absoluteUrl(data.image) : undefined,
+      provider: { '@id': ORG_ID },
+      areaServed: [{ '@type': 'Country', name: 'India' }, 'Worldwide'],
+    },
+    breadcrumbLd([
+      { name: 'Services', path: '/services' },
+      { name: data.title, path: `/services/${slug}` },
+    ]),
+  ]
+
   return (
     <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
+      <JsonLd data={structuredData} />
 
       <section style={{ padding: '36px 16px 48px', backgroundColor: '#FFFFFF', borderBottom: '2px solid #1E293B' }}>
         <div

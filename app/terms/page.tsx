@@ -1,7 +1,7 @@
 import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
 
 export const metadata = {
-  title: 'Terms & Conditions — WexLogic',
+  title: 'Terms & Conditions',
   description: 'Terms and conditions governing the use of the WexLogic website and studio services.',
   alternates: {
     canonical: 'https://wexlogic.com/terms',

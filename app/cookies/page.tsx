@@ -2,7 +2,7 @@ import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
 import { CookieSettingsButton } from '@/components/wexlogic/CookieConsent'
 
 export const metadata = {
-  title: 'Cookies Policy — WexLogic',
+  title: 'Cookies Policy',
   description: 'Detailed overview of how WexLogic uses strictly necessary cookies, preferences, and privacy-friendly analytics.',
   alternates: {
     canonical: 'https://wexlogic.com/cookies',

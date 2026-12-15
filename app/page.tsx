@@ -14,8 +14,8 @@ const Footer = dynamic(() => import('@/components/wexlogic/Footer').then(mod => 
 import { getProjects, getServices } from '@/lib/db'
 
 export const metadata = {
-  title: 'WexLogic — India\'s #1 Creative Studio',
-  description: 'WexLogic is a creative studio delivering cinematic CGI ads, high-performance Next.js architectures, paid acquisition, and bespoke ERP/CRM dashboards.',
+  title: { absolute: 'WexLogic | Social Media Marketing & Web Development Agency' },
+  description: 'WexLogic is a social media marketing and web development agency: reels, event creatives, Meta ads, SEO, CGI ads, branding, websites, apps and CRMs.',
   alternates: {
     canonical: 'https://wexlogic.com'
   }

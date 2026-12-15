@@ -5,17 +5,25 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getProjectBySlug } from '@/lib/db'
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
+import { JsonLd } from '@/components/wexlogic/JsonLd'
+import { SITE_URL, ORG_ID, absoluteUrl, breadcrumbLd, metaDescription } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const project = getProjectBySlug(slug)
-  if (!project) return { title: 'Project Not Found — WexLogic' }
+  if (!project) return { title: 'Project Not Found' }
+  const description = metaDescription(project.desc)
+  const url = `${SITE_URL}/work/${slug}`
   return {
-    title: `${project.title} — WexLogic`,
-    description: project.desc.slice(0, 155) + '...',
-    alternates: {
-      canonical: `https://wexlogic.com/work/${slug}`
-    }
+    title: project.title === project.category ? `${project.title} Portfolio` : `${project.title}: ${project.category} Project`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      url,
+      title: `${project.title} | WexLogic`,
+      description,
+      images: [{ url: project.image ? absoluteUrl(project.image) : `${SITE_URL}/opengraph-image`, alt: project.title }],
+    },
   }
 }
 
@@ -27,6 +35,27 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
     notFound()
   }
 
+  const projectUrl = `${SITE_URL}/work/${slug}`
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      '@id': `${projectUrl}#work`,
+      name: data.title,
+      description: data.desc,
+      url: projectUrl,
+      genre: data.category,
+      keywords: data.tags.join(', '),
+      image: data.image ? absoluteUrl(data.image) : undefined,
+      creator: { '@id': ORG_ID },
+      publisher: { '@id': ORG_ID },
+    },
+    breadcrumbLd([
+      { name: 'Work', path: '/work' },
+      { name: data.title, path: `/work/${slug}` },
+    ]),
+  ]
+
   const client = 'WexLogic Client'
   const year = '2026'
   const services = data.tags
@@ -36,6 +65,7 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
   return (
     <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
+      <JsonLd data={structuredData} />
 
       <section style={{ padding: '36px 16px 48px', backgroundColor: '#FFFFFF', borderBottom: '2px solid #1E293B' }}>
         <div

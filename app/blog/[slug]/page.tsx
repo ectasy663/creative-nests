@@ -5,17 +5,36 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getBlogPostBySlug } from '@/lib/db'
 import { Sparkles } from 'lucide-react'
+import { JsonLd } from '@/components/wexlogic/JsonLd'
+import { SITE_URL, ORG_ID, absoluteUrl, breadcrumbLd, isoDate, metaDescription } from '@/lib/seo'
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const post = getBlogPostBySlug(slug)
-  if (!post) return { title: 'Post Not Found — WexLogic' }
+  if (!post) return { title: 'Post Not Found' }
+  const description = metaDescription(post.excerpt)
+  const url = `${SITE_URL}/blog/${slug}`
   return {
-    title: `${post.title} — WexLogic`,
-    description: post.excerpt.slice(0, 155) + '...',
-    alternates: {
-      canonical: `https://wexlogic.com/blog/${slug}`
-    }
+    title: post.title,
+    description,
+    keywords: [post.category, 'WexLogic blog', 'social media marketing', 'web development'],
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'article',
+      url,
+      title: post.title,
+      description,
+      publishedTime: isoDate(post.date),
+      section: post.category,
+      authors: [post.author.name],
+      images: [{ url: post.coverImage ? absoluteUrl(post.coverImage) : `${SITE_URL}/opengraph-image`, alt: post.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description,
+      images: post.coverImage ? [absoluteUrl(post.coverImage)] : undefined,
+    },
   }
 }
 
@@ -26,6 +45,33 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) {
     notFound()
   }
+
+  const postUrl = `${SITE_URL}/blog/${slug}`
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      '@id': `${postUrl}#article`,
+      mainEntityOfPage: postUrl,
+      url: postUrl,
+      headline: post.title,
+      description: post.excerpt,
+      articleSection: post.category,
+      datePublished: isoDate(post.date),
+      dateModified: isoDate(post.date),
+      image: post.coverImage ? [absoluteUrl(post.coverImage)] : undefined,
+      wordCount: post.content.split(/\s+/).length,
+      inLanguage: 'en-IN',
+      author: post.author.name === 'WexLogic Studio'
+        ? { '@id': ORG_ID }
+        : { '@type': 'Person', name: post.author.name, jobTitle: post.author.role },
+      publisher: { '@id': ORG_ID },
+    },
+    breadcrumbLd([
+      { name: 'Blog', path: '/blog' },
+      { name: post.title, path: `/blog/${slug}` },
+    ]),
+  ]
 
   const renderContent = (content: string) => {
     return content.split('\n\n').map((paragraph, index) => {
@@ -131,6 +177,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   return (
     <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
+      <JsonLd data={structuredData} />
 
       <article style={{ padding: '36px 16px 48px', backgroundColor: '#FFFFFF', borderBottom: '2px solid #1E293B' }}>
         <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 6px', boxSizing: 'border-box' }}>
