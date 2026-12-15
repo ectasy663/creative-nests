@@ -35,7 +35,7 @@ function ServiceCard({
 
   return (
     <ScrollReveal delay={index * 100} style={{ height: '100%' }}>
-      <div
+      <article
         className="sticker-card group"
       style={{
         backgroundColor: '#FFFFFF',
@@ -66,7 +66,7 @@ function ServiceCard({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontFamily: "var(--font-outfit), system-ui, sans-serif",
           fontSize: '15px',
           fontWeight: 900,
           zIndex: 10,
@@ -103,7 +103,7 @@ function ServiceCard({
         {/* Title */}
         <h3
           style={{
-            fontFamily: "'Outfit', system-ui, sans-serif",
+            fontFamily: "var(--font-outfit), system-ui, sans-serif",
             fontSize: '24px',
             fontWeight: 800,
             color: '#1E293B',
@@ -139,10 +139,10 @@ function ServiceCard({
           fontSize: '13px',
         }}
       >
-        <span>Explore Capabilities</span>
+        <span>Explore {title}</span>
         <ArrowRight size={14} strokeWidth={2.5} />
       </Link>
-    </div>
+    </article>
   </ScrollReveal>
 )
 }
@@ -157,6 +157,7 @@ export function ServicesSection({
   isFirstSection?: boolean
 }) {
   const displayedServices = featuredOnly ? services.slice(0, 3) : services
+  const HeadingTag = isFirstSection ? 'h1' : 'h2'
 
   return (
     <section
@@ -187,9 +188,9 @@ export function ServicesSection({
               {featuredOnly ? 'Core Capabilities' : 'All 9 Services'}
             </span>
           </div>
-          <h2
+          <HeadingTag
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: 'clamp(36px, 5.5vw, 60px)',
               fontWeight: 900,
               color: '#1E293B',
@@ -212,10 +213,10 @@ export function ServicesSection({
             >
               Services
             </span>
-          </h2>
+          </HeadingTag>
           <div
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '13px',
               letterSpacing: '1px',
               textTransform: 'uppercase',

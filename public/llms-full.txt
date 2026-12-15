@@ -1,0 +1,190 @@
+# WexLogic — Complete Reference Guide (llms-full.txt)
+
+> WexLogic is a creative technology and digital marketing agency headquartered in Rajasthan, India, serving startups, D2C brands, colleges, event organizers, and enterprises across India and worldwide.
+
+## 1. Organization Overview
+
+- **Official Name:** WexLogic (alternate names: Wexlogic, Wex Logic, WexLogic Studio, WexLogic Digital Studio)
+- **Website:** https://wexlogic.com
+- **Headquarters:** Rajasthan, India (serving clients pan-India and globally)
+- **Founded:** 2026
+- **Email:** info@wexlogic.com
+- **Phone / WhatsApp:** +91-77372-97548 (`https://wa.me/917737297548`)
+- **Primary Social Profile:** https://www.instagram.com/wexlogicofficial
+- **Core Verticals:**
+  - [IT Solutions & Software Engineering](https://wexlogic.com/services/it-solutions) (₹45k – ₹280k)
+  - [Digital Marketing & CGI Growth](https://wexlogic.com/services/digital-marketing) (₹25k – ₹120k)
+  - [Event Management & Mega Production](https://wexlogic.com/services/event-management) (₹99k+ – ₹249k+)
+- **Core Technology Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS, Node.js, PostgreSQL, Prisma ORM
+- **Engagement Model:** Milestone-based scoping with private staging check-ins, mutual NDAs available before technical exchange, and 100% source code & creative asset ownership transfer upon final completion.
+
+### Five-Step Delivery Process
+1. **Discovery & Audit:** In-depth analysis of existing infrastructure, bottlenecks, and growth opportunities.
+2. **Architecture Blueprint:** Interactive wireframes, technical stack selection, and UI/UX design mapping.
+3. **High-Fidelity Build:** Agile Next.js engineering and photorealistic 3D CGI frame compositions.
+4. **Stress Testing & Q/A:** Cross-device performance testing, security audits, and sub-second speed tuning.
+5. **Launch & Scale:** Zero-downtime deployment, post-launch analytics, and ongoing growth iteration.
+
+---
+
+## 2. Services, Deliverables, Workflows & Pricing (INR)
+
+### 01. CGI & VFX Ads
+- **URL:** https://wexlogic.com/services/cgi-vfx-ads
+- **Summary:** Photorealistic 3D assets, fluid dynamics, and physics-defying CGI/VFX social ads designed to capture attention in the first three seconds without physical shoot logistics.
+- **Deliverables:** Scroll-Stopping 3D Visual Effects; Realistic Simulation & Fluid Dynamics; High-Impact Social Media Hook Integration; Motion Tracking & Green Screen Compositing.
+- **Workflow:** Concept Scripting & Storyboarding → 3D Modelling & Texturing Assets → VFX Animation & Simulation Rendering → Sound Design & Final Compositing.
+- **Pricing:**
+  - **Core Campaign (₹49k):** 1 VFX Ad (15s), Storyboarding, 2 Rounds of Revision, 1080p Resolution.
+  - **Domination Tier (₹120k):** 3 VFX Ads (15–30s), Detailed Storyboarding, Unlimited Revisions, 4K Rendering + Social Hooks.
+
+### 02. Web & App Dev
+- **URL:** https://wexlogic.com/services/web-app-dev
+- **Summary:** High-speed, secure, SEO-optimized websites and enterprise SaaS platforms built with Next.js App Router, React, TypeScript, Tailwind CSS, and PostgreSQL/Prisma.
+- **Deliverables:** Next.js App Router Architectures; Responsive Fluid Layouts & Tailwind Integration; Blazing Fast SEO-optimized Performance; Robust API Integrations & State Management.
+- **Workflow:** Wireframing & UI/UX Design System Mapping → Component Architecture Planning → Front & Backend Code Implementation → Performance Optimization & Hosting Deployment.
+- **Pricing:**
+  - **Startup Launch (₹89k):** 5 Responsive Pages, SEO Configuration, Contact Form Integration, 1 Month Support.
+  - **Enterprise SaaS (₹250k):** Custom App Logic, Interactive Dashboard, Full API Integrations, 3 Months Support.
+
+### 03. Branding & Logo
+- **URL:** https://wexlogic.com/services/branding-logo
+- **Summary:** Cohesive visual identity systems, custom geometric logos, brand books, print stationery, and packaging designed for digital and outdoor brand recall.
+- **Deliverables:** Memorable Custom Logo Designs; Curated Typography & Color Palette Selection; Brand Identity Guidelines (Brand Book); Digital & Print Stationeries Design.
+- **Workflow:** Brand Discovery & Competitive Analysis → Moodboarding & Concept Presentation → Logo Iteration & Refinement → Brand Asset Packaging & Exporting.
+- **Pricing:**
+  - **Essential Identity (₹35k):** Primary Logo + Palette, Typography System, Letterhead & Card Design, Basic Guidelines.
+  - **Total Brand Universe (₹95k):** Full Identity System, Comprehensive Brand Book, Social Media Templates, Packaging Design.
+
+### 04. SEO & Marketing
+- **URL:** https://wexlogic.com/services/seo-marketing
+- **Summary:** Technical SEO audits, Schema.org structured data, Core Web Vitals optimization, commercial keyword mapping, and content production to win Google, Bing, and AI answer engines.
+- **Deliverables:** In-Depth Technical SEO Auditing; Keyword Research targeting High-Intent Searches; High-Quality Content Marketing Strategies; Authoritative White-Hat Link Building.
+- **Workflow:** Technical SEO Audit & Setup → Keyword Mapping & Content Calendar Outline → Content Production & Optimization → Monthly Ranking & Traffic Audit Reports.
+- **Pricing:**
+  - **Growth Kickstart (₹29k/mo):** Keyword Mapping, On-Page Optimization, 4 SEO-optimized Articles/mo, Monthly Performance Report.
+  - **Market Domination (₹75k/mo):** Advanced Competitor Audits, Full Technical Cleanups, 8 Premium Articles/mo, Dedicated Account Lead.
+
+### 05. Paid Ads & Meta
+- **URL:** https://wexlogic.com/services/paid-ads-meta
+- **Summary:** Funnel-based Meta (Facebook & Instagram), Google, and LinkedIn ad campaigns combining high-contrast in-house creatives, Pixel/CAPI tracking, and rigorous A/B testing.
+- **Deliverables:** High-Converting Ad Copywriting; Hyper-Targeted Lookalike & Custom Audiences; Rigorous A/B Creative & Headline Testing; Remarketing Funnels & Pixel Configuration.
+- **Workflow:** Funnel Architecture & Budget Allocation → Ad Creative Design & Copywriting → Campaign Launch & Initial Testing Phase → Daily Optimization & Profit Scaling.
+- **Pricing:**
+  - **Starter Campaign (₹40k/mo):** Campaign Setup, Weekly Creative Edits, Ad Spend Optimization, Monthly Reports.
+  - **Scale Tier (₹90k/mo):** Multi-Channel Funnel Setup, Unlimited Ad Creative Assets, Daily Scaling & Budgets, Weekly Direct Synced Calls.
+
+### 06. Video Editing
+- **URL:** https://wexlogic.com/services/video-editing
+- **Summary:** Vertical-first 9:16 Instagram Reels, TikToks, YouTube Shorts, and cinematic brand promotional films edited around first-second visual hooks and retention pacing.
+- **Deliverables:** High-Retention Cinematic Cuts; Dynamic Sound Design & Sound Effects; Custom Motion Graphics & Text Tracking; Social Media Specific Hooks & Subtitles.
+- **Workflow:** Footage Ingestion & Script Analysis → First Rough Cut Review Session → Sound Design, Color Grading & VFX Overlay → Final Rendering & Asset Delivery.
+- **Pricing:**
+  - **Short-Form Bundle (₹25k):** 10 Reels/TikToks/Shorts, Hook Development, Subtitles & Sound Effects, 2 Rounds of Revision.
+  - **Cinematic Promos (₹60k):** 1 Premium Brand Video (2m), Color Grading & Soundscapes, Motion Graphics Overlay, 3 Rounds of Revision.
+
+### 07. CRM Systems
+- **URL:** https://wexlogic.com/services/crm-systems
+- **Summary:** Custom Salesforce/HubSpot webhook integrations and bespoke Next.js CRM dashboards with automated WhatsApp/email triggers and real-time pipeline telemetry.
+- **Deliverables:** Custom Dashboard Design & API Webhooks; Automated Email & WhatsApp Triggers; Pipeline Analytics & Conversion Reports; Seamless Third-Party API Syncing.
+- **Workflow:** Customer Pipeline Audit & Blueprinting → Database Schema & Webhook Integration → Bespoke Frontend Dashboard Development → User Training & Continuous Support.
+- **Pricing:**
+  - **Integration Tier (₹45k):** HubSpot/Salesforce Sync, Custom Form Webhooks, Basic Automation Tiers, 2 Weeks Setup.
+  - **Bespoke CRM Build (₹140k):** Bespoke Database & UI, Unlimited Lead Pipelines, Custom Multi-channel Alerts, 1 Month Support.
+
+### 08. ERP Solutions
+- **URL:** https://wexlogic.com/services/erp-solutions
+- **Summary:** Custom multi-tenant enterprise resource planning dashboards unifying inventory tracking, procurement, HR/timetables, financial ledgers, and offline-capable workflows.
+- **Deliverables:** Secure Multi-Tenant DB Architectures; Real-time Inventory & Logistic Tracking; Dynamic Ledger & Financial Worksheets; High-Fidelity Offline Syncing Features.
+- **Workflow:** Logistics Audit & Blueprint Mapping → Architecture Design & API Mapping → Next.js 16 Application Implementation → Staged Rollout & Stress Verification.
+- **Pricing:**
+  - **Core Operations (₹110k):** Inventory & Order Modules, Admin Access Panel, CSV Export Utilities, 1 Month Support.
+  - **Full Enterprise (₹280k):** Ledger, HR & Inventory Systems, Custom Real-time Analytics, Multi-tenant Permissions, 3 Months Support.
+
+### 09. Event Planning & Mgmt
+- **URL:** https://wexlogic.com/services/event-planning-management
+- **Summary:** End-to-end mega festival, concert, and corporate event production covering 360-degree LED stage design, D&B audio-visuals, celebrity coordination, ticketing, and crowd safety.
+- **Deliverables:** Mega Stage Design & LED Production; Celebrity, Artist & Live Band Management; High-Fidelity Audio-Visual & Laser Engineering; Crowd Flow, Security & Ticketing Operations.
+- **Workflow:** Event Blueprint & Concept Visuals → Venue Licensing & Vendor Logistics → On-Ground Technical & Stage Architecture → Live Production Execution & Safety Control.
+- **Pricing:**
+  - **Single Event Production (₹99k+):** Stage & Truss Architecture, Sound & Lighting Engineering, Live Show Control, On-Ground Event Direction.
+  - **Mega Festival Execution (₹249k+):** End-to-End Production & Staging, Celebrity & Artist Coordination, Multi-Day Crowd & Safety Systems, Full Media & Drone Coverage.
+
+---
+
+## 3. Portfolio & Case Studies
+
+- [CGI and VFX Showreels](https://wexlogic.com/work/cgi-vfx-ads) — Category: CGI & VFX | Photorealistic 3D visual effects and CGI social ad showreels.
+- [Reels](https://wexlogic.com/work/reels) — Category: Reels | Vertical-first Instagram reels produced for Garba Mega Utsav Fusion 3.0, artist promos, venue reveals, and WexLogic launches.
+- [Garba Mega Utsav Fusion 3.0](https://wexlogic.com/work/garba-mega-utsav-fusion-3) — Category: Event Planning & Mgmt | 15,000+ attendees, 360-degree LED stage, D&B sound arrays, and QR checkpoint access control.
+- [Resonance 2k25](https://wexlogic.com/work/resonance-2k25) — Category: Branding | Festival visual identity, artist posters, and cohesive event creative system.
+- [Creative Art](https://wexlogic.com/work/creative-art) — Category: Branding | Digital painting and high-contrast poster art for brand campaigns.
+- [Logo Designs](https://wexlogic.com/work/logo-designs) — Category: Branding | Geometric brand marks and identity systems.
+- [Vibrant Gujarat](https://wexlogic.com/work/vibrant-gujarat) — Category: Branding | Large-format 10x10 & 16x9 hoardings, standees, invitation cards, ID cards, and print collateral.
+- [Meta Ads Campaigns](https://wexlogic.com/work/meta-ads-campaigns) — Category: Meta Ads | High-converting Facebook and Instagram ad creative suites built for higher ROAS and lower CPA.
+- [SEO & Digital Marketing](https://wexlogic.com/work/seo-and-marketing) — Category: SEO & Marketing | Technical SEO audits and content growth programs achieving top-3 keyword rankings.
+- [Magma - Digital Twin Token Platform](https://wexlogic.com/work/magma-website) — Category: Web Development | Web3 real estate Digital Twin Token (DTT) 3D frontend integrated with smart contracts.
+- [Tokenarium - Solana Project](https://wexlogic.com/work/tokenarium-website) — Category: Web Development | High-frequency reactive Web3 application for the Solana ecosystem.
+- [Sentient Gifting Alchemist](https://wexlogic.com/work/gifting-muse-oracle) — Category: Web Development | AI-powered personalized gifting assistant and conversational recommendation UI.
+- [Instagram Automation Suite](https://wexlogic.com/work/instagram-automation) — Category: AI & Automation | Automated niche analysis, post queuing, competitor benchmarking, and AI plugin support.
+- [Enterprise CRM Platform](https://wexlogic.com/work/enterprise-crm-platform) — Category: CRM & Operations | Unified CRM covering overview dashboards, sales pipelines, projects, vendor procurement, finance, and analytics.
+- [College Management & Timetable System](https://wexlogic.com/work/college-management-system) — Category: EdTech & AI | Automated constraint-aware timetable planning, exam preparation, RAG-based fast analysis, and private study vault.
+- [Social Media & Event Creatives](https://wexlogic.com/work/social-media-creatives) — Category: Branding | High-contrast social posters, festival announcements, stall calls, and recruitment creatives in WebP.
+
+---
+
+## 4. Published Blog Guides
+
+- [How to Roll Out an Event Campaign in Phases: From Teaser to Sold Out](https://wexlogic.com/blog/event-campaign-in-phases)
+- [Vertical-First: What We Learned Producing Reels for Live Events](https://wexlogic.com/blog/vertical-first-reels-for-events)
+- [Designing Event Posters That Still Read on a Phone Screen](https://wexlogic.com/blog/event-posters-that-read-on-phones)
+- [Instagram Automation Without Sounding Like a Robot](https://wexlogic.com/blog/instagram-automation-without-sounding-robotic)
+- [From Spreadsheets to a System: Building Timetables and Records for Colleges](https://wexlogic.com/blog/college-management-from-spreadsheets-to-system)
+- [Meta Ads for Local Events: A Simple Setup That Works](https://wexlogic.com/blog/meta-ads-for-local-events)
+- [Local SEO Basics Every Small Business in India Should Get Right](https://wexlogic.com/blog/local-seo-basics-for-small-businesses)
+- [Selling Stalls and Sponsorships for Your Event: A Creative Playbook](https://wexlogic.com/blog/selling-event-stalls-and-sponsorships)
+- [How CGI & VFX Ads are Dominating Social Feeds in 2026](https://wexlogic.com/blog/cgi-vfx-ads-dominating-social)
+- [Why Modern SaaS Architectures Need Next.js 16 and RSCs](https://wexlogic.com/blog/modern-saas-architectures-nextjs)
+- [Building Customer Pipelines: CRM vs Bespoke Systems](https://wexlogic.com/blog/building-customer-pipelines-crm)
+
+---
+
+## 5. Frequently Asked Questions
+
+**Q: What does WexLogic do?**
+WexLogic is a creative technology and digital marketing agency in Rajasthan, India, serving clients worldwide. We combine CGI & VFX ads, Instagram reels, Meta paid advertising, technical SEO, brand identity design, Next.js web and app development, custom CRM/ERP software, and grand-scale event production under one roof with transparent milestone-based pricing.
+
+**Q: What is the typical turnaround time for a CGI video?**
+A standard 15-second high-fidelity CGI campaign typically takes 10 to 14 days. This covers storyboarding, texturing 3D digital twins, lighting setup, and final frame compositions.
+
+**Q: Do you build custom integrations for CRM and ERP?**
+Yes. We build bespoke client pipelines and logistics worksheets from scratch using Next.js and secure APIs, or integrate Salesforce/HubSpot to automate messaging triggers.
+
+**Q: What is your pricing model for engineering platforms?**
+We structure projects on milestone-based scoping. You receive a transparent outline of requirements and split payments across staging check-ins before final production release.
+
+**Q: Do you sign Non-Disclosure Agreements (NDA)?**
+Absolutely. We protect intellectual property and telemetry data for all clients. NDAs are completed before technical specifications or asset sheets are exchanged.
+
+**Q: What technologies do you use for web and app development?**
+We build our digital applications using Next.js, React, TypeScript, TailwindCSS, and Node.js. For database systems, we integrate robust architectures like PostgreSQL, Prisma, and serverless edge databases to ensure sub-second rendering speeds.
+
+**Q: Do we get ownership of the source code and assets?**
+Absolutely. Once the project milestones are completed and approved, full ownership of the source code, design systems, CGI project files, and marketing assets is transferred entirely to your organization.
+
+**Q: How do you ensure project updates and communication?**
+We operate on staging-based workflows. We set up private staging URLs where you can inspect real-time progress, run cohort check-ins, and communicate directly with our engineering team via dedicated Slack or WhatsApp channels.
+
+
+---
+
+## 6. Structured Case Studies & Insights Hub
+
+### Case Studies (`/case-studies`)
+- [Unified Enterprise CRM & Next.js Operations Portal](https://wexlogic.com/case-studies/it-enterprise-crm-nextjs-rebuild) — IT Solutions vertical template (`Problem → Solution → Measurable Result` with `[REPLACE_METRIC]` slots).
+- [Full-Funnel CGI Ads, Meta Acquisition & Technical SEO Scale](https://wexlogic.com/case-studies/digital-marketing-cgi-meta-seo-growth) — Digital Marketing vertical template (`Problem → Solution → Measurable Result` with `[REPLACE_METRIC]` slots).
+- [Mega-Scale Navratri Festival Production & Phased Ticket Growth](https://wexlogic.com/case-studies/event-management-garba-mega-utsav-scale) — Event Management vertical (`15,000+` attendees handled + `[REPLACE_METRIC]` slots).
+
+### Insights Hub (`/insights`)
+- [Custom Next.js CRM vs. HubSpot & Salesforce: Cost & ROI Guide for Indian SMEs [DRAFT]](https://wexlogic.com/insights/custom-nextjs-crm-vs-hubspot-salesforce-india)
+- [CGI & VFX Ads vs. Traditional Commercial Video Shoots: Cost & ROAS Comparison [DRAFT]](https://wexlogic.com/insights/cgi-vfx-ads-vs-traditional-video-shoots-roas)

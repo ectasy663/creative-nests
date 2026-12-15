@@ -70,7 +70,7 @@ export function Header() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span
                 style={{
-                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   fontSize: '21px',
                   fontWeight: 800,
                   color: '#FFFFFF',
@@ -105,7 +105,7 @@ export function Header() {
                   key={href}
                   href={href}
                   style={{
-                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                     fontSize: '13.5px',
                     fontWeight: isActive ? 700 : 600,
                     textDecoration: 'none',
@@ -229,7 +229,7 @@ export function Header() {
                   padding: '10px 14px',
                   fontSize: '14.5px',
                   fontWeight: isActive ? 700 : 600,
-                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   borderRadius: '10px',
                   border: isActive ? '1px solid #FBBF24' : '1px solid rgba(255, 255, 255, 0.08)',
                   backgroundColor: isActive ? '#FBBF24' : 'rgba(255, 255, 255, 0.04)',

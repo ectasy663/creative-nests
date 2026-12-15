@@ -1,10 +1,29 @@
+import type { Metadata } from 'next'
 import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
+import { OG_IMAGE_URL, SITE_URL } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'How WexLogic collects, uses, and protects your personal and project inquiry information.',
+const TITLE = 'Privacy Policy & Data Protection Standards'
+const DESCRIPTION =
+  'Read how WexLogic collects, protects, and handles project briefs, contact details, NDAs, and analytics telemetry across wexlogic.com and studio services.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: 'https://wexlogic.com/privacy-policy',
+    canonical: `${SITE_URL}/privacy-policy`,
+  },
+  openGraph: {
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/privacy-policy`,
+    type: 'website',
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: `${TITLE} | WexLogic` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 }
 

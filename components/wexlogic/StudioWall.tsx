@@ -39,7 +39,14 @@ function WallPrint({ item, index }: { item: StudioWallItem; index: number }) {
       <span className="wall-tape" style={{ backgroundColor: TAPES[index % TAPES.length] }} aria-hidden="true" />
 
       <span className="wall-photo">
-        <img src={encodeURI(thumb)} alt="" loading="lazy" decoding="async" />
+        <img
+          src={encodeURI(thumb)}
+          alt={`${project.title} — ${project.category} preview`}
+          width={400}
+          height={300}
+          loading="lazy"
+          decoding="async"
+        />
         {previewVideo && hovered && (
           <video src={encodeURI(previewVideo)} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />
         )}
@@ -72,7 +79,7 @@ export function StudioWall({ items }: { items: StudioWallItem[] }) {
           gap: 12px;
           flex-wrap: wrap;
           margin-bottom: 18px;
-          font-family: 'Outfit', system-ui, sans-serif;
+          font-family: var(--font-outfit), system-ui, sans-serif;
         }
         .wall-head h2 {
           margin: 0;
@@ -182,7 +189,7 @@ export function StudioWall({ items }: { items: StudioWallItem[] }) {
           flex-direction: column;
           gap: 3px;
           padding-top: 10px;
-          font-family: 'Outfit', system-ui, sans-serif;
+          font-family: var(--font-outfit), system-ui, sans-serif;
         }
         .wall-index {
           font-size: 10px;

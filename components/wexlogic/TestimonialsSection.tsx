@@ -87,7 +87,7 @@ export function TestimonialsSection() {
           </div>
           <h2
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: 'clamp(36px, 5.5vw, 60px)',
               fontWeight: 900,
               color: '#1E293B',
@@ -113,7 +113,7 @@ export function TestimonialsSection() {
           </h2>
           <div
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '13px',
               letterSpacing: '1px',
               textTransform: 'uppercase',
@@ -265,7 +265,7 @@ export function TestimonialsSection() {
                       <div>
                         <div
                           style={{
-                            fontFamily: "'Outfit', system-ui, sans-serif",
+                            fontFamily: "var(--font-outfit), system-ui, sans-serif",
                             fontSize: '14px',
                             fontWeight: 800,
                             color: '#1E293B',
@@ -292,7 +292,7 @@ export function TestimonialsSection() {
                           fontSize: '11px',
                           fontWeight: 800,
                           color: item.metricColor,
-                          fontFamily: "'Outfit'",
+                          fontFamily: "var(--font-outfit), system-ui, sans-serif",
                         }}
                       >
                         {item.metrics}
@@ -323,7 +323,7 @@ export function TestimonialsSection() {
 
           <div
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: 'clamp(26px, 4vw, 44px)',
               color: '#1E293B',
               fontWeight: 900,

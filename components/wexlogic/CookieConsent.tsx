@@ -145,7 +145,7 @@ export function CookieConsent() {
               <Cookie size={13} className="text-[#1E293B]" />
               COOKIE PREFERENCES
             </span>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: "'Outfit'" }}>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: "var(--font-outfit), system-ui, sans-serif" }}>
               GDPR & Privacy Ready
             </span>
           </div>
@@ -189,7 +189,7 @@ export function CookieConsent() {
                 padding: '9px 16px',
                 fontSize: '12.5px',
                 fontWeight: 700,
-                fontFamily: "'Outfit'",
+                fontFamily: "var(--font-outfit), system-ui, sans-serif",
                 color: '#1E293B',
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -241,7 +241,7 @@ export function CookieConsent() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck size={20} className="text-[#7C3AED]" />
-                <h2 style={{ fontFamily: "'Outfit'", fontSize: '22px', fontWeight: 900, color: '#1E293B', margin: 0 }}>
+                <h2 style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '22px', fontWeight: 900, color: '#1E293B', margin: 0 }}>
                   Cookie Preferences
                 </h2>
               </div>
@@ -285,7 +285,7 @@ export function CookieConsent() {
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: "'Outfit'", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
+                  <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
                     Strictly Necessary
                   </div>
                   <div style={{ fontSize: '12.5px', color: '#64748B', lineHeight: 1.5, marginTop: '2px' }}>
@@ -312,7 +312,7 @@ export function CookieConsent() {
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: "'Outfit'", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
+                  <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
                     Performance & Analytics
                   </div>
                   <div style={{ fontSize: '12.5px', color: '#64748B', lineHeight: 1.5, marginTop: '2px' }}>
@@ -342,7 +342,7 @@ export function CookieConsent() {
                 }}
               >
                 <div>
-                  <div style={{ fontFamily: "'Outfit'", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
+                  <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '15px', fontWeight: 800, color: '#1E293B' }}>
                     Functional & UI Preferences
                   </div>
                   <div style={{ fontSize: '12.5px', color: '#64748B', lineHeight: 1.5, marginTop: '2px' }}>

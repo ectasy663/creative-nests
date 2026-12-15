@@ -123,7 +123,7 @@ export function CTABanner({
 
         <h2
           style={{
-            fontFamily: "'Outfit', system-ui, sans-serif",
+            fontFamily: "var(--font-outfit), system-ui, sans-serif",
             fontSize: 'clamp(40px, 6.5vw, 72px)',
             fontWeight: 900,
             color: '#FFFFFF',
@@ -158,7 +158,7 @@ export function CTABanner({
             fontWeight: 600,
             color: '#F1F5F9',
             marginBottom: '40px',
-            fontFamily: "'Outfit', system-ui, sans-serif",
+            fontFamily: "var(--font-outfit), system-ui, sans-serif",
             letterSpacing: '0.5px',
           }}
         >

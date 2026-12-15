@@ -61,7 +61,7 @@ export function HeroDecor() {
         .hd-badge-core {
           width: 46px; height: 46px; border-radius: 50%; background: #1E293B; color: #FFD23F;
           display: flex; align-items: center; justify-content: center;
-          font-family: 'Outfit', system-ui, sans-serif; font-weight: 900; font-size: 20px;
+          font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 900; font-size: 20px;
         }
 
         /* Squiggle and zigzag strokes */
@@ -78,7 +78,7 @@ export function HeroDecor() {
         /* Giant outlined wordmark along the bottom */
         .hd-word {
           left: 50%; bottom: -3.2vw; transform: translateX(-50%);
-          font-family: 'Outfit', system-ui, sans-serif; font-weight: 900;
+          font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 900;
           font-size: 19vw; line-height: 1; letter-spacing: -0.04em; white-space: nowrap;
           color: transparent; -webkit-text-stroke: 2px rgba(30, 41, 59, 0.16);
           user-select: none;
@@ -112,7 +112,7 @@ export function HeroDecor() {
           <defs>
             <path id="hd-circle" d="M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
           </defs>
-          <text fill="#1E293B" style={{ fontFamily: "'Outfit', system-ui, sans-serif", fontWeight: 800, fontSize: '10.5px', letterSpacing: '1.1px' }}>
+          <text fill="#1E293B" style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontWeight: 800, fontSize: '10.5px', letterSpacing: '1.1px' }}>
             <textPath href="#hd-circle">{ROLLING_TEXT}</textPath>
           </text>
         </svg>

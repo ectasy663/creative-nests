@@ -1,10 +1,29 @@
+import type { Metadata } from 'next'
 import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
+import { OG_IMAGE_URL, SITE_URL } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Terms & Conditions',
-  description: 'Terms and conditions governing the use of the WexLogic website and studio services.',
+const TITLE = 'Terms & Conditions for Studio Services'
+const DESCRIPTION =
+  'Review WexLogic terms and conditions covering milestone-backed scopes, intellectual property transfer, mutual NDAs, and governing law in Rajasthan, India.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: 'https://wexlogic.com/terms',
+    canonical: `${SITE_URL}/terms`,
+  },
+  openGraph: {
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/terms`,
+    type: 'website',
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: `${TITLE} | WexLogic` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 }
 

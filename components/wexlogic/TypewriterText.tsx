@@ -62,7 +62,7 @@ export function TypewriterText() {
     >
       <span
         style={{
-          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontFamily: "var(--font-outfit), system-ui, sans-serif",
           fontSize: '11px',
           fontWeight: 900,
           backgroundColor: '#8B5CF6',
@@ -78,7 +78,7 @@ export function TypewriterText() {
       </span>
       <span
         style={{
-          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontFamily: "var(--font-outfit), system-ui, sans-serif",
           fontSize: 'clamp(14px, 2.2vw, 17px)',
           fontWeight: 800,
           color: '#1E293B',

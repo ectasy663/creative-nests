@@ -15,7 +15,7 @@ function TickerItem({ text, i }: { text: string; i: number }) {
     <div style={{ display: 'inline-flex', alignItems: 'center' }}>
       <span
         style={{
-          fontFamily: "'Outfit', system-ui, sans-serif",
+          fontFamily: "var(--font-outfit), system-ui, sans-serif",
           fontSize: '15px',
           fontWeight: 800,
           letterSpacing: '0.5px',

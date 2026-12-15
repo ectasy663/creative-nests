@@ -104,7 +104,7 @@ function ImageLightbox({ src, alt, onClose }: { src: string; alt: string; onClos
           borderRadius: '9999px',
           fontSize: '13px',
           fontWeight: 800,
-          fontFamily: "'Outfit'",
+          fontFamily: "var(--font-outfit), system-ui, sans-serif",
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
@@ -205,7 +205,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
             <div>
               <div
                 style={{
-                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   fontSize: '12px',
                   letterSpacing: '1px',
                   textTransform: 'uppercase',
@@ -270,7 +270,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                         color: '#1E293B',
                         fontSize: '12px',
                         fontWeight: 800,
-                        fontFamily: "'Outfit'",
+                        fontFamily: "var(--font-outfit), system-ui, sans-serif",
                         textAlign: 'center',
                         textTransform: 'uppercase',
                         transition: 'all 0.2s',
@@ -286,7 +286,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
             <div>
               <div
                 style={{
-                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   fontSize: '12px',
                   letterSpacing: '1px',
                   textTransform: 'uppercase',
@@ -348,7 +348,9 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                       >
                         <img
                           src={encodeURI(thumbOf(img))}
-                          alt="thumbnail"
+                          alt={`${project.title} gallery preview ${idx + 1}`}
+                          width={120}
+                          height={120}
                           loading="lazy"
                           decoding="async"
                           style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
@@ -412,7 +414,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   borderRadius: '9999px',
                   fontSize: '12px',
                   fontWeight: 800,
-                  fontFamily: "'Outfit'",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   display: 'flex',
                   alignItems: 'center',
                   gap: '4px',
@@ -425,7 +427,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
 
             <h3
               style={{
-                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontFamily: "var(--font-outfit), system-ui, sans-serif",
                 fontSize: '28px',
                 fontWeight: 900,
                 color: '#1E293B',
@@ -439,8 +441,17 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
               {project.desc}
             </p>
 
-            {project.liveUrl && (
-              <div style={{ marginBottom: '24px' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '24px' }}>
+              <Link
+                href={`/work/${project.slug}`}
+                onClick={onClose}
+                className="candy-btn-primary"
+                style={{ padding: '8px 18px', fontSize: '13px' }}
+              >
+                <span>Open Full Case Study</span>
+                <ArrowRight size={14} strokeWidth={2.5} />
+              </Link>
+              {project.liveUrl && (
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -451,24 +462,24 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
                   <span>Visit Live Site</span>
                   <ExternalLink size={14} />
                 </a>
-              </div>
-            )}
+              )}
+            </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
               <div>
-                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#8B5CF6', fontWeight: 800, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#8B5CF6', fontWeight: 800, marginBottom: '4px' }}>
                   About the Project
                 </div>
                 <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.about}</div>
               </div>
               <div>
-                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#F472B6', fontWeight: 800, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#F472B6', fontWeight: 800, marginBottom: '4px' }}>
                   The Challenge
                 </div>
                 <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.challenge}</div>
               </div>
               <div>
-                <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#34D399', fontWeight: 800, marginBottom: '4px' }}>
+                <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#34D399', fontWeight: 800, marginBottom: '4px' }}>
                   Our Solution
                 </div>
                 <div style={{ fontSize: '14px', color: '#475569', lineHeight: 1.6, fontWeight: 500 }}>{project.solution}</div>
@@ -477,7 +488,7 @@ function ProjectModal({ project, onClose }: { project: WorkProject; onClose: () 
           </div>
 
           <div>
-            <div style={{ fontFamily: "'Outfit'", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#1E293B', fontWeight: 800, marginBottom: '10px' }}>
+            <div style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', letterSpacing: '1px', textTransform: 'uppercase', color: '#1E293B', fontWeight: 800, marginBottom: '10px' }}>
               Key Deliverables
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -517,6 +528,7 @@ export function WorkSection({
   featuredOnly?: boolean
   isFirstSection?: boolean
 }) {
+  const HeadingTag = isFirstSection ? 'h1' : 'h2'
   const allProjects = projects
   const selectedCategory = useUIStore(state => state.workCategory)
   const setSelectedCategory = useUIStore(state => state.setWorkCategory)
@@ -567,9 +579,9 @@ export function WorkSection({
                 {featuredOnly ? 'Featured Portfolio' : 'Complete Showcase'}
               </span>
             </div>
-            <h2
+            <HeadingTag
               style={{
-                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontFamily: "var(--font-outfit), system-ui, sans-serif",
                 fontSize: 'clamp(36px, 5.5vw, 60px)',
                 fontWeight: 900,
                 color: '#1E293B',
@@ -593,10 +605,10 @@ export function WorkSection({
               >
                 Work
               </span>
-            </h2>
+            </HeadingTag>
             <div
               style={{
-                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontFamily: "var(--font-outfit), system-ui, sans-serif",
                 fontSize: '13px',
                 letterSpacing: '1px',
                 textTransform: 'uppercase',
@@ -634,7 +646,7 @@ export function WorkSection({
                       color: '#1E293B',
                       padding: '8px 22px',
                       borderRadius: '9999px',
-                      fontFamily: "'Outfit', system-ui, sans-serif",
+                      fontFamily: "var(--font-outfit), system-ui, sans-serif",
                       fontSize: '13px',
                       fontWeight: 800,
                       cursor: 'pointer',
@@ -654,7 +666,7 @@ export function WorkSection({
             {displayedProjects.length > 0 ? (
               displayedProjects.map((project, idx) => (
                 <ScrollReveal key={project.slug} delay={idx * 90} style={{ height: '100%' }}>
-                  <div
+                  <article
                     className="sticker-card group"
                     onClick={() => setActiveProject(project)}
                     style={{
@@ -723,7 +735,9 @@ export function WorkSection({
                       >
                         <img
                           src={encodeURI(thumbOf(project.image))}
-                          alt={project.title}
+                          alt={`${project.title} — ${project.category}`}
+                          width={480}
+                          height={320}
                           loading="lazy"
                           decoding="async"
                           style={{
@@ -745,7 +759,7 @@ export function WorkSection({
                       {/* Title */}
                       <h3
                         style={{
-                          fontFamily: "'Outfit', system-ui, sans-serif",
+                          fontFamily: "var(--font-outfit), system-ui, sans-serif",
                           fontSize: '20px',
                           fontWeight: 800,
                           color: '#1E293B',
@@ -771,20 +785,27 @@ export function WorkSection({
                     </p>
                   </div>
 
-                  {/* Card Footer with candy view button */}
+                  {/* Card Footer with crawlable case study link + modal preview */}
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
+                      gap: '8px',
                       paddingTop: '16px',
                       borderTop: '2px solid #F1F5F9',
                     }}
                   >
-                    <span style={{ fontSize: '12px', fontWeight: 700, color: '#8B5CF6' }}>
+                    <Link
+                      href={`/work/${project.slug}`}
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ fontSize: '12px', fontWeight: 700, color: '#7C3AED', textDecoration: 'none' }}
+                      className="hover:underline"
+                    >
                       Case Study
-                    </span>
+                    </Link>
                     <button
+                      type="button"
                       onClick={e => {
                         e.stopPropagation()
                         setActiveProject(project)
@@ -800,7 +821,7 @@ export function WorkSection({
                       <ArrowRight size={12} strokeWidth={3} />
                     </button>
                   </div>
-                </div>
+                </article>
               </ScrollReveal>
             ))
             ) : (
@@ -811,7 +832,7 @@ export function WorkSection({
                   color: '#64748B',
                   gridColumn: '1 / -1',
                   fontSize: '16px',
-                  fontFamily: "'Outfit'",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   fontWeight: 700,
                 }}
               >

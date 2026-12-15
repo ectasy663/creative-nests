@@ -137,7 +137,7 @@ export function QuickBrief() {
           background-size: 22px 22px;
         }
         .qb-wrap { position: relative; max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
-        .qb-title { font-family: 'Outfit', system-ui, sans-serif; font-weight: 900; color: #1E293B; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -1px; margin: 14px 0 12px; }
+        .qb-title { font-family: var(--font-outfit), system-ui, sans-serif; font-weight: 900; color: #1E293B; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.05; letter-spacing: -1px; margin: 14px 0 12px; }
         .qb-title em { font-style: normal; background: #FFFFFF; border: 3px solid #1E293B; border-radius: 14px; padding: 0 12px; box-shadow: 5px 5px 0 #1E293B; display: inline-block; transform: rotate(-2deg); }
         .qb-lead { font-size: 16px; line-height: 1.6; color: #1E293B; font-weight: 600; max-width: 440px; margin: 0 0 22px; }
 
@@ -145,7 +145,7 @@ export function QuickBrief() {
         .qb-channel {
           display: flex; align-items: center; gap: 10px; padding: 12px 14px; text-decoration: none;
           background: #FFFFFF; color: #1E293B; border: 2px solid #1E293B; border-radius: 14px; box-shadow: 4px 4px 0 #1E293B;
-          font-family: 'Outfit', system-ui, sans-serif; transition: transform 0.15s ease, box-shadow 0.15s ease;
+          font-family: var(--font-outfit), system-ui, sans-serif; transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .qb-channel:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1E293B; }
         .qb-channel-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; border: 2px solid #1E293B; display: flex; align-items: center; justify-content: center; }
@@ -161,26 +161,26 @@ export function QuickBrief() {
         }
         .qb-ticket::before { left: -11px; }
         .qb-ticket::after { right: -11px; }
-        .qb-ticket-head { display: flex; justify-content: space-between; align-items: center; font-family: 'Outfit', system-ui, sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; margin-bottom: 10px; }
-        .qb-ticket pre { margin: 0; white-space: pre-wrap; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 13px; line-height: 1.6; color: #FFFDF5; }
+        .qb-ticket-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; color: #FBBF24; margin-bottom: 10px; }
+        .qb-ticket pre { margin: 0; white-space: pre-wrap; font-family: var(--font-plus-jakarta), system-ui, sans-serif; font-size: 13px; line-height: 1.6; color: #FFFDF5; }
         .qb-bar { height: 8px; border-radius: 9999px; background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 12px; }
         .qb-bar span { display: block; height: 100%; background: linear-gradient(90deg, #F472B6, #FBBF24, #34D399); transition: width 0.3s ease; }
 
         .qb-card { background: #FFFFFF; border: 2px solid #1E293B; border-radius: 22px; box-shadow: 10px 10px 0 #1E293B; padding: clamp(18px, 3vw, 30px); }
         .qb-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
-        .qb-card-head h2 { margin: 0; font-family: 'Outfit', system-ui, sans-serif; font-size: 22px; font-weight: 900; color: #1E293B; }
+        .qb-card-head h2 { margin: 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 22px; font-weight: 900; color: #1E293B; }
         .qb-time { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; background: #ECFDF5; color: #065F46; border: 2px solid #1E293B; border-radius: 9999px; padding: 4px 10px; }
 
         .qb-step { border: 0; padding: 0; margin: 0; padding-top: 18px; border-top: 2px dashed #E2E8F0; margin-top: 18px; min-width: 0; }
         .qb-step:first-of-type { border-top: 0; margin-top: 6px; }
-        .qb-legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font-family: 'Outfit', system-ui, sans-serif; font-size: 15px; font-weight: 900; color: #1E293B; }
+        .qb-legend { display: flex; align-items: center; gap: 10px; padding: 0; margin-bottom: 12px; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 15px; font-weight: 900; color: #1E293B; }
         .qb-num { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #1E293B; color: #1E293B; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .qb-hint { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 12px; font-weight: 600; color: #94A3B8; }
+        .qb-hint { font-family: var(--font-plus-jakarta), system-ui, sans-serif; font-size: 12px; font-weight: 600; color: #94A3B8; }
         .qb-chips { display: flex; flex-wrap: wrap; gap: 8px; }
         .qb-chip {
           display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
           padding: 8px 14px; border-radius: 9999px; border: 2px solid #1E293B;
-          font-family: 'Outfit', system-ui, sans-serif; font-size: 13px; font-weight: 800;
+          font-family: var(--font-outfit), system-ui, sans-serif; font-size: 13px; font-weight: 800;
           box-shadow: 2px 2px 0 #1E293B; transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
         .qb-chip:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #1E293B; }
@@ -189,26 +189,26 @@ export function QuickBrief() {
         .qb-fields .full { grid-column: 1 / -1; }
         .qb-input {
           width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 2px solid #CBD5E1;
-          font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #1E293B; background: #FFFFFF; outline: none;
+          font-family: var(--font-plus-jakarta), system-ui, sans-serif; font-size: 15px; font-weight: 500; color: #1E293B; background: #FFFFFF; outline: none;
           transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
         .qb-input:focus { border-color: #8B5CF6; box-shadow: 3px 3px 0 #8B5CF6; }
         .qb-input::placeholder { color: #94A3B8; }
-        .qb-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1E293B; margin-bottom: 6px; font-family: 'Outfit', system-ui, sans-serif; }
+        .qb-label { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #1E293B; margin-bottom: 6px; font-family: var(--font-outfit), system-ui, sans-serif; }
         .qb-label i { font-style: normal; color: #94A3B8; text-transform: none; letter-spacing: 0; font-weight: 600; }
         .qb-error { margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: #FFF1F2; border: 2px solid #F472B6; color: #9F1239; font-size: 13px; font-weight: 700; }
         .qb-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
         .qb-btn {
           display: inline-flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none;
           padding: 13px 20px; border-radius: 9999px; border: 2px solid #1E293B; box-shadow: 4px 4px 0 #1E293B;
-          font-family: 'Outfit', system-ui, sans-serif; font-size: 15px; font-weight: 900;
+          font-family: var(--font-outfit), system-ui, sans-serif; font-size: 15px; font-weight: 900;
           transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
         .qb-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #1E293B; }
         .qb-btn[disabled] { opacity: 0.6; cursor: wait; }
         .qb-or { font-size: 12px; font-weight: 700; color: #64748B; }
         .qb-done { text-align: center; padding: 28px 8px; }
-        .qb-done h2 { font-family: 'Outfit', system-ui, sans-serif; font-size: 28px; font-weight: 900; color: #1E293B; margin: 14px 0 8px; }
+        .qb-done h2 { font-family: var(--font-outfit), system-ui, sans-serif; font-size: 28px; font-weight: 900; color: #1E293B; margin: 14px 0 8px; }
         .qb-done p { color: #475569; font-size: 15px; line-height: 1.6; margin: 0 auto 20px; max-width: 420px; }
 
         @media (max-width: 960px) {
