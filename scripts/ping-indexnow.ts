@@ -5,8 +5,8 @@ interface SlugItem {
   slug: string
 }
 
-const SITE_URL = 'https://wexlogic.com'
-const HOST = 'wexlogic.com'
+const SITE_URL = 'https://www.wexlogic.com'
+const HOST = 'www.wexlogic.com'
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 function loadEnvFile(filePath: string) {

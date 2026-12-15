@@ -30,11 +30,11 @@ export interface InsightArticle {
 export const INSIGHTS: InsightArticle[] = [
   {
     slug: 'custom-nextjs-crm-vs-hubspot-salesforce-india',
-    status: 'draft',
-    title: 'Custom Next.js CRM vs. HubSpot & Salesforce: Cost & ROI Guide for Indian SMEs [DRAFT]',
+    status: 'published',
+    title: 'Custom Next.js CRM vs. HubSpot & Salesforce: Cost & ROI Guide for Indian SMEs',
     seoTitle: 'Custom Next.js CRM vs HubSpot & Salesforce',
     seoDescription:
-      'Compare custom Next.js CRM builds against HubSpot and Salesforce on 3-year license cost, WhatsApp automation, and workflow fit for Indian SMEs.',
+      'Compare custom Next.js CRM builds against HubSpot and Salesforce on setup cost, per-seat licensing, WhatsApp automation, and workflow fit in India.',
     category: 'IT Solutions',
     pillarSlug: 'it-solutions',
     publishedAt: '2026-12-12',
@@ -46,53 +46,53 @@ export const INSIGHTS: InsightArticle[] = [
     },
     coverImage: '/CRM/crm1.webp',
     quickAnswer:
-      'Choose HubSpot or Salesforce when you need standard sales pipelines live in under two weeks (₹45,000 integration setup). Choose a custom Next.js and PostgreSQL CRM (₹1,40,000 build) when 15+ user seats, custom WhatsApp/ERP workflows, and recurring per-seat SaaS license fees cost more over 12–24 months than owning your platform.',
+      'Choose HubSpot or Salesforce when you need standard sales pipelines live in two weeks (WexLogic Integration Tier: ₹45,000). Choose a custom Next.js and PostgreSQL CRM (₹1,40,000 build) when multi-department access across sales, procurement, and finance makes recurring per-user SaaS licenses more expensive than owning your platform.',
     sections: [
       {
         id: 'when-off-the-shelf-wins',
         heading: 'When HubSpot or Salesforce Makes Sense',
         paragraphs: [
-          '[DRAFT TEMPLATE — Expand with real client migration examples] Off-the-shelf CRMs excel when your sales motion follows standard contact-deal stages and your team wants out-of-the-box email sequences immediately.',
+          'Off-the-shelf CRMs excel when your sales motion follows standard contact-to-deal stages and a small team needs out-of-the-box email tracking immediately without custom operational modules.',
         ],
         bullets: [
           'Fast 2-week website & webhook integration setup (WexLogic Integration Tier: ₹45,000).',
-          'Minimal upfront engineering cost for small 2–5 seat sales teams.',
-          'Rich native app marketplaces if you already rely on third-party marketing suites.',
+          'Predictable starter cost for lean 2–5 seat sales teams.',
+          'Prebuilt third-party app marketplaces if you already run standardized marketing suites.',
         ],
       },
       {
         id: 'when-custom-nextjs-crm-wins',
         heading: 'When a Custom Next.js CRM Saves More Money',
         paragraphs: [
-          '[DRAFT TEMPLATE — Insert 24-month seat-cost comparison table for 15–50 users] Per-user SaaS pricing compounds quickly as operations, procurement, and finance staff need access alongside sales reps.',
+          'Per-user SaaS licensing scales aggressively as project managers, vendor procurement staff, and finance teams need visibility alongside sales reps. A custom Next.js + PostgreSQL build removes per-seat charges entirely.',
         ],
         bullets: [
-          'Zero per-seat license fees: pay only predictable database & serverless hosting costs.',
-          'Unify sales pipelines, vendor procurement, inventory, and accounts in one Next.js dashboard.',
-          'Native WhatsApp Business webhook triggers and role-based permissions without enterprise tier upgrades.',
+          'Zero per-seat license fees: pay only predictable database and serverless hosting costs.',
+          'Unify 7+ operational areas—sales pipelines, projects, vendors, finance, and analytics—in one dashboard.',
+          'Native WhatsApp Business webhook triggers and granular role permissions without enterprise tier upgrades.',
         ],
       },
       {
         id: 'decision-checklist',
         heading: '3-Question Buyer Decision Checklist',
         paragraphs: [
-          'Before committing to an annual SaaS contract or a custom build, benchmark these three numbers:',
+          'Before signing an annual SaaS seat contract or commissioning a bespoke build, evaluate these three criteria:',
         ],
         bullets: [
-          '[INSERT_NUMBER]: How many total staff seats (sales + ops + finance) need access in the next 18 months?',
-          '[INSERT_NUMBER]: What is your 24-month total SaaS subscription + add-on cost vs. a ₹1,40,000 one-time custom build?',
-          'Do you require offline warehouse/campus sync or custom Indian GST/ledger invoicing workflows?',
+          'Team breadth: Will operations, procurement, and finance teams also log into the CRM daily?',
+          '24-month Total Cost of Ownership: Compare 24 months of multi-seat SaaS renewals against a one-time ₹1,40,000 bespoke CRM build.',
+          'Custom workflow needs: Do you require offline warehouse/campus sync, custom ledgers, or automated WhatsApp lead routing?',
         ],
       },
     ],
   },
   {
     slug: 'cgi-vfx-ads-vs-traditional-video-shoots-roas',
-    status: 'draft',
-    title: 'CGI & VFX Ads vs. Traditional Commercial Video Shoots: Cost & ROAS Comparison [DRAFT]',
+    status: 'published',
+    title: 'CGI & VFX Ads vs. Traditional Commercial Video Shoots: Cost & Turnaround Guide',
     seoTitle: 'CGI & VFX Ads vs Traditional Video Shoots',
     seoDescription:
-      'Compare 3D CGI & VFX social ads against physical commercial shoots across production cost, 10–14 day turnaround, asset reuse, and Meta Ads ROAS.',
+      'Compare 3D CGI & VFX social ads against physical commercial shoots across production cost, 10–14 day turnaround, asset reuse, and social feed retention.',
     category: 'Digital Marketing',
     pillarSlug: 'digital-marketing',
     publishedAt: '2026-12-14',
@@ -104,17 +104,17 @@ export const INSIGHTS: InsightArticle[] = [
     },
     coverImage: '/cgi-vfx-thumbnail.webp',
     quickAnswer:
-      '3D CGI & VFX ads outperform traditional studio shoots for D2C product launches and social hooks when brands need physics-defying visuals, zero travel/set logistics, and reusable digital twins. At WexLogic, a 15-second CGI campaign launches in 10–14 days starting at ₹49,000 and allows unlimited future seasonal re-renders.',
+      '3D CGI & VFX ads outperform traditional studio shoots for product launches and social hooks when brands need physics-defying visuals, zero travel/set logistics, and reusable digital twins. At WexLogic, a 15-second CGI campaign launches in 10–14 days starting at ₹49,000 and supports unlimited future seasonal re-renders.',
     sections: [
       {
         id: 'cost-and-logistics-comparison',
         heading: 'Production Cost & Logistics Breakdown',
         paragraphs: [
-          '[DRAFT TEMPLATE — Add side-by-side INR cost breakdown for studio rental, crew, lighting vs. 3D CGI pipeline] Physical shoots require location permits, camera crews, shipping physical inventory, and reshoots whenever packaging changes.',
+          'Physical commercial shoots require location permits, camera crews, studio lighting rentals, shipping physical inventory, and full reshoots whenever packaging or seasonal offers change. A 3D CGI pipeline eliminates physical set constraints.',
         ],
         bullets: [
-          'WexLogic Core CGI Campaign: ₹49,000 (one 15s 1080p VFX ad, storyboarding, 2 revisions).',
-          'WexLogic Domination Tier: ₹1,20,000 (three 15–30s 4K VFX ads with social hooks & unlimited revisions).',
+          'WexLogic Core CGI Campaign: ₹49,000 (one 15s 1080p VFX ad, storyboarding, 2 revision rounds).',
+          'WexLogic Domination Tier: ₹1,20,000 (three 15–30s 4K VFX ads with social hooks and unlimited revisions).',
           'Zero physical studio travel, set construction, or multi-day crew scheduling.',
         ],
       },
@@ -122,19 +122,19 @@ export const INSIGHTS: InsightArticle[] = [
         id: 'thumb-stop-and-roas',
         heading: 'Why 3D Visual Hooks Win the First 3 Seconds on Meta & Reels',
         paragraphs: [
-          '[DRAFT TEMPLATE — Insert real Meta Ads 3-second hold rate & CPA benchmark from client campaigns] Pattern-breaking CGI scenes—oversized products in real city streets or impossible fluid simulations—interrupt automatic thumb scrolling.',
+          'Human attention on vertical feeds filters out predictable studio footage within milliseconds. Pattern-breaking CGI scenes—oversized products integrated into streetscapes or fluid simulations—interrupt automatic scrolling in the first three seconds.',
         ],
         bullets: [
-          'Higher 3-second thumb-stop rate lowers CPMs in Meta Ads auctions.',
-          'Digital twins can be re-lit and re-rendered for Diwali, summer sales, or new SKUs at a fraction of initial cost.',
-          'Pairs seamlessly with 9:16 Reels editing and Conversions API retargeting.',
+          'Stronger 3-second thumb-stop openers built directly for 9:16 mobile feeds.',
+          'Reusable 3D digital twins can be re-lit and re-rendered for festive drops or new SKUs without re-shooting.',
+          'Pairs cleanly with Meta Pixel/Conversions API retargeting and A/B hook testing.',
         ],
       },
       {
         id: 'when-to-shoot-live',
-        heading: 'When You Should Still Pair CGI With Live Footage',
+        heading: 'When to Pair CGI With Live Footage',
         paragraphs: [
-          'For events, founder storytelling, and UGC testimonials, live vertical 9:16 footage builds human trust. The highest-performing Meta accounts combine CGI product hooks in the first 3 seconds with real human demonstrations immediately after.',
+          'For live festivals, founder storytelling, and customer testimonials, real 9:16 vertical footage builds immediate human trust. High-converting social accounts pair a 3D CGI hook in the opening 3 seconds with real product demonstrations or event energy immediately after.',
         ],
       },
     ],

@@ -6,45 +6,45 @@ WexLogic combines IT Solutions & Software Engineering (Next.js apps, custom CRMs
 
 ## Key Pages
 
-- [Home](https://wexlogic.com/): Agency overview, process of work, featured services, portfolio showcase, and FAQs.
-- [Services](https://wexlogic.com/services): Core business verticals and all 9 specialized services.
-- [Case Studies](https://wexlogic.com/case-studies): Structured Problem → Solution → Measurable Result breakdowns by vertical.
-- [Portfolio / Work](https://wexlogic.com/work): Full visual showcase of 16 creative, CGI, event, and web engineering projects.
-- [Insights Hub](https://wexlogic.com/insights): Buyer comparison guides with TL;DR quick answers and cost breakdowns.
-- [Blog](https://wexlogic.com/blog): Practical guides on event campaigns, vertical reels, local SEO, Meta ads, CGI ads, and Next.js architecture.
-- [Contact](https://wexlogic.com/contact): 30-second project brief form, direct WhatsApp/phone/email channels, and client FAQs.
-- [Full Reference (llms-full.txt)](https://wexlogic.com/llms-full.txt): Complete structured reference of verticals, services, INR pricing tiers, workflows, case studies, insights, and FAQs.
+- [Home](https://www.wexlogic.com/): Agency overview, process of work, featured services, portfolio showcase, and FAQs.
+- [Services](https://www.wexlogic.com/services): Core business verticals and all 9 specialized services.
+- [Case Studies](https://www.wexlogic.com/case-studies): Structured Problem → Solution → Measurable Result breakdowns by vertical.
+- [Portfolio / Work](https://www.wexlogic.com/work): Full visual showcase of 16 creative, CGI, event, and web engineering projects.
+- [Insights Hub](https://www.wexlogic.com/insights): Buyer comparison guides with TL;DR quick answers and cost breakdowns.
+- [Blog](https://www.wexlogic.com/blog): Practical guides on event campaigns, vertical reels, local SEO, Meta ads, CGI ads, and Next.js architecture.
+- [Contact](https://www.wexlogic.com/contact): 30-second project brief form, direct WhatsApp/phone/email channels, and client FAQs.
+- [Full Reference (llms-full.txt)](https://www.wexlogic.com/llms-full.txt): Complete structured reference of verticals, services, INR pricing tiers, workflows, case studies, insights, and FAQs.
 
 ## Core Vertical Pillars
 
-- [IT Solutions & Software Engineering](https://wexlogic.com/services/it-solutions): Next.js 16 web apps, bespoke CRM pipelines, multi-tenant ERP portals, and AI/WhatsApp automations (₹45k – ₹280k).
-- [Digital Marketing & CGI Growth](https://wexlogic.com/services/digital-marketing): 3D CGI & VFX ads, 9:16 Instagram reels, Meta Ads (Pixel/CAPI), technical SEO/GEO, and branding (₹25k – ₹120k).
-- [Event Management & Mega Production](https://wexlogic.com/services/event-management): 360° LED staging, D&B audio engineering, artist coordination, QR checkpoints, and phased ticket campaigns (₹99k+ – ₹249k+).
+- [IT Solutions & Software Engineering](https://www.wexlogic.com/services/it-solutions): Next.js 16 web apps, bespoke CRM pipelines, multi-tenant ERP portals, and AI/WhatsApp automations (₹45k – ₹280k).
+- [Digital Marketing & CGI Growth](https://www.wexlogic.com/services/digital-marketing): 3D CGI & VFX ads, 9:16 Instagram reels, Meta Ads (Pixel/CAPI), technical SEO/GEO, and branding (₹25k – ₹120k).
+- [Event Management & Mega Production](https://www.wexlogic.com/services/event-management): 360° LED staging, D&B audio engineering, artist coordination, QR checkpoints, and phased ticket campaigns (₹99k+ – ₹249k+).
 
 ## Specialized Services
 
-- [CGI & VFX Ads](https://wexlogic.com/services/cgi-vfx-ads): Photorealistic 3D product twins, fluid simulations, and scroll-stopping social video ads (from ₹49,000; 10–14 day turnaround).
-- [Web & App Dev](https://wexlogic.com/services/web-app-dev): SEO-optimized Next.js App Router, React, TypeScript, and PostgreSQL websites and SaaS applications (from ₹89,000).
-- [Branding & Logo](https://wexlogic.com/services/branding-logo): Custom logos, typography & color systems, Brand Books, print stationery, and packaging (from ₹35,000).
-- [SEO & Marketing](https://wexlogic.com/services/seo-marketing): Technical SEO audits, Schema.org structured data, keyword mapping, and content retainers (from ₹29,000/mo).
-- [Paid Ads & Meta](https://wexlogic.com/services/paid-ads-meta): Full-funnel Facebook, Instagram, Google, and LinkedIn ad creatives, Pixel/CAPI setup, and scaling (from ₹40,000/mo).
-- [Video Editing](https://wexlogic.com/services/video-editing): Vertical-first 9:16 Instagram Reels, TikToks, Shorts, and cinematic brand films (from ₹25,000 for 10 reels).
-- [CRM Systems](https://wexlogic.com/services/crm-systems): HubSpot/Salesforce webhook integrations (₹45,000) and bespoke Next.js CRM dashboards with WhatsApp automation (₹1,40,000).
-- [ERP Solutions](https://wexlogic.com/services/erp-solutions): Custom inventory, procurement, HR/timetable, and financial ledger ERP portals (from ₹1,10,000).
-- [Event Planning & Mgmt](https://wexlogic.com/services/event-planning-management): End-to-end festival, concert, and corporate event stage, AV, celebrity, and crowd production (from ₹99,000+).
+- [CGI & VFX Ads](https://www.wexlogic.com/services/cgi-vfx-ads): Photorealistic 3D product twins, fluid simulations, and scroll-stopping social video ads (from ₹49,000; 10–14 day turnaround).
+- [Web & App Dev](https://www.wexlogic.com/services/web-app-dev): SEO-optimized Next.js App Router, React, TypeScript, and PostgreSQL websites and SaaS applications (from ₹89,000).
+- [Branding & Logo](https://www.wexlogic.com/services/branding-logo): Custom logos, typography & color systems, Brand Books, print stationery, and packaging (from ₹35,000).
+- [SEO & Marketing](https://www.wexlogic.com/services/seo-marketing): Technical SEO audits, Schema.org structured data, keyword mapping, and content retainers (from ₹29,000/mo).
+- [Paid Ads & Meta](https://www.wexlogic.com/services/paid-ads-meta): Full-funnel Facebook, Instagram, Google, and LinkedIn ad creatives, Pixel/CAPI setup, and scaling (from ₹40,000/mo).
+- [Video Editing](https://www.wexlogic.com/services/video-editing): Vertical-first 9:16 Instagram Reels, TikToks, Shorts, and cinematic brand films (from ₹25,000 for 10 reels).
+- [CRM Systems](https://www.wexlogic.com/services/crm-systems): HubSpot/Salesforce webhook integrations (₹45,000) and bespoke Next.js CRM dashboards with WhatsApp automation (₹1,40,000).
+- [ERP Solutions](https://www.wexlogic.com/services/erp-solutions): Custom inventory, procurement, HR/timetable, and financial ledger ERP portals (from ₹1,10,000).
+- [Event Planning & Mgmt](https://www.wexlogic.com/services/event-planning-management): End-to-end festival, concert, and corporate event stage, AV, celebrity, and crowd production (from ₹99,000+).
 
 ## Structured Case Studies
 
-- [Unified Enterprise CRM & Next.js Operations Portal](https://wexlogic.com/case-studies/it-enterprise-crm-nextjs-rebuild)
-- [Full-Funnel CGI Ads, Meta Acquisition & Technical SEO Scale](https://wexlogic.com/case-studies/digital-marketing-cgi-meta-seo-growth)
-- [Mega-Scale Navratri Festival Production & Phased Ticket Growth](https://wexlogic.com/case-studies/event-management-garba-mega-utsav-scale)
+- [Unified Enterprise CRM & Next.js Operations Portal](https://www.wexlogic.com/case-studies/it-enterprise-crm-nextjs-rebuild)
+- [Full-Funnel CGI Ads, Meta Acquisition & Technical SEO Scale](https://www.wexlogic.com/case-studies/digital-marketing-cgi-meta-seo-growth)
+- [Mega-Scale Navratri Festival Production & Phased Ticket Growth](https://www.wexlogic.com/case-studies/event-management-garba-mega-utsav-scale)
 
 ## Contact & Entity Details
 
 - Official Name: WexLogic (also written "Wexlogic" / "Wex Logic")
-- Website: https://wexlogic.com
+- Website: https://www.wexlogic.com
 - Location: Rajasthan, India (serving clients across India and worldwide)
 - Email: info@wexlogic.com
 - Phone / WhatsApp: +91-77372-97548 (https://wa.me/917737297548)
 - Instagram: https://www.instagram.com/wexlogicofficial
-- Legal: [Privacy Policy](https://wexlogic.com/privacy-policy), [Cookies Policy](https://wexlogic.com/cookies), [Terms & Conditions](https://wexlogic.com/terms)
+- Legal: [Privacy Policy](https://www.wexlogic.com/privacy-policy), [Cookies Policy](https://www.wexlogic.com/cookies), [Terms & Conditions](https://www.wexlogic.com/terms)

@@ -4,7 +4,7 @@ export const siteConfig = {
   name: 'WexLogic',
   legalName: 'WexLogic',
   alternateNames: ['Wexlogic', 'Wex Logic', 'WexLogic Studio', 'WexLogic Digital Studio'],
-  url: 'https://wexlogic.com',
+  url: 'https://www.wexlogic.com',
   tagline: 'Social Media Marketing & Web Development Agency',
   slogan: 'Where Brands Become Legends',
   foundingDate: '2026',
@@ -19,13 +19,13 @@ export const siteConfig = {
 
   logo: {
     path: '/company-logo.png',
-    url: 'https://wexlogic.com/company-logo.png',
+    url: 'https://www.wexlogic.com/company-logo.png',
     width: 1869,
     height: 1561,
   },
   ogImage: {
     path: '/opengraph-image',
-    url: 'https://wexlogic.com/opengraph-image',
+    url: 'https://www.wexlogic.com/opengraph-image',
     width: 1200,
     height: 630,
   },
@@ -81,15 +81,15 @@ export const siteConfig = {
   },
 
   // Official profiles for Entity Reconciliation (sameAs).
-  // PLACEHOLDER: Replace placeholder profile URLs with your exact live handles once created.
+  // Only verified live URLs are emitted in JSON-LD; uncomment each line as you publish the profile.
   sameAs: [
     'https://www.instagram.com/wexlogicofficial',
-    'https://www.linkedin.com/company/wexlogic', // PLACEHOLDER: LinkedIn Company Page
-    'https://github.com/wexlogic', // PLACEHOLDER: GitHub Organization
-    'https://www.crunchbase.com/organization/wexlogic', // PLACEHOLDER: Crunchbase Profile
-    'https://clutch.co/profile/wexlogic', // PLACEHOLDER: Clutch Agency Profile
-    'https://g.page/r/wexlogic-placeholder', // PLACEHOLDER: Google Business Profile share link
-    'https://www.youtube.com/@wexlogicofficial', // PLACEHOLDER: YouTube Channel
+    // 'https://www.linkedin.com/company/wexlogic',
+    // 'https://github.com/wexlogic',
+    // 'https://www.crunchbase.com/organization/wexlogic',
+    // 'https://clutch.co/profile/wexlogic',
+    // 'https://g.page/r/YOUR_GOOGLE_BUSINESS_PROFILE_ID',
+    // 'https://www.youtube.com/@wexlogicofficial',
   ],
 
   verification: {
@@ -104,9 +104,9 @@ export const siteConfig = {
   },
 
   ids: {
-    organization: 'https://wexlogic.com/#organization',
-    localBusiness: 'https://wexlogic.com/#localbusiness',
-    website: 'https://wexlogic.com/#website',
+    organization: 'https://www.wexlogic.com/#organization',
+    localBusiness: 'https://www.wexlogic.com/#localbusiness',
+    website: 'https://www.wexlogic.com/#website',
   },
 
   contentUpdatedIso: '2026-12-15T00:00:00.000Z',
