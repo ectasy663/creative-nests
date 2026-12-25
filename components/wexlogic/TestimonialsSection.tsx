@@ -1,9 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { A11y, Autoplay, Pagination } from 'swiper/modules'
 import { Sparkles } from 'lucide-react'
-import { TestimonialAvatar, type AvatarLook } from './TestimonialAvatar'
 
 // Import Swiper styles
 import 'swiper/css'
@@ -15,13 +15,20 @@ type Testimonial = {
   role: string
   service: string
   serviceColor: string
-  look: AvatarLook
+  photo: string
   /** Placeholder copy, not a real client. Shows a "Sample" label on the card. */
   sample: boolean
 }
 
 // TODO: every entry below is a made-up placeholder. Replace each one with a real
-// client's words (with their permission) and set `sample: false`.
+// client's words and photo (with their permission) and set `sample: false`.
+// The photos are stock models under the free Unsplash License, not clients:
+//   kavya: https://unsplash.com/photos/woman-in-red-patterned-sweater-MHg6J6m_eqI
+//   arjun: https://unsplash.com/photos/a-smiling-man-wearing-glasses-and-a-suit-jacket-zXR0fNWHDDQ
+//   harpreet: https://unsplash.com/photos/a-man-with-a-green-turban-standing-in-a-room-7rA8CUR31K8
+//   meera: https://unsplash.com/photos/a-smiling-woman-in-a-red-outfit-stands-outdoors-oMfyxkpV0vY
+//   rohan: https://unsplash.com/photos/man-smiling-on-a-beach-at-sunset-q-g29Tl4ojs
+//   lakshmi: https://unsplash.com/photos/a-smiling-woman-wearing-a-red-and-purple-sari-jhHMjWC9JkI
 const testimonials: Testimonial[] = [
   {
     text: 'Our Navratri campaign finally looked like us. The reels had the colour and energy of the real event, and the team stayed in touch at every step.',
@@ -29,7 +36,7 @@ const testimonials: Testimonial[] = [
     role: 'Founder, Rangtaal Events',
     service: 'Event Campaign',
     serviceColor: '#7C3AED',
-    look: { bg: '#DDD6FE', skin: '#C98A5E', outfit: '#DB2777', hair: 'long', bindi: true },
+    photo: '/testimonials/kavya.webp',
     sample: true,
   },
   {
@@ -38,7 +45,7 @@ const testimonials: Testimonial[] = [
     role: 'Owner, Mehta Home Decor',
     service: 'Website',
     serviceColor: '#BE185D',
-    look: { bg: '#FBCFE8', skin: '#B97A4E', outfit: '#1D4ED8', hair: 'side', glasses: true },
+    photo: '/testimonials/arjun.webp',
     sample: true,
   },
   {
@@ -47,7 +54,7 @@ const testimonials: Testimonial[] = [
     role: 'Director, Punjab Agro Tools',
     service: 'CRM System',
     serviceColor: '#B45309',
-    look: { bg: '#FEF08A', skin: '#C08552', outfit: '#0F766E', hair: 'turban', accent: '#EA580C', beard: true, moustache: true },
+    photo: '/testimonials/harpreet.webp',
     sample: true,
   },
   {
@@ -56,7 +63,7 @@ const testimonials: Testimonial[] = [
     role: 'Co-founder, Gulabi Block Prints',
     service: 'Branding',
     serviceColor: '#047857',
-    look: { bg: '#A7F3D0', skin: '#D49A6A', outfit: '#B91C1C', hair: 'bun', bindi: true },
+    photo: '/testimonials/meera.webp',
     sample: true,
   },
   {
@@ -65,7 +72,7 @@ const testimonials: Testimonial[] = [
     role: 'Owner, Kulhad Katta Café',
     service: 'Social Media',
     serviceColor: '#7C3AED',
-    look: { bg: '#BFDBFE', skin: '#A86B42', outfit: '#CA8A04', hair: 'short', beard: true },
+    photo: '/testimonials/rohan.webp',
     sample: true,
   },
   {
@@ -74,7 +81,7 @@ const testimonials: Testimonial[] = [
     role: 'Marketing Head, Suvarna Silks',
     service: 'CGI & VFX Ad',
     serviceColor: '#BE185D',
-    look: { bg: '#FED7AA', skin: '#A9683F', outfit: '#6D28D9', hair: 'long', bindi: true, glasses: true },
+    photo: '/testimonials/lakshmi.webp',
     sample: true,
   },
 ]
@@ -285,8 +292,8 @@ export function TestimonialsSection() {
                       <div
                         style={{
                           position: 'relative',
-                          width: '52px',
-                          height: '52px',
+                          width: '56px',
+                          height: '56px',
                           flexShrink: 0,
                           borderRadius: '50%',
                           overflow: 'hidden',
@@ -294,7 +301,7 @@ export function TestimonialsSection() {
                           boxShadow: '2px 2px 0px #1E293B',
                         }}
                       >
-                        <TestimonialAvatar look={item.look} />
+                        <Image src={item.photo} alt="" fill sizes="56px" style={{ objectFit: 'cover' }} />
                       </div>
                       <div>
                         <div
