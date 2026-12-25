@@ -13,7 +13,7 @@ export function DirectCallWidget() {
         bottom: 'clamp(16px, 3vw, 28px)',
         right: 'clamp(16px, 3vw, 28px)',
         zIndex: 9999,
-        fontFamily: "'Outfit', system-ui, sans-serif",
+        fontFamily: "var(--font-outfit), system-ui, sans-serif",
       }}
     >
       {isOpen ? (

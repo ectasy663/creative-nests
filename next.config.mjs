@@ -28,6 +28,17 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
+  async rewrites() {
+    return {
+      afterFiles: [
+        {
+          // Dynamic IndexNow verification file: /<INDEXNOW_KEY>.txt -> /api/indexnow-key?key=<INDEXNOW_KEY>
+          source: '/:key([A-Za-z0-9-]{16,128}).txt',
+          destination: '/api/indexnow-key?key=:key',
+        },
+      ],
+    }
+  },
 }
 
 export default nextConfig

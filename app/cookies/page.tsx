@@ -1,11 +1,30 @@
+import type { Metadata } from 'next'
 import { LegalLayout, LegalSection } from '@/components/wexlogic/LegalLayout'
 import { CookieSettingsButton } from '@/components/wexlogic/CookieConsent'
+import { OG_IMAGE_URL, SITE_URL } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Cookies Policy',
-  description: 'Detailed overview of how WexLogic uses strictly necessary cookies, preferences, and privacy-friendly analytics.',
+const TITLE = 'Cookies Policy & Consent Preferences'
+const DESCRIPTION =
+  'Learn how WexLogic uses strictly necessary cookies, Vercel Analytics telemetry, and UI preference storage on wexlogic.com, and manage your consent anytime.'
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: 'https://wexlogic.com/cookies',
+    canonical: `${SITE_URL}/cookies`,
+  },
+  openGraph: {
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/cookies`,
+    type: 'website',
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: `${TITLE} | WexLogic` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE_URL],
   },
 }
 
@@ -87,7 +106,7 @@ export default function CookiesPolicyPage() {
           <span className="badge-pill badge-yellow" style={{ fontSize: '10.5px', padding: '4px 10px', marginBottom: '8px' }}>
             COOKIE INVENTORY
           </span>
-          <h2 style={{ fontFamily: "'Outfit', system-ui, sans-serif", fontSize: '20px', fontWeight: 800, color: '#1E293B', margin: 0 }}>
+          <h2 style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '20px', fontWeight: 800, color: '#1E293B', margin: 0 }}>
             Cookies & Storage Used on WexLogic
           </h2>
         </div>
@@ -98,11 +117,11 @@ export default function CookiesPolicyPage() {
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', minWidth: '580px' }}>
           <thead>
             <tr style={{ borderBottom: '2px solid #1E293B', backgroundColor: '#F8FAFC' }}>
-              <th style={{ padding: '12px 14px', fontFamily: "'Outfit'", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Name</th>
-              <th style={{ padding: '12px 14px', fontFamily: "'Outfit'", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Provider</th>
-              <th style={{ padding: '12px 14px', fontFamily: "'Outfit'", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Category</th>
-              <th style={{ padding: '12px 14px', fontFamily: "'Outfit'", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Purpose</th>
-              <th style={{ padding: '12px 14px', fontFamily: "'Outfit'", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Retention</th>
+              <th style={{ padding: '12px 14px', fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Name</th>
+              <th style={{ padding: '12px 14px', fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Provider</th>
+              <th style={{ padding: '12px 14px', fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Category</th>
+              <th style={{ padding: '12px 14px', fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Purpose</th>
+              <th style={{ padding: '12px 14px', fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: '#1E293B' }}>Retention</th>
             </tr>
           </thead>
           <tbody>

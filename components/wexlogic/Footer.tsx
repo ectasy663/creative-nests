@@ -56,7 +56,7 @@ export function Footer() {
             <div>
               <div
                 style={{
-                  fontFamily: "'Outfit', system-ui, sans-serif",
+                  fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   fontSize: '22px',
                   fontWeight: 900,
                   color: '#FFFFFF',
@@ -69,7 +69,7 @@ export function Footer() {
             </div>
           </Link>
           <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#94A3B8', fontWeight: 500 }}>
-            Next-gen IT studio building high-performance digital platforms, CGI campaigns, and scalable custom enterprise systems.
+            WexLogic is a creative technology and digital marketing agency in Rajasthan, India, building Next.js web platforms, CGI &amp; VFX ad campaigns, SEO growth systems, custom CRM/ERP software, and grand-scale events.
           </p>
           <div style={{ display: 'flex', gap: '10px', marginTop: '4px', flexWrap: 'wrap' }}>
             {socials.map((social) => {
@@ -84,7 +84,7 @@ export function Footer() {
                     fontSize: '12px',
                     letterSpacing: '0.5px',
                     fontWeight: 800,
-                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                     textDecoration: 'none',
                     color: social.color,
                     backgroundColor: social.bg,
@@ -107,7 +107,7 @@ export function Footer() {
         <div>
           <h3
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '15px',
               fontWeight: 800,
               color: '#F8FAFC',
@@ -122,8 +122,10 @@ export function Footer() {
             {[
               { label: 'Home Page', href: '/' },
               { label: 'Selected Work', href: '/work' },
+              { label: 'Case Studies', href: '/case-studies' },
               { label: 'Our Services', href: '/services' },
-              { label: 'Insights Blog', href: '/blog' },
+              { label: 'Insights Hub', href: '/insights' },
+              { label: 'Blog Guides', href: '/blog' },
               { label: 'Get In Touch', href: '/contact' },
             ].map((link) => (
               <li key={link.label}>
@@ -149,7 +151,7 @@ export function Footer() {
         <div>
           <h3
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '15px',
               fontWeight: 800,
               color: '#F8FAFC',
@@ -191,7 +193,7 @@ export function Footer() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h3
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '15px',
               fontWeight: 800,
               color: '#F8FAFC',
@@ -220,7 +222,7 @@ export function Footer() {
               }}
             >
               <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#10B981' }} />
-              <span style={{ fontSize: '11px', fontWeight: 800, color: '#34D399', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: "'Outfit'" }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#34D399', textTransform: 'uppercase', letterSpacing: '1px', fontFamily: "var(--font-outfit), system-ui, sans-serif" }}>
                 Accepting Q3 Enquiries
               </span>
             </div>
@@ -244,7 +246,7 @@ export function Footer() {
           gap: '16px',
         }}
       >
-        <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748B', fontFamily: "'Outfit'" }}>
+        <div style={{ fontSize: '13px', fontWeight: 600, color: '#64748B', fontFamily: "var(--font-outfit), system-ui, sans-serif" }}>
           © WexLogic {new Date().getFullYear()} — We Create the Impossible
         </div>
         <div style={{ display: 'flex', gap: '20px', fontSize: '13px', fontWeight: 600, flexWrap: 'wrap' }}>

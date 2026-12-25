@@ -1,36 +1,56 @@
+import type { Metadata } from 'next'
 import { Header } from '@/components/wexlogic/Header'
 import { Footer } from '@/components/wexlogic/Footer'
 import { ContactForm } from '@/components/wexlogic/ContactForm'
+import { Breadcrumbs } from '@/components/wexlogic/Breadcrumbs'
 import { JsonLd } from '@/components/wexlogic/JsonLd'
 import { faqData } from '@/lib/faq'
-import { SITE_URL, ORG_ID, breadcrumbLd } from '@/lib/seo'
+import {
+  OG_IMAGE_URL,
+  ORG_ID,
+  SITE_URL,
+  breadcrumbNode,
+  faqPageNode,
+  pageGraphLd,
+} from '@/lib/seo'
 
-const structuredData = [
+const TITLE = 'Contact WexLogic for a Free Project Quote'
+const DESCRIPTION =
+  'Contact WexLogic on WhatsApp, phone, or email, or submit a 30-second brief for social media marketing, reels, Meta ads, SEO, branding, CGI, or web apps.'
+const PAGE_URL = `${SITE_URL}/contact`
+
+const structuredData = pageGraphLd([
   {
-    '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    url: `${SITE_URL}/contact`,
+    '@id': `${PAGE_URL}#contact`,
+    url: PAGE_URL,
     name: 'Contact WexLogic',
+    description: DESCRIPTION,
     about: { '@id': ORG_ID },
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqData.map(f => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
-  },
-  breadcrumbLd([{ name: 'Contact', path: '/contact' }]),
-]
+  faqPageNode(faqData, PAGE_URL),
+  breadcrumbNode([{ name: 'Contact', path: '/contact' }], PAGE_URL),
+])
 
-export const metadata = {
-  title: 'Contact WexLogic: Get a Quote',
-  description: 'Contact WexLogic on WhatsApp, phone or email, or send a 30-second brief for social media marketing, reels, Meta ads, SEO, branding or web development.',
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
-    canonical: 'https://wexlogic.com/contact'
-  }
+    canonical: PAGE_URL,
+  },
+  openGraph: {
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    url: PAGE_URL,
+    type: 'website',
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: `${TITLE} | WexLogic` }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${TITLE} | WexLogic`,
+    description: DESCRIPTION,
+    images: [OG_IMAGE_URL],
+  },
 }
 
 export default function ContactPage() {
@@ -39,7 +59,19 @@ export default function ContactPage() {
       <Header />
       <JsonLd data={structuredData} />
 
-      <ContactForm />
+      <main>
+        <div
+          style={{
+            backgroundColor: '#FFD23F',
+            padding: '20px 16px 0',
+          }}
+        >
+          <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+            <Breadcrumbs items={[{ name: 'Contact' }]} />
+          </div>
+        </div>
+        <ContactForm />
+      </main>
 
       <Footer />
     </div>

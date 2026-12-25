@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Header } from './Header'
 import { Footer } from './Footer'
-import { ArrowLeft, Sparkles } from 'lucide-react'
+import { Breadcrumbs } from './Breadcrumbs'
+import { Sparkles } from 'lucide-react'
 
 export interface LegalSection {
   num: string
@@ -37,38 +38,38 @@ export function LegalLayout({
     <div style={{ position: 'relative', minHeight: '100vh', color: '#1E293B', backgroundColor: '#FFFDF5' }}>
       <Header />
 
-      <section
-        style={{
-          backgroundColor: '#FFFDF5',
-          padding: '40px 16px 72px',
-          borderBottom: '2px solid #1E293B',
-        }}
-      >
-        <div
+      <main>
+        <section
           style={{
-            width: '100%',
-            maxWidth: '1040px',
-            margin: '0 auto',
-            padding: '0 6px',
-            boxSizing: 'border-box',
+            backgroundColor: '#FFFDF5',
+            padding: '40px 16px 72px',
+            borderBottom: '2px solid #1E293B',
           }}
         >
-          {/* Breadcrumb & Badge */}
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '28px', flexWrap: 'wrap' }}>
-            <Link href="/" className="candy-btn-secondary" style={{ padding: '8px 18px', fontSize: '12px' }}>
-              <ArrowLeft size={13} strokeWidth={2.5} />
-              <span>BACK TO HOME</span>
-            </Link>
-            <span className="badge-pill badge-violet">
-              <Sparkles size={13} className="text-white" />
-              {badge}
-            </span>
-          </div>
+          <div
+            style={{
+              width: '100%',
+              maxWidth: '1040px',
+              margin: '0 auto',
+              padding: '0 6px',
+              boxSizing: 'border-box',
+            }}
+          >
+            {/* Breadcrumb & Badge */}
+            <Breadcrumbs
+              items={[{ name: `${titleLead} ${titleHighlight}` }]}
+              badge={
+                <>
+                  <Sparkles size={13} className="text-white" />
+                  {badge}
+                </>
+              }
+            />
 
           {/* Headline */}
           <h1
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: 'clamp(36px, 5.5vw, 60px)',
               fontWeight: 900,
               color: '#1E293B',
@@ -95,7 +96,7 @@ export function LegalLayout({
 
           <div
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: '12px',
               letterSpacing: '1px',
               textTransform: 'uppercase',
@@ -137,7 +138,7 @@ export function LegalLayout({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
                   <span
                     style={{
-                      fontFamily: "'Outfit', system-ui, sans-serif",
+                      fontFamily: "var(--font-outfit), system-ui, sans-serif",
                       fontSize: '12px',
                       fontWeight: 900,
                       backgroundColor: '#F5F3FF',
@@ -151,7 +152,7 @@ export function LegalLayout({
                   </span>
                   <h2
                     style={{
-                      fontFamily: "'Outfit', system-ui, sans-serif",
+                      fontFamily: "var(--font-outfit), system-ui, sans-serif",
                       fontSize: '20px',
                       fontWeight: 800,
                       color: '#1E293B',
@@ -236,7 +237,8 @@ export function LegalLayout({
             </Link>
           </div>
         </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </div>

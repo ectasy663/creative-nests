@@ -104,7 +104,7 @@ export function ProcessSection() {
           </div>
           <h2
             style={{
-              fontFamily: "'Outfit', system-ui, sans-serif",
+              fontFamily: "var(--font-outfit), system-ui, sans-serif",
               fontSize: 'clamp(36px, 5vw, 56px)',
               fontWeight: 900,
               color: '#1E293B',
@@ -193,7 +193,7 @@ export function ProcessSection() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                     fontSize: '16px',
                     fontWeight: 900,
                     zIndex: 10,
@@ -207,7 +207,7 @@ export function ProcessSection() {
 
                 <h3
                   style={{
-                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                     fontSize: '19px',
                     fontWeight: 800,
                     color: '#1E293B',

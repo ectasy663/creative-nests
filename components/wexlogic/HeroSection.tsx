@@ -112,7 +112,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
             {/* Headline */}
             <h1
               style={{
-                fontFamily: "'Outfit', system-ui, sans-serif",
+                fontFamily: "var(--font-outfit), system-ui, sans-serif",
                 fontSize: 'clamp(34px, 4.4vw, 56px)',
                 fontWeight: 900,
                 color: '#1E293B',
@@ -180,7 +180,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
                   margin: 0,
                 }}
               >
-                From scroll-stopping CGI & VFX campaigns to high-performance web applications, viral brand identities, performance marketing, and grand-scale event planning & management — we engineer unmissable experiences that drive real growth.
+                WexLogic is a creative technology and digital marketing agency in Rajasthan, India. From scroll-stopping CGI &amp; VFX ads and Instagram reels to Next.js web applications, SEO, Meta ads, custom CRM/ERP software, and grand-scale event production — we engineer measurable brand growth.
               </p>
             </div>
 
@@ -259,7 +259,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
                   zIndex: 20,
                 }}
               >
-                <span style={{ fontFamily: "'Outfit'", fontSize: '10px', fontWeight: 800, color: '#1E293B' }}>
+                <span style={{ fontFamily: "var(--font-outfit), system-ui, sans-serif", fontSize: '10px', fontWeight: 800, color: '#1E293B' }}>
                   OUR STACK
                 </span>
               </div>
@@ -277,7 +277,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
               >
                 <span
                   style={{
-                    fontFamily: "'Outfit', system-ui, sans-serif",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                     fontSize: '14px',
                     fontWeight: 800,
                     color: '#1E293B',
@@ -295,7 +295,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
                     padding: '2px 8px',
                     borderRadius: '9999px',
                     fontWeight: 800,
-                    fontFamily: "'Outfit'",
+                    fontFamily: "var(--font-outfit), system-ui, sans-serif",
                   }}
                 >
                   9 SPECIALTIES
@@ -355,7 +355,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <span
                           style={{
-                            fontFamily: "'Outfit'",
+                            fontFamily: "var(--font-outfit), system-ui, sans-serif",
                             fontSize: '12px',
                             fontWeight: 800,
                             color: item.border,
@@ -365,7 +365,7 @@ export function HeroSection({ wall = [] }: { wall?: StudioWallItem[] }) {
                         </span>
                         <span
                           style={{
-                            fontFamily: "'Outfit', system-ui, sans-serif",
+                            fontFamily: "var(--font-outfit), system-ui, sans-serif",
                             fontSize: '13px',
                             fontWeight: 700,
                             color: '#1E293B',
