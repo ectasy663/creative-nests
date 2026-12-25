@@ -1,55 +1,87 @@
 'use client'
 
-import Image from 'next/image'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-import { Sparkles, Star } from 'lucide-react'
+import { A11y, Autoplay, Pagination } from 'swiper/modules'
+import { Sparkles } from 'lucide-react'
+import { TestimonialAvatar, type AvatarLook } from './TestimonialAvatar'
 
 // Import Swiper styles
 import 'swiper/css'
 import 'swiper/css/pagination'
-import 'swiper/css/navigation'
 
-const testimonials = [
+type Testimonial = {
+  text: string
+  author: string
+  role: string
+  service: string
+  serviceColor: string
+  look: AvatarLook
+  /** Placeholder copy, not a real client. Shows a "Sample" label on the card. */
+  sample: boolean
+}
+
+// TODO: every entry below is a made-up placeholder. Replace each one with a real
+// client's words (with their permission) and set `sample: false`.
+const testimonials: Testimonial[] = [
   {
-    text: "WexLogic took our vision and amplified it by 10x. The cinematic CGI ads they produced resulted in our biggest sales quarter ever, driving massive viral engagement across Instagram and TikTok.",
-    author: "Sarah Jenkins",
-    role: "CMO, TechNova",
-    metrics: "+340% Traffic Lift",
-    metricColor: '#8B5CF6',
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80",
-    rating: 5,
+    text: 'Our Navratri campaign finally looked like us. The reels had the colour and energy of the real event, and the team stayed in touch at every step.',
+    author: 'Kavya Rathore',
+    role: 'Founder, Rangtaal Events',
+    service: 'Event Campaign',
+    serviceColor: '#7C3AED',
+    look: { bg: '#DDD6FE', skin: '#C98A5E', outfit: '#DB2777', hair: 'long', bindi: true },
+    sample: true,
   },
   {
-    text: "Their approach to digital layouts helped us stand out in a sea of boring corporate templates. They built a custom Next.js storefront that loads in 0.8 seconds and cut our bounce rate in half.",
-    author: "David Chen",
-    role: "Founder, Disrupt Corp",
-    metrics: "-45% Bounce Rate",
-    metricColor: '#F472B6',
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80",
-    rating: 5,
+    text: 'We wanted a website our customers could use easily on their phones. WexLogic kept it simple and fast, and explained everything in plain language.',
+    author: 'Arjun Mehta',
+    role: 'Owner, Mehta Home Decor',
+    service: 'Website',
+    serviceColor: '#BE185D',
+    look: { bg: '#FBCFE8', skin: '#B97A4E', outfit: '#1D4ED8', hair: 'side', glasses: true },
+    sample: true,
   },
   {
-    text: "The custom CRM integrations they executed solved our lead leakage problem completely. Their workflow automations run flawlessly and save our remote sales agents hours of manual work every single day.",
-    author: "Emily Ross",
-    role: "Director of Ops, Solara",
-    metrics: "+42% Conversion Speed",
-    metricColor: '#FBBF24',
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&h=150&q=80",
-    rating: 5,
+    text: 'Follow-ups used to live in notebooks and WhatsApp chats. Now the whole sales team works from one CRM and everyone knows whom to call next.',
+    author: 'Harpreet Singh',
+    role: 'Director, Punjab Agro Tools',
+    service: 'CRM System',
+    serviceColor: '#B45309',
+    look: { bg: '#FEF08A', skin: '#C08552', outfit: '#0F766E', hair: 'turban', accent: '#EA580C', beard: true, moustache: true },
+    sample: true,
   },
   {
-    text: "Nova Logistics' ledger and tracking systems are now lightning fast and rock solid. The offline-first design allows our warehouse operators to record fleet activities without any sync delay.",
-    author: "Marcus Vance",
-    role: "COO, Nova Logistics",
-    metrics: "99.98% Inventory Sync",
-    metricColor: '#34D399',
-    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80",
-    rating: 5,
+    text: 'The new logo and packaging feel modern but still carry our Jaipur roots. Even our oldest customers liked the change.',
+    author: 'Meera Agarwal',
+    role: 'Co-founder, Gulabi Block Prints',
+    service: 'Branding',
+    serviceColor: '#047857',
+    look: { bg: '#A7F3D0', skin: '#D49A6A', outfit: '#B91C1C', hair: 'bun', bindi: true },
+    sample: true,
+  },
+  {
+    text: 'They turned one shoot day at our café into weeks of posts and reels. Planning content is no longer a last-minute job for us.',
+    author: 'Rohan Deshmukh',
+    role: 'Owner, Kulhad Katta Café',
+    service: 'Social Media',
+    serviceColor: '#7C3AED',
+    look: { bg: '#BFDBFE', skin: '#A86B42', outfit: '#CA8A04', hair: 'short', beard: true },
+    sample: true,
+  },
+  {
+    text: 'Our CGI ad made people stop and ask how it was filmed. The team took our rough idea and gave it a proper story.',
+    author: 'Lakshmi Iyer',
+    role: 'Marketing Head, Suvarna Silks',
+    service: 'CGI & VFX Ad',
+    serviceColor: '#BE185D',
+    look: { bg: '#FED7AA', skin: '#A9683F', outfit: '#6D28D9', hair: 'long', bindi: true, glasses: true },
+    sample: true,
   },
 ]
 
 export function TestimonialsSection() {
+  const hasSamples = testimonials.some((t) => t.sample)
+
   return (
     <section
       id="testimonies"
@@ -121,7 +153,7 @@ export function TestimonialsSection() {
               fontWeight: 700,
             }}
           >
-            Verified Outcomes · Real Founders
+            {hasSamples ? 'Sample stories · Real client reviews coming soon' : 'In our clients’ own words'}
           </div>
         </div>
 
@@ -147,18 +179,22 @@ export function TestimonialsSection() {
             }}
           />
           <Swiper
-            modules={[Autoplay, Pagination, Navigation]}
+            modules={[A11y, Autoplay, Pagination]}
+            loop
+            speed={700}
             spaceBetween={20}
             slidesPerView={1}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
+            autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+            onInit={(swiper) => {
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) swiper.autoplay.stop()
+            }}
             pagination={{ clickable: true }}
             breakpoints={{
               640: { slidesPerView: 1.5, spaceBetween: 16 },
               768: { slidesPerView: 2, spaceBetween: 20 },
               1024: { slidesPerView: 3, spaceBetween: 20 },
-              1360: { slidesPerView: 4, spaceBetween: 20 },
             }}
-            style={{ paddingBottom: '60px' }}
+            style={{ paddingBottom: '60px', paddingRight: '8px' }}
           >
             {testimonials.map((item, i) => (
               <SwiperSlide key={i} style={{ height: 'auto' }}>
@@ -174,12 +210,12 @@ export function TestimonialsSection() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    minHeight: '390px',
+                    minHeight: '330px',
                     boxShadow: '6px 6px 0px #1E293B',
                   }}
                 >
                   <div>
-                    {/* Rating Stars and Quote Icon */}
+                    {/* Sample label and quote mark */}
                     <div
                       style={{
                         display: 'flex',
@@ -188,23 +224,24 @@ export function TestimonialsSection() {
                         marginBottom: '20px',
                       }}
                     >
-                      <div
-                        style={{
-                          display: 'flex',
-                          gap: '4px',
-                          backgroundColor: '#FEF08A',
-                          border: '1.5px solid #1E293B',
-                          padding: '4px 10px',
-                          borderRadius: '9999px',
-                          boxShadow: '2px 2px 0px #1E293B',
-                        }}
-                      >
-                        {Array.from({ length: item.rating }).map((_, idx) => (
-                          <span key={idx} style={{ color: '#D97706', fontSize: '13px' }}>
-                            ★
-                          </span>
-                        ))}
-                      </div>
+                      {item.sample ? (
+                        <span
+                          style={{
+                            backgroundColor: '#FEF08A',
+                            border: '1.5px solid #1E293B',
+                            padding: '4px 12px',
+                            borderRadius: '9999px',
+                            boxShadow: '2px 2px 0px #1E293B',
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            color: '#1E293B',
+                          }}
+                        >
+                          Sample
+                        </span>
+                      ) : (
+                        <span />
+                      )}
                       <div
                         style={{
                           fontSize: '44px',
@@ -231,7 +268,7 @@ export function TestimonialsSection() {
                     </p>
                   </div>
 
-                  {/* Footer details with Avatar & Metrics */}
+                  {/* Footer details with avatar and service */}
                   <div
                     style={{
                       borderTop: '2px solid #F1F5F9',
@@ -239,6 +276,8 @@ export function TestimonialsSection() {
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: '12px',
                       marginTop: 'auto',
                     }}
                   >
@@ -246,21 +285,16 @@ export function TestimonialsSection() {
                       <div
                         style={{
                           position: 'relative',
-                          width: '42px',
-                          height: '42px',
+                          width: '52px',
+                          height: '52px',
+                          flexShrink: 0,
                           borderRadius: '50%',
                           overflow: 'hidden',
                           border: '2px solid #1E293B',
                           boxShadow: '2px 2px 0px #1E293B',
                         }}
                       >
-                        <Image
-                          src={item.avatar}
-                          alt={item.author}
-                          fill
-                          style={{ objectFit: 'cover' }}
-                          sizes="42px"
-                        />
+                        <TestimonialAvatar look={item.look} />
                       </div>
                       <div>
                         <div
@@ -291,11 +325,12 @@ export function TestimonialsSection() {
                         style={{
                           fontSize: '11px',
                           fontWeight: 800,
-                          color: item.metricColor,
+                          color: item.serviceColor,
+                          whiteSpace: 'nowrap',
                           fontFamily: "'Outfit'",
                         }}
                       >
-                        {item.metrics}
+                        {item.service}
                       </span>
                     </div>
                   </div>
